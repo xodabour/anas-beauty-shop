@@ -1,6 +1,8 @@
 ---
 import "../styles/global.css";
 
+import { config } from "../data/config";
+
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import FloatingWhatsApp from "../components/FloatingWhatsApp.astro";
@@ -14,30 +16,33 @@ interface Props {
 }
 
 const {
-  title = "Ana's Beauty Shop | Salão de Beleza em Balneário Camboriú",
-  description = "Ana's Beauty Shop em Balneário Camboriú. Especialistas em cabelos, depilação, maquiagem, saúde capilar, sobrancelhas e unhas.",
+  title = `${config.nome} | Salão de Beleza em ${config.cidade}`,
+  description = `${config.nome} em ${config.cidade}. Especialistas em cabelos, depilação, maquiagem, saúde capilar, sobrancelhas e unhas.`,
   keywords = "salão de beleza Balneário Camboriú, cabeleireiro, manicure, maquiagem, depilação, sobrancelha, saúde capilar",
   image = "/images/hero-salao.png",
-  canonical = "https://www.anasbeautyshop.com.br",
+  canonical = config.site,
 } = Astro.props;
+
+const imageUrl = image.startsWith("http")
+  ? image
+  : `${config.site}${image}`;
 
 const schema = {
   "@context": "https://schema.org",
   "@type": "BeautySalon",
-  "@id": "https://www.anasbeautyshop.com.br/#anasbeautyshop",
-  name: "Ana's Beauty Shop",
-  url: "https://www.anasbeautyshop.com.br",
-  image: "https://www.anasbeautyshop.com.br/images/logo-dourada.png",
-  logo: "https://www.anasbeautyshop.com.br/images/logo-dourada.png",
-  description:
-    "Salão de beleza em Balneário Camboriú especializado em cabelos, depilação, maquiagem, saúde capilar, sobrancelhas e unhas.",
-  telephone: "+5547991620575",
+  "@id": `${config.site}/#anasbeautyshop`,
+  name: config.nome,
+  url: config.site,
+  image: `${config.site}/images/logo-dourada.png`,
+  logo: `${config.site}/images/logo-dourada.png`,
+  description,
+  telephone: config.telefone,
   priceRange: "$$",
   address: {
     "@type": "PostalAddress",
-    streetAddress: "Rua 1536, nº 719",
-    addressLocality: "Balneário Camboriú",
-    addressRegion: "SC",
+    streetAddress: config.enderecoCurto,
+    addressLocality: config.cidade,
+    addressRegion: config.estado,
     postalCode: "88330-610",
     addressCountry: "BR",
   },
@@ -60,60 +65,10 @@ const schema = {
       closes: "17:00",
     },
   ],
-  sameAs: [
-    "https://www.instagram.com/anas_beautyshop/",
-  ],
+  sameAs: [config.instagram],
   areaServed: {
     "@type": "City",
-    name: "Balneário Camboriú",
-  },
-  hasOfferCatalog: {
-    "@type": "OfferCatalog",
-    name: "Serviços de beleza",
-    itemListElement: [
-      {
-        "@type": "Offer",
-        itemOffered: {
-          "@type": "Service",
-          name: "Cabelo",
-        },
-      },
-      {
-        "@type": "Offer",
-        itemOffered: {
-          "@type": "Service",
-          name: "Depilação",
-        },
-      },
-      {
-        "@type": "Offer",
-        itemOffered: {
-          "@type": "Service",
-          name: "Unhas",
-        },
-      },
-      {
-        "@type": "Offer",
-        itemOffered: {
-          "@type": "Service",
-          name: "Maquiagem",
-        },
-      },
-      {
-        "@type": "Offer",
-        itemOffered: {
-          "@type": "Service",
-          name: "Sobrancelhas",
-        },
-      },
-      {
-        "@type": "Offer",
-        itemOffered: {
-          "@type": "Service",
-          name: "Saúde Capilar",
-        },
-      },
-    ],
+    name: config.cidade,
   },
 };
 ---
@@ -128,27 +83,26 @@ const schema = {
 
     <meta name="description" content={description} />
     <meta name="keywords" content={keywords} />
-    <meta name="author" content="Ana's Beauty Shop" />
+    <meta name="author" content={config.nome} />
     <meta name="robots" content="index, follow" />
+    <meta name="theme-color" content="#000000" />
 
     <link rel="canonical" href={canonical} />
     <link rel="icon" href="/images/logo-dourada.png" />
 
-    <!-- Open Graph -->
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="pt_BR" />
+    <meta property="og:site_name" content={config.nome} />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
-    <meta property="og:image" content={image} />
+    <meta property="og:image" content={imageUrl} />
     <meta property="og:url" content={canonical} />
 
-    <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content={image} />
+    <meta name="twitter:image" content={imageUrl} />
 
-    <!-- Schema.org -->
     <script
       is:inline
       type="application/ld+json"

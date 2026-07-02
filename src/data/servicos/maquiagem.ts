@@ -1,4 +1,6 @@
 import { config } from "../config";
+import { imagens } from "../imagens";
+
 export const maquiagem = {
   slug: "maquiagem",
 
@@ -14,20 +16,20 @@ export const maquiagem = {
   subtitulo:
     "Produções elegantes para realçar sua beleza em eventos, festas, casamentos e ocasiões especiais.",
 
-  imagemHero: "/images/services/maquiagem.jpg",
+  imagemHero: imagens.maquiagem,
 
-  imagemDestaque: "/images/services/maquiagem.jpg",
+  imagemDestaque: imagens.maquiagem,
 
   galeria: [
-    "/images/services/maquiagem.jpg",
-    "/images/services/maquiagem.jpg",
-    "/images/services/maquiagem.jpg",
-    "/images/services/maquiagem.jpg",
+    imagens.maquiagem,
+    imagens.maquiagem,
+    imagens.maquiagem,
+    imagens.maquiagem,
   ],
 
   whatsapp: config.whatsapp(
-  "Olá! Gostaria de agendar um horário para maquiagem."
-),
+    "Olá! Gostaria de agendar um horário para maquiagem."
+  ),
 
   introducao: [
     "No Ana's Beauty Shop, a maquiagem é pensada para valorizar sua beleza natural com sofisticação, técnica e acabamento elegante.",

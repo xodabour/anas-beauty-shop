@@ -1,5 +1,8 @@
 ---
+import { Image } from "astro:assets";
+
 import { servicos } from "../../data/servicos";
+import { ui } from "../../data/ui";
 
 const { atual } = Astro.props;
 
@@ -8,19 +11,18 @@ const listaServicos = Object.values(servicos).filter(
 );
 ---
 
-<section class="bg-black text-white py-24 px-6">
-  <div class="max-w-7xl mx-auto">
-
+<section class={`bg-black text-white ${ui.section}`}>
+  <div class={ui.container}>
     <div class="text-center mb-14">
-      <span class="text-yellow-500 uppercase tracking-[0.35em] text-sm">
+      <span class={ui.eyebrow}>
         Continue navegando
       </span>
 
-      <h2 class="font-luxury text-4xl md:text-5xl font-semibold mt-4">
+      <h2 class={`${ui.title} mt-4`}>
         Conheça também
       </h2>
 
-      <p class="text-gray-300 mt-6 max-w-3xl mx-auto text-lg">
+      <p class={`${ui.paragraph} mt-6 max-w-3xl mx-auto`}>
         Outros serviços do Ana's Beauty Shop para completar sua experiência de beleza.
       </p>
     </div>
@@ -29,13 +31,17 @@ const listaServicos = Object.values(servicos).filter(
       {listaServicos.map((servico) => (
         <a
           href={`/servicos/${servico.slug}`}
-          class="group block bg-[#111111] rounded-3xl overflow-hidden border border-yellow-500/20 hover:border-yellow-500 transition-all duration-500 hover:-translate-y-2"
+          class={`${ui.card} group block overflow-hidden hover:border-yellow-500 transition-all duration-500 hover:-translate-y-2`}
         >
           <div class="overflow-hidden">
-            <img
+            <Image
               src={servico.imagemDestaque}
               alt={servico.nome}
               class="w-full h-56 object-cover group-hover:scale-110 transition duration-700"
+              widths={[320, 480, 640, 768]}
+              sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+              loading="lazy"
+              decoding="async"
             />
           </div>
 
@@ -44,7 +50,7 @@ const listaServicos = Object.values(servicos).filter(
               {servico.nome}
             </h3>
 
-            <p class="text-gray-300 leading-relaxed mb-6">
+            <p class={`${ui.paragraph} mb-6`}>
               {servico.subtitulo}
             </p>
 
@@ -55,6 +61,5 @@ const listaServicos = Object.values(servicos).filter(
         </a>
       ))}
     </div>
-
   </div>
 </section>

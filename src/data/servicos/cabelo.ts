@@ -1,4 +1,6 @@
 import { config } from "../config";
+import { imagens } from "../imagens";
+
 export const cabelo = {
   slug: "cabelo",
 
@@ -14,20 +16,20 @@ export const cabelo = {
   subtitulo:
     "Transforme sua beleza com cortes, escovas, coloração e tratamentos capilares realizados com cuidado, técnica e sofisticação.",
 
-  imagemHero: "/images/services/cabelo.jpg",
+  imagemHero: imagens.cabelo,
 
-  imagemDestaque: "/images/services/cabelo.jpg",
+  imagemDestaque: imagens.cabelo,
 
   galeria: [
-    "/images/services/cabelo.jpg",
-    "/images/services/cabelo.jpg",
-    "/images/services/cabelo.jpg",
-    "/images/services/cabelo.jpg",
+    imagens.cabelo,
+    imagens.cabelo,
+    imagens.cabelo,
+    imagens.cabelo,
   ],
 
   whatsapp: config.whatsapp(
-  "Olá! Gostaria de agendar um horario para cabelo."
-),
+    "Olá! Gostaria de agendar um horario para cabelo."
+  ),
 
   introducao: [
     "No Ana's Beauty Shop, cada cabelo é tratado de forma única. Nosso atendimento começa com uma escuta cuidadosa para entender seu estilo, sua rotina, o histórico dos fios e o resultado que você deseja alcançar.",

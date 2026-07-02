@@ -1,5 +1,4 @@
-// src/types/componentes.ts
-
+import type { ImageMetadata } from "astro";
 import type { FAQItem } from "./procedimento";
 
 export type HeroServicoData = {
@@ -7,7 +6,7 @@ export type HeroServicoData = {
   categoria?: string;
   titulo: string;
   subtitulo: string;
-  imagemHero: string;
+  imagemHero: ImageMetadata | string;
   preco?: string;
   whatsapp: string;
 };
@@ -16,7 +15,7 @@ export type IntroducaoServicoData = {
   nome: string;
   titulo?: string;
   introducao: string[];
-  imagemDestaque: string;
+  imagemDestaque: ImageMetadata | string;
 };
 
 export type BeneficiosServicoData = {

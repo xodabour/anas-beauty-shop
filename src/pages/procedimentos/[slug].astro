@@ -8,6 +8,7 @@ import FAQServico from "../../components/services/FAQServico.astro";
 import CTAAgendamento from "../../components/services/CTAAgendamento.astro";
 import MapaServico from "../../components/services/MapaServico.astro";
 
+import { config } from "../../data/config";
 import { procedimentos } from "../../data/procedimentos";
 
 export function getStaticPaths() {
@@ -22,15 +23,61 @@ export function getStaticPaths() {
 }
 
 const { procedimento } = Astro.props;
+
+const canonical = `${config.site}/procedimentos/${procedimento.slug}`;
+
+const imagemHero =
+  typeof procedimento.imagemHero === "string"
+    ? procedimento.imagemHero
+    : procedimento.imagemHero.src;
+
+const serviceSchema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  name: procedimento.nome,
+  description: procedimento.descricaoSeo,
+  image: imagemHero.startsWith("http") ? imagemHero : `${config.site}${imagemHero}`,
+  url: canonical,
+  provider: {
+    "@type": "BeautySalon",
+    name: config.nome,
+    url: config.site,
+    telephone: config.telefone,
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: config.enderecoCurto,
+      addressLocality: config.cidade,
+      addressRegion: config.estado,
+      addressCountry: "BR",
+    },
+  },
+  areaServed: {
+    "@type": "City",
+    name: config.cidade,
+  },
+  offers: {
+    "@type": "Offer",
+    price: procedimento.preco.replace("R$ ", "").replace(",", "."),
+    priceCurrency: "BRL",
+    availability: "https://schema.org/InStock",
+    url: procedimento.whatsapp,
+  },
+};
 ---
 
 <MainLayout
   title={procedimento.tituloSeo}
   description={procedimento.descricaoSeo}
   keywords={`${procedimento.nome} Balneário Camboriú, ${procedimento.categoria}, salão de beleza Balneário Camboriú`}
-  image={procedimento.imagemHero}
-  canonical={`https://www.anasbeautyshop.com.br/procedimentos/${procedimento.slug}`}
+  image={imagemHero}
+  canonical={canonical}
 >
+  <script
+    is:inline
+    type="application/ld+json"
+    set:html={JSON.stringify(serviceSchema)}
+  />
+
   <main class="bg-black text-white">
     <HeroServico servico={procedimento} />
 

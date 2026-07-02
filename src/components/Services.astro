@@ -1,41 +1,50 @@
 ---
+import { Image } from "astro:assets";
+
 import { ui } from "../data/ui";
+
+import cabelo from "../assets/images/services/cabelo.jpg";
+import depilacao from "../assets/images/services/depilacao.jpg";
+import maquiagem from "../assets/images/services/maquiagem.jpg";
+import saudeCapilar from "../assets/images/services/saude-capilar.jpg";
+import sobrancelhas from "../assets/images/services/sobrancelhas.jpg";
+import unhas from "../assets/images/services/unhas.jpg";
 
 const services = [
   {
     title: "Cabelo",
     slug: "cabelo",
-    image: "/images/services/cabelo.jpg",
+    image: cabelo,
     text: "Cuidados completos para fios mais bonitos, saudáveis e alinhados à sua beleza.",
   },
   {
     title: "Depilação",
     slug: "depilacao",
-    image: "/images/services/depilacao.jpg",
+    image: depilacao,
     text: "Técnicas de depilação que proporcionam conforto, suavidade e uma pele bem cuidada, valorizando sua beleza e bem-estar.",
   },
   {
     title: "Maquiagem",
     slug: "maquiagem",
-    image: "/images/services/maquiagem.jpg",
+    image: maquiagem,
     text: "Produções sofisticadas para eventos, festas e ocasiões especiais, realçando sua beleza com elegância.",
   },
   {
     title: "Saúde Capilar",
     slug: "saude-capilar",
-    image: "/images/services/saude-capilar.jpg",
+    image: saudeCapilar,
     text: "Protocolos capilares para fortalecer, tratar e devolver vida aos fios.",
   },
   {
     title: "Sobrancelhas",
     slug: "sobrancelhas",
-    image: "/images/services/sobrancelhas.jpg",
+    image: sobrancelhas,
     text: "Design e modelagem para realçar sua expressão natural.",
   },
   {
     title: "Unhas",
     slug: "unhas",
-    image: "/images/services/unhas.jpg",
+    image: unhas,
     text: "Unhas impecáveis com acabamento elegante e cuidado em cada detalhe.",
   },
 ];
@@ -46,7 +55,6 @@ const services = [
   class={`bg-black text-white ${ui.section}`}
 >
   <div class={`${ui.container} text-center`}>
-
     <span class={ui.eyebrow}>
       Nossos Serviços
     </span>
@@ -66,12 +74,15 @@ const services = [
           class="group block text-left"
         >
           <article class="h-full">
-
             <div class={`${ui.imageCard} mb-6`}>
-              <img
+              <Image
                 src={service.image}
                 alt={service.title}
                 class="w-full h-64 object-cover group-hover:scale-110 transition duration-700"
+                widths={[320, 480, 640, 768]}
+                sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                loading="lazy"
+                decoding="async"
               />
             </div>
 
@@ -89,11 +100,9 @@ const services = [
                 →
               </span>
             </span>
-
           </article>
         </a>
       ))}
     </div>
-
   </div>
 </section>

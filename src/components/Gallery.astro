@@ -1,14 +1,23 @@
 ---
+import { Image } from "astro:assets";
+
 import { config } from "../data/config";
 import { ui } from "../data/ui";
 
+import img01 from "../assets/images/gallery/01.jpeg";
+import img02 from "../assets/images/gallery/02.jpeg";
+import img03 from "../assets/images/gallery/03.jpeg";
+import img04 from "../assets/images/gallery/04.jpeg";
+import img05 from "../assets/images/gallery/05.jpeg";
+import img06 from "../assets/images/gallery/06.jpeg";
+
 const photos = [
-  { src: "/images/gallery/01.jpeg", type: "unhas" },
-  { src: "/images/gallery/02.jpeg", type: "unhas" },
-  { src: "/images/gallery/03.jpeg", type: "unhas" },
-  { src: "/images/gallery/04.jpeg", type: "cabelo" },
-  { src: "/images/gallery/05.jpeg", type: "cabelo" },
-  { src: "/images/gallery/06.jpeg", type: "cabelo" },
+  { src: img01, type: "unhas" },
+  { src: img02, type: "unhas" },
+  { src: img03, type: "unhas" },
+  { src: img04, type: "cabelo" },
+  { src: img05, type: "cabelo" },
+  { src: img06, type: "cabelo" },
 ];
 ---
 
@@ -38,7 +47,7 @@ const photos = [
               : "h-[260px]"
           }`}
         >
-          <img
+          <Image
             src={photo.src}
             alt={config.nome}
             class={`w-full h-full group-hover:scale-110 transition duration-700 ${
@@ -46,6 +55,10 @@ const photos = [
                 ? "object-cover object-top"
                 : "object-cover"
             }`}
+            widths={[320, 480, 640, 768]}
+            sizes="(max-width:768px) 100vw, 33vw"
+            loading="lazy"
+            decoding="async"
           />
 
           <div

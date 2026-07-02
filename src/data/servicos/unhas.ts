@@ -1,4 +1,6 @@
 import { config } from "../config";
+import { imagens } from "../imagens";
+
 export const unhas = {
   slug: "unhas",
 
@@ -14,20 +16,20 @@ export const unhas = {
   subtitulo:
     "Unhas bem cuidadas, elegantes e com acabamento impecável para valorizar sua beleza em cada detalhe.",
 
-  imagemHero: "/images/services/unhas.jpg",
+  imagemHero: imagens.unhas,
 
-  imagemDestaque: "/images/services/unhas.jpg",
+  imagemDestaque: imagens.unhas,
 
   galeria: [
-    "/images/services/unhas.jpg",
-    "/images/services/unhas.jpg",
-    "/images/services/unhas.jpg",
-    "/images/services/unhas.jpg",
+    imagens.unhas,
+    imagens.unhas,
+    imagens.unhas,
+    imagens.unhas,
   ],
 
   whatsapp: config.whatsapp(
-  "Olá! Gostaria de agendar um horário para unhas."
-),
+    "Olá! Gostaria de agendar um horário para unhas."
+  ),
 
   introducao: [
     "No Ana's Beauty Shop, o cuidado com as unhas é realizado com atenção aos detalhes, higiene e acabamento elegante.",

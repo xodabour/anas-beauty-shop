@@ -1,25 +1,31 @@
 ---
+import { Image } from "astro:assets";
+
 import { ui } from "../data/ui";
+
+import jeise from "../assets/images/team/01.png";
+import adriana from "../assets/images/team/02.png";
+import gleice from "../assets/images/team/03.png";
 
 const team = [
   {
     name: "Jeise Schroeder",
     role: "Especialista em Cabelos",
-    image: "/images/team/01.png",
+    image: jeise,
     text:
       "Especialista em cabelos, cortes, escovas, colorações e tratamentos capilares. Seu compromisso é valorizar a beleza de cada cliente com técnica, cuidado e um atendimento personalizado.",
   },
   {
     name: "Adriana Borille",
     role: "Especialista em Maquiagem",
-    image: "/images/team/02.png",
+    image: adriana,
     text:
       "Especialista em maquiagem social e produções para ocasiões especiais, Adriana transforma cada detalhe em uma experiência de beleza e autoestima. Seu olhar atento, técnica refinada e paixão pelo que faz garantem resultados que valorizam a personalidade e a elegância de cada cliente.",
   },
   {
     name: "Gleice Pessoa",
     role: "Especialista em Unhas",
-    image: "/images/team/03.png",
+    image: gleice,
     text:
       "Especialista em manicure e cuidados das unhas, Gleice une técnica, delicadeza e atenção aos detalhes para proporcionar unhas impecáveis e elegantes. Seu compromisso é oferecer uma experiência de cuidado e bem-estar, valorizando a beleza e a autoestima de cada cliente.",
   },
@@ -51,10 +57,14 @@ const team = [
           class={`${ui.card} overflow-hidden hover:border-yellow-400 transition duration-300`}
         >
           <div class="bg-[#111] flex justify-center items-center p-6">
-            <img
+            <Image
               src={person.image}
               alt={person.name}
               class="max-h-[500px] w-auto object-contain group-hover:scale-105 transition duration-700"
+              widths={[320, 480, 640]}
+              sizes="(max-width:768px) 100vw, 33vw"
+              loading="lazy"
+              decoding="async"
             />
           </div>
 

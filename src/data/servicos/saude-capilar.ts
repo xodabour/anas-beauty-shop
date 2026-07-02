@@ -1,4 +1,6 @@
 import { config } from "../config";
+import { imagens } from "../imagens";
+
 export const saudeCapilar = {
   slug: "saude-capilar",
 
@@ -14,20 +16,20 @@ export const saudeCapilar = {
   subtitulo:
     "Cuidados especializados para devolver força, brilho, hidratação e saúde aos seus cabelos.",
 
-  imagemHero: "/images/services/saude-capilar.jpg",
+  imagemHero: imagens.cabelo,
 
-  imagemDestaque: "/images/services/saude-capilar.jpg",
+  imagemDestaque: imagens.cabelo,
 
   galeria: [
-    "/images/services/saude-capilar.jpg",
-    "/images/services/saude-capilar.jpg",
-    "/images/services/saude-capilar.jpg",
-    "/images/services/saude-capilar.jpg",
+    imagens.cabelo,
+    imagens.cabelo,
+    imagens.cabelo,
+    imagens.cabelo,
   ],
 
   whatsapp: config.whatsapp(
-  "Olá! Gostaria de agendar um horário para tratamento capilar."
-),
+    "Olá! Gostaria de agendar um horário para tratamento capilar."
+  ),
 
   introducao: [
     "A saúde dos fios começa com um diagnóstico correto. No Ana's Beauty Shop avaliamos cada cabelo para indicar o tratamento mais adequado.",

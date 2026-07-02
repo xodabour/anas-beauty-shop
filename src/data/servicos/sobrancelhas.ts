@@ -1,4 +1,6 @@
 import { config } from "../config";
+import { imagens } from "../imagens";
+
 export const sobrancelhas = {
   slug: "sobrancelhas",
 
@@ -14,20 +16,20 @@ export const sobrancelhas = {
   subtitulo:
     "Sobrancelhas bem desenhadas, naturais e harmonizadas para valorizar sua expressão e realçar sua beleza.",
 
-  imagemHero: "/images/services/sobrancelhas.jpg",
+  imagemHero: imagens.sobrancelhas,
 
-  imagemDestaque: "/images/services/sobrancelhas.jpg",
+  imagemDestaque: imagens.sobrancelhas,
 
   galeria: [
-    "/images/services/sobrancelhas.jpg",
-    "/images/services/sobrancelhas.jpg",
-    "/images/services/sobrancelhas.jpg",
-    "/images/services/sobrancelhas.jpg",
+    imagens.sobrancelhas,
+    imagens.sobrancelhas,
+    imagens.sobrancelhas,
+    imagens.sobrancelhas,
   ],
 
   whatsapp: config.whatsapp(
-  "Olá! Gostaria de agendar um horario para sobrancelhas."
-),
+    "Olá! Gostaria de agendar um horario para sobrancelhas."
+  ),
 
   introducao: [
     "No Ana's Beauty Shop, o design de sobrancelhas é feito com cuidado, precisão e atenção ao formato natural do rosto.",

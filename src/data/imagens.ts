@@ -1,11 +1,13 @@
+import cabelo from "../assets/images/services/cabelo.jpg";
+import unhas from "../assets/images/services/unhas.jpg";
+import depilacao from "../assets/images/services/depilacao.jpg";
+import maquiagem from "../assets/images/services/maquiagem.jpg";
+import sobrancelhas from "../assets/images/services/sobrancelhas.jpg";
+
 export const imagens = {
-  cabelo: "/images/services/cabelo.jpg",
-
-  unhas: "/images/services/unhas.jpg",
-
-  depilacao: "/images/services/depilacao.jpg",
-
-  maquiagem: "/images/services/maquiagem.jpg",
-
-  sobrancelhas: "/images/services/sobrancelhas.jpg",
+  cabelo,
+  unhas,
+  depilacao,
+  maquiagem,
+  sobrancelhas,
 } as const;

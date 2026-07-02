@@ -1,4 +1,6 @@
 import { config } from "../config";
+import { imagens } from "../imagens";
+
 export const depilacao = {
   slug: "depilacao",
 
@@ -14,20 +16,20 @@ export const depilacao = {
   subtitulo:
     "Pele lisa, macia e bem cuidada com técnicas realizadas por profissionais qualificadas em um ambiente confortável e sofisticado.",
 
-  imagemHero: "/images/services/depilacao.jpg",
+  imagemHero: imagens.depilacao,
 
-  imagemDestaque: "/images/services/depilacao.jpg",
+  imagemDestaque: imagens.depilacao,
 
   galeria: [
-    "/images/services/depilacao.jpg",
-    "/images/services/depilacao.jpg",
-    "/images/services/depilacao.jpg",
-    "/images/services/depilacao.jpg",
+    imagens.depilacao,
+    imagens.depilacao,
+    imagens.depilacao,
+    imagens.depilacao,
   ],
 
   whatsapp: config.whatsapp(
-  "Olá! Gostaria de agendar uma depilação."
-),
+    "Olá! Gostaria de agendar uma depilação."
+  ),
 
   introducao: [
     "Na Ana's Beauty Shop, a depilação é realizada com atenção ao conforto, higiene e bem-estar da cliente.",

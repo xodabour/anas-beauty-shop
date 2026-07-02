@@ -1,6 +1,9 @@
 ---
+import { Image } from "astro:assets";
+
 import MainLayout from "../../layouts/MainLayout.astro";
 import { servicos } from "../../data/servicos";
+import { ui } from "../../data/ui";
 
 const listaServicos = [
   servicos.cabelo,
@@ -21,40 +24,44 @@ const listaServicos = [
   <main class="bg-black text-white">
 
     <section class="pt-36 pb-20 px-6 bg-[#050505]">
-      <div class="max-w-7xl mx-auto text-center">
-        <span class="text-yellow-500 uppercase tracking-[0.35em] text-sm">
+      <div class={`${ui.container} text-center`}>
+        <span class={ui.eyebrow}>
           Ana's Beauty Shop
         </span>
 
-        <h1 class="font-luxury text-5xl md:text-7xl font-semibold mt-6">
+        <h1 class={`${ui.title} mt-6`}>
           Nossos Serviços
         </h1>
 
-        <p class="text-gray-300 text-lg md:text-xl max-w-3xl mx-auto mt-6 leading-relaxed">
+        <p class={`${ui.paragraph} text-lg md:text-xl max-w-3xl mx-auto mt-6`}>
           Conheça nossos principais serviços de beleza em Balneário Camboriú,
           realizados com cuidado, sofisticação e atendimento personalizado.
         </p>
       </div>
     </section>
 
-    <section class="py-24 px-6 bg-black">
-      <div class="max-w-7xl mx-auto">
+    <section class={`bg-black ${ui.section}`}>
+      <div class={ui.container}>
         <div class="grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
           {listaServicos.map((servico) => (
             <a
               href={`/servicos/${servico.slug}`}
-              class="group block bg-[#111111] rounded-3xl overflow-hidden border border-yellow-500/20 hover:border-yellow-500 transition-all duration-500 hover:-translate-y-2"
+              class={`${ui.card} group block overflow-hidden hover:border-yellow-500 transition-all duration-500 hover:-translate-y-2`}
             >
               <div class="overflow-hidden">
-                <img
+                <Image
                   src={servico.imagemDestaque}
                   alt={servico.nome}
                   class="w-full h-64 object-cover group-hover:scale-110 transition duration-700"
+                  widths={[320, 480, 640, 768]}
+                  sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                  loading="lazy"
+                  decoding="async"
                 />
               </div>
 
               <div class="p-8">
-                <span class="text-yellow-500 uppercase tracking-[0.25em] text-xs">
+                <span class={ui.eyebrowSmall}>
                   Serviço
                 </span>
 
@@ -62,11 +69,11 @@ const listaServicos = [
                   {servico.nome}
                 </h2>
 
-                <p class="text-gray-300 leading-relaxed mb-8">
+                <p class={`${ui.paragraph} mb-8`}>
                   {servico.subtitulo}
                 </p>
 
-                <span class="inline-block bg-yellow-500 text-black px-6 py-3 rounded-full font-semibold group-hover:bg-yellow-400 transition">
+                <span class={ui.buttonPrimary}>
                   Saiba mais
                 </span>
               </div>

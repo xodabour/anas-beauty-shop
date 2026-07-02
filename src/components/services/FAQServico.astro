@@ -7,7 +7,26 @@ interface Props {
 }
 
 const { servico } = Astro.props as Props;
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  mainEntity: servico.faq.map((item) => ({
+    "@type": "Question",
+    name: item.pergunta,
+    acceptedAnswer: {
+      "@type": "Answer",
+      text: item.resposta,
+    },
+  })),
+};
 ---
+
+<script
+  is:inline
+  type="application/ld+json"
+  set:html={JSON.stringify(faqSchema)}
+/>
 
 <section class={`bg-[#080808] text-white ${ui.section}`}>
   <div class={ui.containerSmall}>

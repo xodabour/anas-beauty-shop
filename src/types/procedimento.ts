@@ -1,3 +1,5 @@
+import type { ImageMetadata } from "astro";
+
 export interface FAQItem {
   pergunta: string;
   resposta: string;
@@ -15,8 +17,8 @@ export interface Procedimento {
   titulo: string;
   subtitulo: string;
 
-  imagemHero: string;
-  imagemDestaque: string;
+  imagemHero: ImageMetadata | string;
+  imagemDestaque: ImageMetadata | string;
 
   preco: string;
 
