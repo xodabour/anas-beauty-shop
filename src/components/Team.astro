@@ -1,31 +1,28 @@
 ---
 import { Image } from "astro:assets";
 
+import { imagens } from "../data/imagens";
 import { ui } from "../data/ui";
-
-import jeise from "../assets/images/team/01.png";
-import adriana from "../assets/images/team/02.png";
-import gleice from "../assets/images/team/03.png";
 
 const team = [
   {
     name: "Jeise Schroeder",
     role: "Especialista em Cabelos",
-    image: jeise,
+    image: imagens.jeise,
     text:
       "Especialista em cabelos, cortes, escovas, colorações e tratamentos capilares. Seu compromisso é valorizar a beleza de cada cliente com técnica, cuidado e um atendimento personalizado.",
   },
   {
     name: "Adriana Borille",
     role: "Especialista em Maquiagem",
-    image: adriana,
+    image: imagens.adriana,
     text:
       "Especialista em maquiagem social e produções para ocasiões especiais, Adriana transforma cada detalhe em uma experiência de beleza e autoestima. Seu olhar atento, técnica refinada e paixão pelo que faz garantem resultados que valorizam a personalidade e a elegância de cada cliente.",
   },
   {
     name: "Gleice Pessoa",
     role: "Especialista em Unhas",
-    image: gleice,
+    image: imagens.gleice,
     text:
       "Especialista em manicure e cuidados das unhas, Gleice une técnica, delicadeza e atenção aos detalhes para proporcionar unhas impecáveis e elegantes. Seu compromisso é oferecer uma experiência de cuidado e bem-estar, valorizando a beleza e a autoestima de cada cliente.",
   },
@@ -35,47 +32,48 @@ const team = [
 <section
   id="equipe"
   class={`bg-black text-white ${ui.section}`}
+  aria-labelledby="team-title"
 >
   <div class={`${ui.container} text-center`}>
-
     <span class={ui.eyebrow}>
       Nossa Equipe
     </span>
 
-    <h2 class={`${ui.title} text-white mt-4 mb-4`}>
+    <h2
+      id="team-title"
+      class={`${ui.title} mt-4 mb-4 text-white`}
+    >
       Conheça nossas especialistas
     </h2>
 
-    <p class={`${ui.paragraph} max-w-2xl mx-auto mb-16`}>
-      Profissionais que unem técnica, cuidado e paixão por realçar a beleza de cada cliente.
+    <p class={`${ui.paragraph} mx-auto mb-16 max-w-2xl`}>
+      Profissionais que unem técnica, cuidado e paixão por realçar a beleza de
+      cada cliente.
     </p>
 
     <div class="grid gap-10 md:grid-cols-3">
-
       {team.map((person) => (
         <article
-          class={`${ui.card} overflow-hidden hover:border-yellow-400 transition duration-300`}
+          class={`${ui.card} overflow-hidden transition duration-300 hover:border-yellow-400`}
         >
-          <div class="bg-[#111] flex justify-center items-center p-6">
+          <div class="flex items-center justify-center bg-[#111] p-6">
             <Image
               src={person.image}
               alt={person.name}
-              class="max-h-[500px] w-auto object-contain group-hover:scale-105 transition duration-700"
+              class="max-h-[500px] w-auto object-contain transition duration-700 group-hover:scale-105"
               widths={[320, 480, 640]}
-              sizes="(max-width:768px) 100vw, 33vw"
+              sizes="(max-width: 768px) 100vw, 33vw"
               loading="lazy"
               decoding="async"
             />
           </div>
 
           <div class="p-8">
-            <h3 class="font-luxury text-3xl font-semibold text-yellow-400 mb-3">
+            <h3 class="mb-3 font-luxury text-3xl font-semibold text-yellow-400">
               {person.name}
             </h3>
 
-            <span
-              class="inline-block border border-yellow-500/40 text-yellow-400 px-5 py-2 rounded-full text-sm font-semibold mb-5"
-            >
+            <span class="mb-5 inline-block rounded-full border border-yellow-500/40 px-5 py-2 text-sm font-semibold text-yellow-400">
               {person.role}
             </span>
 
@@ -83,11 +81,8 @@ const team = [
               {person.text}
             </p>
           </div>
-
         </article>
       ))}
-
     </div>
-
   </div>
 </section>

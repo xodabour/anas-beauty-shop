@@ -33,63 +33,61 @@ const reasons = [
 
 <section
   class={`bg-black text-white ${ui.section}`}
+  aria-labelledby="why-choose-title"
 >
   <div class={`${ui.container} text-center`}>
-
     <span class={ui.eyebrow}>
       Por que escolher
     </span>
 
-    <h2 class={`${ui.title} text-white mt-4 mb-4`}>
+    <h2
+      id="why-choose-title"
+      class={`${ui.title} mt-4 mb-4 text-white`}
+    >
       {config.nome}
     </h2>
 
-    <p class={`${ui.paragraph} max-w-2xl mx-auto mb-16`}>
+    <p class={`${ui.paragraph} mx-auto mb-16 max-w-2xl`}>
       Entenda por que somos a escolha de quem busca sofisticação, cuidado e beleza com propósito.
     </p>
 
     <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-5">
-
       {reasons.map((item) => (
-        <div
-          class="group relative min-h-80 rounded-3xl border border-yellow-500/20 bg-[#080808] overflow-hidden cursor-pointer"
-        >
-          <div
-            class="absolute inset-0 flex flex-col items-center justify-center p-8 transition-all duration-500 group-hover:-translate-y-10 group-hover:opacity-0"
-          >
-            <div class="text-6xl text-yellow-500 mb-8">
+        <div class="group relative min-h-80 cursor-pointer overflow-hidden rounded-3xl border border-yellow-500/20 bg-[#080808]">
+          <div class="absolute inset-0 flex flex-col items-center justify-center p-8 transition-all duration-500 group-hover:-translate-y-10 group-hover:opacity-0">
+            <div
+              class="mb-8 text-6xl text-yellow-500"
+              aria-hidden="true"
+            >
               {item.icon}
             </div>
 
-            <h3 class="font-luxury text-3xl font-semibold text-yellow-400 leading-tight">
+            <h3 class="font-luxury text-3xl font-semibold leading-tight text-yellow-400">
               {item.title}
             </h3>
           </div>
 
-          <div
-            class="absolute inset-0 bg-[#8a561f] p-8 flex flex-col items-center justify-center text-center opacity-0 translate-y-10 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-500"
-          >
-            <h3 class="font-luxury text-3xl font-semibold text-white mb-5 leading-tight">
+          <div class="absolute inset-0 flex translate-y-10 flex-col items-center justify-center bg-[#8a561f] p-8 text-center opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100">
+            <h3 class="mb-5 font-luxury text-3xl font-semibold leading-tight text-white">
               {item.title}
             </h3>
 
-            <p class="text-white/90 leading-relaxed">
+            <p class="leading-relaxed text-white/90">
               {item.text}
             </p>
           </div>
         </div>
       ))}
-
     </div>
 
     <a
       href={config.whatsapp("Olá! Gostaria de agendar um horário.")}
       target="_blank"
       rel="noopener noreferrer"
+      aria-label="Agendar pelo WhatsApp (abre em nova aba)"
       class={`${ui.buttonPrimary} mt-16`}
     >
       Agende sua experiência exclusiva
     </a>
-
   </div>
 </section>

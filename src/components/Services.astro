@@ -1,50 +1,44 @@
 ---
 import { Image } from "astro:assets";
 
+import { imagens } from "../data/imagens";
 import { ui } from "../data/ui";
-
-import cabelo from "../assets/images/services/cabelo.jpg";
-import depilacao from "../assets/images/services/depilacao.jpg";
-import maquiagem from "../assets/images/services/maquiagem.jpg";
-import saudeCapilar from "../assets/images/services/saude-capilar.jpg";
-import sobrancelhas from "../assets/images/services/sobrancelhas.jpg";
-import unhas from "../assets/images/services/unhas.jpg";
 
 const services = [
   {
     title: "Cabelo",
     slug: "cabelo",
-    image: cabelo,
+    image: imagens.cabelo,
     text: "Cuidados completos para fios mais bonitos, saudáveis e alinhados à sua beleza.",
   },
   {
     title: "Depilação",
     slug: "depilacao",
-    image: depilacao,
+    image: imagens.depilacao,
     text: "Técnicas de depilação que proporcionam conforto, suavidade e uma pele bem cuidada, valorizando sua beleza e bem-estar.",
   },
   {
     title: "Maquiagem",
     slug: "maquiagem",
-    image: maquiagem,
+    image: imagens.maquiagem,
     text: "Produções sofisticadas para eventos, festas e ocasiões especiais, realçando sua beleza com elegância.",
   },
   {
     title: "Saúde Capilar",
     slug: "saude-capilar",
-    image: saudeCapilar,
+    image: imagens.saudeCapilar,
     text: "Protocolos capilares para fortalecer, tratar e devolver vida aos fios.",
   },
   {
     title: "Sobrancelhas",
     slug: "sobrancelhas",
-    image: sobrancelhas,
+    image: imagens.sobrancelhas,
     text: "Design e modelagem para realçar sua expressão natural.",
   },
   {
     title: "Unhas",
     slug: "unhas",
-    image: unhas,
+    image: imagens.unhas,
     text: "Unhas impecáveis com acabamento elegante e cuidado em cada detalhe.",
   },
 ];
@@ -53,18 +47,23 @@ const services = [
 <section
   id="servicos"
   class={`bg-black text-white ${ui.section}`}
+  aria-labelledby="servicos-title"
 >
   <div class={`${ui.container} text-center`}>
     <span class={ui.eyebrow}>
       Nossos Serviços
     </span>
 
-    <h2 class={`${ui.title} text-[#8a561f] mt-4 mb-4`}>
+    <h2
+      id="servicos-title"
+      class={`${ui.title} mt-4 mb-4 text-[#8a561f]`}
+    >
       Nossos Serviços
     </h2>
 
-    <p class={`${ui.paragraph} max-w-3xl mx-auto mb-14`}>
-      Do cabelo à depilação, cada detalhe é cuidado com sofisticação, produtos de alta performance e profissionais que entendem o seu estilo.
+    <p class={`${ui.paragraph} mx-auto mb-14 max-w-3xl`}>
+      Do cabelo à depilação, cada detalhe é cuidado com sofisticação, produtos
+      de alta performance e profissionais que entendem o seu estilo.
     </p>
 
     <div class="grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
@@ -72,13 +71,14 @@ const services = [
         <a
           href={`/servicos/${service.slug}`}
           class="group block text-left"
+          aria-label={`Conheça o serviço de ${service.title}`}
         >
           <article class="h-full">
             <div class={`${ui.imageCard} mb-6`}>
               <Image
                 src={service.image}
                 alt={service.title}
-                class="w-full h-64 object-cover group-hover:scale-110 transition duration-700"
+                class="h-64 w-full object-cover transition duration-700 group-hover:scale-110"
                 widths={[320, 480, 640, 768]}
                 sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                 loading="lazy"
@@ -86,7 +86,7 @@ const services = [
               />
             </div>
 
-            <h3 class="font-luxury text-3xl font-semibold text-yellow-400 mb-4">
+            <h3 class="mb-4 font-luxury text-3xl font-semibold text-yellow-400">
               {service.title}
             </h3>
 
@@ -94,9 +94,12 @@ const services = [
               {service.text}
             </p>
 
-            <span class="inline-flex items-center gap-2 text-yellow-400 font-semibold group-hover:text-yellow-300 transition">
+            <span class="inline-flex items-center gap-2 font-semibold text-yellow-400 transition group-hover:text-yellow-300">
               Saiba mais
-              <span class="group-hover:translate-x-1 transition-transform">
+              <span
+                class="transition-transform group-hover:translate-x-1"
+                aria-hidden="true"
+              >
                 →
               </span>
             </span>

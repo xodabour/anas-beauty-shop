@@ -1,47 +1,65 @@
 ---
 import { Image } from "astro:assets";
 
-import { config } from "../data/config";
+import { imagens } from "../data/imagens";
 import { ui } from "../data/ui";
 
-import img01 from "../assets/images/gallery/01.jpeg";
-import img02 from "../assets/images/gallery/02.jpeg";
-import img03 from "../assets/images/gallery/03.jpeg";
-import img04 from "../assets/images/gallery/04.jpeg";
-import img05 from "../assets/images/gallery/05.jpeg";
-import img06 from "../assets/images/gallery/06.jpeg";
-
 const photos = [
-  { src: img01, type: "unhas" },
-  { src: img02, type: "unhas" },
-  { src: img03, type: "unhas" },
-  { src: img04, type: "cabelo" },
-  { src: img05, type: "cabelo" },
-  { src: img06, type: "cabelo" },
+  {
+    src: imagens.gallery01,
+    type: "unhas",
+    alt: "Unhas finalizadas no Ana's Beauty Shop",
+  },
+  {
+    src: imagens.gallery02,
+    type: "unhas",
+    alt: "Alongamento e acabamento de unhas no Ana's Beauty Shop",
+  },
+  {
+    src: imagens.gallery03,
+    type: "unhas",
+    alt: "Unhas decoradas realizadas no Ana's Beauty Shop",
+  },
+  {
+    src: imagens.gallery04,
+    type: "cabelo",
+    alt: "Resultado de procedimento capilar no Ana's Beauty Shop",
+  },
+  {
+    src: imagens.gallery05,
+    type: "cabelo",
+    alt: "Transformação capilar realizada no Ana's Beauty Shop",
+  },
+  {
+    src: imagens.gallery06,
+    type: "cabelo",
+    alt: "Cabelo finalizado com brilho e movimento no Ana's Beauty Shop",
+  },
 ];
 ---
 
 <section
-  data-aos="zoom-in"
   class={`bg-black text-white ${ui.section}`}
+  aria-labelledby="gallery-title"
 >
   <div class={ui.container}>
-
-    <div class="text-center mb-16">
+    <div class="mb-16 text-center">
       <span class={ui.eyebrowSmall}>
         Nossa Galeria
       </span>
 
-      <h2 class={`${ui.title} mt-4`}>
+      <h2
+        id="gallery-title"
+        class={`${ui.title} mt-4`}
+      >
         Inspire-se com nossos trabalhos
       </h2>
     </div>
 
-    <div class="grid md:grid-cols-3 gap-6">
-
+    <div class="grid gap-6 md:grid-cols-3">
       {photos.map((photo) => (
-        <div
-          class={`relative rounded-3xl overflow-hidden group ${
+        <figure
+          class={`group relative overflow-hidden rounded-3xl ${
             photo.type === "cabelo"
               ? "h-[500px]"
               : "h-[260px]"
@@ -49,31 +67,30 @@ const photos = [
         >
           <Image
             src={photo.src}
-            alt={config.nome}
-            class={`w-full h-full group-hover:scale-110 transition duration-700 ${
+            alt={photo.alt}
+            class={`h-full w-full transition duration-700 group-hover:scale-110 ${
               photo.type === "cabelo"
                 ? "object-cover object-top"
                 : "object-cover"
             }`}
             widths={[320, 480, 640, 768]}
-            sizes="(max-width:768px) 100vw, 33vw"
+            sizes="(max-width: 768px) 100vw, 33vw"
             loading="lazy"
             decoding="async"
           />
 
           <div
-            class="absolute inset-0 bg-gradient-to-t from-black/80 via-black/20 to-transparent opacity-0 group-hover:opacity-100 transition duration-500 flex items-end p-8"
+            class="absolute inset-0 flex items-end bg-gradient-to-t from-black/80 via-black/20 to-transparent p-8 opacity-0 transition duration-500 group-hover:opacity-100"
           >
             <span
-              class="bg-yellow-500 text-black px-6 py-3 rounded-full font-semibold"
+              class="rounded-full bg-yellow-500 px-6 py-3 font-semibold text-black"
+              aria-hidden="true"
             >
               Ver Mais
             </span>
           </div>
-        </div>
+        </figure>
       ))}
-
     </div>
-
   </div>
 </section>

@@ -30,7 +30,7 @@ const faqSchema = {
 
 <section class={`bg-[#080808] text-white ${ui.section}`}>
   <div class={ui.containerSmall}>
-    <div class="text-center mb-16">
+    <div class="mb-16 text-center">
       <span class={ui.eyebrow}>
         Perguntas Frequentes
       </span>
@@ -39,7 +39,7 @@ const faqSchema = {
         Tire suas dúvidas
       </h2>
 
-      <p class={`${ui.paragraph} mt-6 max-w-3xl mx-auto`}>
+      <p class={`${ui.paragraph} mx-auto mt-6 max-w-3xl`}>
         Separamos algumas respostas para as dúvidas mais comuns sobre nossos
         serviços.
       </p>
@@ -48,14 +48,17 @@ const faqSchema = {
     <div class="space-y-6">
       {servico.faq.map((item) => (
         <details
-          class="group bg-black border border-yellow-500/20 rounded-3xl p-6 open:border-yellow-500 transition-all"
+          class="group rounded-3xl border border-yellow-500/20 bg-black p-6 transition-all open:border-yellow-500"
         >
-          <summary class="flex items-center justify-between cursor-pointer list-none">
-            <h3 class="font-semibold text-lg md:text-xl text-yellow-400 pr-4">
+          <summary class="flex cursor-pointer list-none items-center justify-between">
+            <h3 class="pr-4 text-lg font-semibold text-yellow-400 md:text-xl">
               {item.pergunta}
             </h3>
 
-            <span class="text-yellow-500 text-3xl group-open:rotate-45 transition-transform duration-300">
+            <span
+              class="text-3xl text-yellow-500 transition-transform duration-300 group-open:rotate-45"
+              aria-hidden="true"
+            >
               +
             </span>
           </summary>

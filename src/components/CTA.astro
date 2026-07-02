@@ -4,15 +4,18 @@ import { ui } from "../data/ui";
 ---
 
 <section
-  data-aos="zoom-in"
   class={`bg-black text-white ${ui.section}`}
+  aria-labelledby="cta-title"
 >
-  <div class={`${ui.containerSmall} text-center border border-yellow-500/30 rounded-[2rem] p-12 bg-[#111111]`}>
+  <div class={`${ui.containerSmall} rounded-[2rem] border border-yellow-500/30 bg-[#111111] p-12 text-center`}>
     <span class={ui.eyebrowSmall}>
       Agende seu horário
     </span>
 
-    <h2 class={`${ui.title} mt-4 mb-6`}>
+    <h2
+      id="cta-title"
+      class={`${ui.title} mt-4 mb-6`}
+    >
       Pronta para realçar sua beleza?
     </h2>
 
@@ -21,11 +24,10 @@ import { ui } from "../data/ui";
     </p>
 
     <a
-      href={config.whatsapp(
-        "Olá! Gostaria de agendar um horário."
-      )}
+      href={config.whatsapp("Olá! Gostaria de agendar um horário.")}
       target="_blank"
       rel="noopener noreferrer"
+      aria-label="Agendar pelo WhatsApp (abre em nova aba)"
       class={ui.buttonPrimary}
     >
       Agendar pelo WhatsApp

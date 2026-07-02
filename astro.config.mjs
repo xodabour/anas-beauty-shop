@@ -10,6 +10,8 @@ import tailwindcss from "@tailwindcss/vite";
 export default defineConfig({
   site: "https://www.anasbeautyshop.com.br",
 
+  compressHTML: true,
+
   vite: {
     plugins: [tailwindcss()],
   },

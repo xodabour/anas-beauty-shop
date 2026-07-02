@@ -1,4 +1,6 @@
 ---
+import { Image } from "astro:assets";
+
 import type { HeroServicoData } from "../../types/componentes";
 import { ui } from "../../data/ui";
 
@@ -9,48 +11,67 @@ interface Props {
 const { servico } = Astro.props as Props;
 ---
 
-<section class="relative min-h-[85vh] flex items-center bg-black overflow-hidden">
-  <div
-    class="absolute inset-0 bg-cover bg-center"
-    style={`background-image: url('${servico.imagemHero}');`}
-  ></div>
+<section class="relative flex min-h-[85vh] items-center overflow-hidden bg-black">
+  {
+    typeof servico.imagemHero === "string" ? (
+      <div
+        class="absolute inset-0 bg-cover bg-center"
+        style={`background-image: url('${servico.imagemHero}');`}
+      />
+    ) : (
+      <Image
+        src={servico.imagemHero}
+        alt={servico.titulo}
+        class="absolute inset-0 h-full w-full object-cover"
+        widths={[640, 1024, 1600, 1920]}
+        sizes="100vw"
+        loading="eager"
+        fetchpriority="high"
+      />
+    )
+  }
 
   <div class="absolute inset-0 bg-black/70"></div>
   <div class="absolute inset-0 bg-gradient-to-r from-black via-black/80 to-transparent"></div>
 
-  <div class={`relative z-10 ${ui.container} px-6 pt-32 pb-20 w-full`}>
+  <div class={`relative z-10 w-full ${ui.container} px-6 pt-32 pb-20`}>
     <div class="max-w-3xl">
-      {servico.categoria && (
-        <span class="text-yellow-500 uppercase tracking-[0.35em] text-xs md:text-sm">
-          {servico.categoria}
-        </span>
-      )}
+      {
+        servico.categoria && (
+          <span class="text-xs uppercase tracking-[0.35em] text-yellow-500 md:text-sm">
+            {servico.categoria}
+          </span>
+        )
+      }
 
       <h1 class={`${ui.titleHero} mt-6`}>
         {servico.titulo}
       </h1>
 
-      <p class={`${ui.paragraph} md:text-xl mt-6 mb-8`}>
+      <p class={`${ui.paragraph} mt-6 mb-8 md:text-xl`}>
         {servico.subtitulo}
       </p>
 
-      {servico.preco && (
-        <div class="inline-block bg-[#111111] border border-yellow-500/20 rounded-2xl px-6 py-4 mb-8">
-          <span class="text-gray-400 text-sm block mb-1">
-            Valor
-          </span>
+      {
+        servico.preco && (
+          <div class="mb-8 inline-block rounded-2xl border border-yellow-500/20 bg-[#111111] px-6 py-4">
+            <span class="mb-1 block text-sm text-gray-400">
+              Valor
+            </span>
 
-          <strong class="text-yellow-400 text-2xl">
-            {servico.preco}
-          </strong>
-        </div>
-      )}
+            <strong class="text-2xl text-yellow-400">
+              {servico.preco}
+            </strong>
+          </div>
+        )
+      }
 
       <div>
         <a
           href={servico.whatsapp}
           target="_blank"
           rel="noopener noreferrer"
+          aria-label="Agendar pelo WhatsApp (abre em nova aba)"
           class={ui.buttonPrimary}
         >
           Agendar pelo WhatsApp

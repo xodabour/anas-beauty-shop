@@ -22,7 +22,10 @@ const { servico } = Astro.props as Props;
     <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-5">
       {servico.beneficios.map((beneficio) => (
         <div class={`${ui.card} p-6`}>
-          <div class="text-yellow-500 text-3xl mb-4">
+          <div
+            class="mb-4 text-3xl text-yellow-500"
+            aria-hidden="true"
+          >
             ✓
           </div>
 

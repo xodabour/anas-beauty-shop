@@ -1,11 +1,11 @@
 import type { ImageMetadata } from "astro";
 
-export interface FAQItem {
+export type FAQItem = {
   pergunta: string;
   resposta: string;
-}
+};
 
-export interface Procedimento {
+export type Procedimento = {
   slug: string;
   categoria: string;
 
@@ -29,4 +29,4 @@ export interface Procedimento {
   beneficios: string[];
 
   faq: FAQItem[];
-}
+};

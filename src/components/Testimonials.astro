@@ -2,15 +2,20 @@
 import { ui } from "../data/ui";
 ---
 
-<section class={`bg-[#111111] text-white ${ui.section}`}>
+<section
+  class={`bg-[#111111] text-white ${ui.section}`}
+  aria-labelledby="testimonials-title"
+>
   <div class={ui.containerMedium}>
-
-    <div class="text-center mb-16">
+    <div class="mb-16 text-center">
       <span class={ui.eyebrowSmall}>
         Depoimentos
       </span>
 
-      <h2 class={`${ui.title} mt-4`}>
+      <h2
+        id="testimonials-title"
+        class={`${ui.title} mt-4`}
+      >
         O que nossas clientes dizem
       </h2>
 
@@ -32,6 +37,5 @@ import { ui } from "../data/ui";
         data-elfsight-app-lazy
       ></div>
     </div>
-
   </div>
 </section>

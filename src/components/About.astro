@@ -6,17 +6,21 @@ import { ui } from "../data/ui";
 <section
   id="sobre"
   class={`bg-[#111111] text-white ${ui.section}`}
+  aria-labelledby="sobre-title"
 >
   <div class={`${ui.containerSmall} text-center`}>
     <span class={ui.eyebrowSmall}>
       Sobre o salão
     </span>
 
-    <h2 class={`${ui.title} mt-4 mb-6`}>
+    <h2
+      id="sobre-title"
+      class={`${ui.title} mt-4 mb-6`}
+    >
       Beleza com elegância e cuidado
     </h2>
 
-    <p class={`${ui.paragraph} max-w-3xl mx-auto`}>
+    <p class={`${ui.paragraph} mx-auto max-w-3xl`}>
       O {config.nome} é um espaço criado para valorizar sua beleza,
       autoestima e bem-estar, oferecendo um atendimento acolhedor em
       {config.cidade} - {config.estado}.

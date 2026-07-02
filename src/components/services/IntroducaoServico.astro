@@ -12,7 +12,7 @@ const { servico } = Astro.props as Props;
 ---
 
 <section class={`bg-[#080808] ${ui.sectionAlt}`}>
-  <div class={`${ui.containerMedium} grid lg:grid-cols-2 gap-12 items-center`}>
+  <div class={`${ui.containerMedium} grid items-center gap-12 lg:grid-cols-2`}>
     <div>
       <span class={ui.eyebrowSmall}>
         Sobre o procedimento
@@ -32,27 +32,27 @@ const { servico } = Astro.props as Props;
     </div>
 
     <div class={ui.imageCard}>
-  {
-    typeof servico.imagemDestaque === "string" ? (
-      <img
-        src={servico.imagemDestaque}
-        alt={servico.nome}
-        class="w-full h-[360px] md:h-[460px] object-cover"
-        loading="lazy"
-        decoding="async"
-      />
-    ) : (
-      <Image
-        src={servico.imagemDestaque}
-        alt={servico.nome}
-        class="w-full h-[360px] md:h-[460px] object-cover"
-        widths={[480, 640, 768, 1024]}
-        sizes="(max-width: 1024px) 100vw, 50vw"
-        loading="lazy"
-        decoding="async"
-      />
-    )
-  }
-</div>
+      {
+        typeof servico.imagemDestaque === "string" ? (
+          <img
+            src={servico.imagemDestaque}
+            alt={servico.nome}
+            class="h-[360px] w-full object-cover md:h-[460px]"
+            loading="lazy"
+            decoding="async"
+          />
+        ) : (
+          <Image
+            src={servico.imagemDestaque}
+            alt={servico.nome}
+            class="h-[360px] w-full object-cover md:h-[460px]"
+            widths={[480, 640, 768, 1024]}
+            sizes="(max-width: 1024px) 100vw, 50vw"
+            loading="lazy"
+            decoding="async"
+          />
+        )
+      }
+    </div>
   </div>
 </section>
