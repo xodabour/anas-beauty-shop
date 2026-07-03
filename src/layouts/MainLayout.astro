@@ -15,17 +15,21 @@ interface Props {
   canonical?: string;
 }
 
+const defaultSocialImage = "/images/og-image.jpg";
+
 const {
   title = `${config.nome} | Salão de Beleza em ${config.cidade}`,
   description = `${config.nome} em ${config.cidade}. Especialistas em cabelos, depilação, maquiagem, saúde capilar, sobrancelhas e unhas.`,
   keywords = "salão de beleza Balneário Camboriú, cabeleireiro, manicure, maquiagem, depilação, sobrancelha, saúde capilar",
-  image = "/images/hero-salao.png",
+  image = defaultSocialImage,
   canonical = config.site,
 } = Astro.props;
 
 const imageUrl = image.startsWith("http")
   ? image
   : `${config.site}${image}`;
+
+const isDefaultSocialImage = image === defaultSocialImage;
 
 const schema = {
   "@context": "https://schema.org",
@@ -103,6 +107,8 @@ const schema = {
     <meta property="og:description" content={description} />
     <meta property="og:image" content={imageUrl} />
     <meta property="og:image:alt" content={title} />
+    {isDefaultSocialImage && <meta property="og:image:width" content="1200" />}
+    {isDefaultSocialImage && <meta property="og:image:height" content="630" />}
     <meta property="og:url" content={canonical} />
 
     <meta name="twitter:card" content="summary_large_image" />

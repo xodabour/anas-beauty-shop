@@ -1,50 +1,71 @@
 ---
-import { Image } from "astro:assets";
+import { getImage } from "astro:assets";
 
 import { config } from "../data/config";
 import { imagens } from "../data/imagens";
 import { ui } from "../data/ui";
+
+const desktopWidths = [768, 1024, imagens.hero.width] as const;
+const mobileWidths = [320, 480, 640, 768] as const;
+
+async function createSrcSet(widths: readonly number[]) {
+  const images = await Promise.all(
+    widths.map((width) =>
+      getImage({
+        src: imagens.hero,
+        width,
+        format: "webp",
+      })
+    )
+  );
+
+  return images
+    .map((image, index) => `${image.src} ${widths[index]}w`)
+    .join(", ");
+}
+
+const desktopHeroSrcSet = await createSrcSet(desktopWidths);
+const mobileHeroSrcSet = await createSrcSet(mobileWidths);
+const mobileHeroFallback = await getImage({
+  src: imagens.hero,
+  width: 768,
+  format: "webp",
+});
 ---
 
 <section
   id="inicio"
   class="relative min-h-screen overflow-hidden bg-black md:flex md:items-center"
 >
-  <!-- Desktop -->
-  <Image
-    src={imagens.hero}
-    alt={`Equipe ${config.nome}`}
-    class="absolute inset-0 hidden h-full w-full scale-105 object-cover object-center md:block"
-    widths={[768, 1024, 1280, 1600, 1920]}
-    sizes="100vw"
-    loading="eager"
-    decoding="async"
-    fetchpriority="high"
-    draggable="false"
-  />
+  <div class="bg-black pt-24 md:absolute md:inset-0 md:pt-0">
+    <div class="relative flex items-center justify-center overflow-hidden bg-black px-4 md:absolute md:inset-0 md:block md:px-0">
+      <picture class="block md:absolute md:inset-0">
+        <source
+          media="(min-width: 768px)"
+          srcset={desktopHeroSrcSet}
+          sizes="100vw"
+          type="image/webp"
+        />
 
-  <div class="absolute inset-0 hidden bg-black/65 md:block"></div>
-  <div class="absolute inset-0 hidden bg-gradient-to-r from-black/80 via-black/50 to-transparent md:block"></div>
+        <img
+          src={mobileHeroFallback.src}
+          srcset={mobileHeroSrcSet}
+          sizes="100vw"
+          alt={`Equipe ${config.nome}`}
+          class="max-h-[520px] w-full object-contain md:absolute md:inset-0 md:h-full md:max-h-none md:scale-105 md:object-cover md:object-center"
+          width={imagens.hero.width}
+          height={imagens.hero.height}
+          loading="eager"
+          decoding="async"
+          fetchpriority="high"
+          draggable="false"
+        />
+      </picture>
 
-  <!-- Mobile -->
-  <div class="bg-black pt-24 md:hidden">
-    <div class="relative flex items-center justify-center overflow-hidden bg-black px-4">
-      <Image
-        src={imagens.hero}
-        alt={`Equipe ${config.nome}`}
-        class="max-h-[520px] w-full object-contain"
-        widths={[320, 480, 640, 768]}
-        sizes="100vw"
-        loading="eager"
-        decoding="async"
-        fetchpriority="high"
-        draggable="false"
-      />
-
-      <div class="absolute inset-x-0 bottom-0 h-72 bg-gradient-to-t from-black via-black/80 to-transparent"></div>
+      <div class="absolute inset-x-0 bottom-0 h-72 bg-gradient-to-t from-black via-black/80 to-transparent md:hidden"></div>
     </div>
 
-    <div class="relative z-10 -mt-16 bg-black px-7 pb-16 text-center">
+    <div class="relative z-10 -mt-16 bg-black px-7 pb-16 text-center md:hidden">
       <span class="text-xs font-medium uppercase tracking-[0.35em] text-yellow-400">
         {config.nome}
       </span>
@@ -69,6 +90,9 @@ import { ui } from "../data/ui";
       </a>
     </div>
   </div>
+
+  <div class="absolute inset-0 hidden bg-black/65 md:block"></div>
+  <div class="absolute inset-0 hidden bg-gradient-to-r from-black/80 via-black/50 to-transparent md:block"></div>
 
   <!-- Desktop -->
   <div class={`relative z-10 hidden w-full px-8 md:block ${ui.container}`}>

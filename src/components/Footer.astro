@@ -1,5 +1,8 @@
 ---
+import { Image } from "astro:assets";
+
 import { config } from "../data/config";
+import { imagens } from "../data/imagens";
 import { ui } from "../data/ui";
 ---
 
@@ -10,10 +13,14 @@ import { ui } from "../data/ui";
   <div class={`${ui.container} py-16`}>
     <div class="grid md:grid-cols-4 gap-12">
       <div>
-        <img
-          src="/images/logo-dourada.png"
+        <Image
+          src={imagens.logo}
           alt={config.nome}
           class="h-16 mb-6"
+          widths={[160, 240, 320]}
+          sizes="160px"
+          loading="lazy"
+          decoding="async"
         />
 
         <p class={ui.paragraph}>
