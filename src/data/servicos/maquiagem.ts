@@ -50,7 +50,8 @@ export const maquiagem = {
     {
       titulo: "Maquiagem Social",
       texto:
-        "Produção elegante para jantares, encontros, eventos sociais e ocasiões especiais."
+        "Produção elegante para jantares, encontros, eventos sociais e ocasiões especiais.",
+      procedimentoSlug: "maquiagem"
     },
     {
       titulo: "Maquiagem para Festa",

@@ -25,7 +25,7 @@ const { servico } = Astro.props as Props;
       <span>/</span>
 
       <a
-        href="/#servicos"
+        href="/servicos"
         class="hover:text-yellow-500 transition"
       >
         Serviços
@@ -33,7 +33,10 @@ const { servico } = Astro.props as Props;
 
       <span>/</span>
 
-      <span class="text-yellow-500">
+      <span
+        class="text-yellow-500"
+        aria-current="page"
+      >
         {servico.nome}
       </span>
     </nav>

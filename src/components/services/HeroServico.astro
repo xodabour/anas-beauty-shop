@@ -9,6 +9,18 @@ interface Props {
 }
 
 const { servico } = Astro.props as Props;
+
+const categoriaLinks: Record<string, string> = {
+  Cabelo: "/servicos/cabelo",
+  Depilação: "/servicos/depilacao",
+  Maquiagem: "/servicos/maquiagem",
+  Sobrancelhas: "/servicos/sobrancelhas",
+  Unhas: "/servicos/unhas",
+};
+
+const categoriaHref = servico.categoria
+  ? categoriaLinks[servico.categoria]
+  : undefined;
 ---
 
 <section class="relative flex min-h-[85vh] items-center overflow-hidden bg-black">
@@ -26,6 +38,7 @@ const { servico } = Astro.props as Props;
         widths={[640, 1024, 1600, 1920]}
         sizes="100vw"
         loading="eager"
+        decoding="async"
         fetchpriority="high"
       />
     )
@@ -37,7 +50,18 @@ const { servico } = Astro.props as Props;
   <div class={`relative z-10 w-full ${ui.container} px-6 pt-32 pb-20`}>
     <div class="max-w-3xl">
       {
-        servico.categoria && (
+        servico.categoria && categoriaHref && (
+          <a
+            href={categoriaHref}
+            class="text-xs uppercase tracking-[0.35em] text-yellow-500 md:text-sm"
+          >
+            {servico.categoria}
+          </a>
+        )
+      }
+
+      {
+        servico.categoria && !categoriaHref && (
           <span class="text-xs uppercase tracking-[0.35em] text-yellow-500 md:text-sm">
             {servico.categoria}
           </span>

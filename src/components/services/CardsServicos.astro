@@ -6,6 +6,9 @@ interface Props {
 }
 
 const { servico } = Astro.props as Props;
+
+const cardClass =
+  "group block bg-[#111111] rounded-3xl border border-yellow-500/20 p-8 hover:border-yellow-500 hover:-translate-y-2 transition-all duration-500";
 ---
 
 <section class="bg-black text-white py-24 px-6">
@@ -31,32 +34,53 @@ const { servico } = Astro.props as Props;
     <div class="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
 
       {servico.servicosOferecidos.map((item) => (
-
-        <article
-          class="group bg-[#111111] rounded-3xl border border-yellow-500/20 p-8 hover:border-yellow-500 hover:-translate-y-2 transition-all duration-500"
-        >
-
-          <div
-            class="w-16 h-16 rounded-full bg-yellow-500/10 border border-yellow-500/30 flex items-center justify-center text-3xl text-yellow-500 mb-6"
+        item.procedimentoSlug ? (
+          <a
+            href={`/procedimentos/${item.procedimentoSlug}`}
+            class={cardClass}
+            aria-label={`Conheça ${item.titulo}`}
           >
-            ✦
-          </div>
+            <div
+              class="w-16 h-16 rounded-full bg-yellow-500/10 border border-yellow-500/30 flex items-center justify-center text-3xl text-yellow-500 mb-6"
+            >
+              ✦
+            </div>
 
-          <h3
-            class="font-luxury text-3xl text-yellow-400 mb-5"
-          >
-            {item.titulo}
-          </h3>
+            <h3
+              class="font-luxury text-3xl text-yellow-400 mb-5"
+            >
+              {item.titulo}
+            </h3>
 
-          <p
-            class="text-gray-300 leading-relaxed"
-          >
-            {item.texto}
-          </p>
+            <p
+              class="text-gray-300 leading-relaxed"
+            >
+              {item.texto}
+            </p>
+          </a>
+        ) : (
+          <article class={cardClass}>
+            <div
+              class="w-16 h-16 rounded-full bg-yellow-500/10 border border-yellow-500/30 flex items-center justify-center text-3xl text-yellow-500 mb-6"
+            >
+              ✦
+            </div>
 
-        </article>
+            <h3
+              class="font-luxury text-3xl text-yellow-400 mb-5"
+            >
+              {item.titulo}
+            </h3>
 
+            <p
+              class="text-gray-300 leading-relaxed"
+            >
+              {item.texto}
+            </p>
+          </article>
+        )
       ))}
+
 
     </div>
 

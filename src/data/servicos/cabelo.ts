@@ -49,11 +49,13 @@ export const cabelo = {
   servicosOferecidos: [
     {
       titulo: "Corte Feminino",
-      texto: "Cortes pensados para valorizar o formato do rosto, o estilo pessoal e a praticidade do dia a dia."
+      texto: "Cortes pensados para valorizar o formato do rosto, o estilo pessoal e a praticidade do dia a dia.",
+      procedimentoSlug: "corte"
     },
     {
       titulo: "Escova",
-      texto: "Finalização elegante para deixar os fios alinhados, leves, brilhosos e com movimento natural."
+      texto: "Finalização elegante para deixar os fios alinhados, leves, brilhosos e com movimento natural.",
+      procedimentoSlug: "escova"
     },
     {
       titulo: "Escova Modelada",
@@ -61,7 +63,8 @@ export const cabelo = {
     },
     {
       titulo: "Coloração",
-      texto: "Mudança ou renovação da cor dos fios com atenção ao tom desejado e à saúde capilar."
+      texto: "Mudança ou renovação da cor dos fios com atenção ao tom desejado e à saúde capilar.",
+      procedimentoSlug: "coloracao"
     },
     {
       titulo: "Retoque de Raiz",
@@ -69,7 +72,8 @@ export const cabelo = {
     },
     {
       titulo: "Luzes e Mechas",
-      texto: "Técnicas para iluminar os fios com naturalidade, elegância e acabamento personalizado."
+      texto: "Técnicas para iluminar os fios com naturalidade, elegância e acabamento personalizado.",
+      procedimentoSlug: "mechas"
     },
     {
       titulo: "Morena Iluminada",
@@ -77,7 +81,8 @@ export const cabelo = {
     },
     {
       titulo: "Hidratação",
-      texto: "Tratamento para devolver maciez, brilho e vitalidade aos cabelos ressecados."
+      texto: "Tratamento para devolver maciez, brilho e vitalidade aos cabelos ressecados.",
+      procedimentoSlug: "hidratacao"
     },
     {
       titulo: "Reconstrução Capilar",
@@ -93,7 +98,8 @@ export const cabelo = {
     },
     {
       titulo: "Progressiva e Selagem",
-      texto: "Alinhamento dos fios com acabamento elegante, redução de volume e mais praticidade na rotina."
+      texto: "Alinhamento dos fios com acabamento elegante, redução de volume e mais praticidade na rotina.",
+      procedimentoSlug: "progressiva"
     },
     {
       titulo: "Cronograma Capilar",
@@ -101,7 +107,8 @@ export const cabelo = {
     },
     {
       titulo: "Penteados",
-      texto: "Produções elegantes para eventos, festas, casamentos e ocasiões especiais."
+      texto: "Produções elegantes para eventos, festas, casamentos e ocasiões especiais.",
+      procedimentoSlug: "penteados"
     },
     {
       titulo: "Tratamentos para Queda",

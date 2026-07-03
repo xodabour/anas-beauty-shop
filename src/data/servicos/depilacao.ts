@@ -50,17 +50,20 @@ export const depilacao = {
     {
       titulo: "Depilação Facial",
       texto:
-        "Remoção dos pelos faciais com cuidado e precisão para um acabamento delicado."
+        "Remoção dos pelos faciais com cuidado e precisão para um acabamento delicado.",
+      procedimentoSlug: "depilacao-rosto"
     },
     {
       titulo: "Buço",
       texto:
-        "Procedimento rápido para remover os pelos da região do buço, deixando a pele uniforme."
+        "Procedimento rápido para remover os pelos da região do buço, deixando a pele uniforme.",
+      procedimentoSlug: "depilacao-buco"
     },
     {
       titulo: "Axilas",
       texto:
-        "Depilação das axilas com conforto e acabamento limpo."
+        "Depilação das axilas com conforto e acabamento limpo.",
+      procedimentoSlug: "depilacao-axila"
     },
     {
       titulo: "Braços",
@@ -70,17 +73,20 @@ export const depilacao = {
     {
       titulo: "Pernas",
       texto:
-        "Depilação completa ou meia perna para um resultado duradouro."
+        "Depilação completa ou meia perna para um resultado duradouro.",
+      procedimentoSlug: "depilacao-perna-inteira"
     },
     {
       titulo: "Virilha",
       texto:
-        "Procedimento realizado com discrição, higiene e cuidado para maior conforto."
+        "Procedimento realizado com discrição, higiene e cuidado para maior conforto.",
+      procedimentoSlug: "depilacao-virilha"
     },
     {
       titulo: "Depilação Corporal",
       texto:
-        "Atendimento personalizado para diferentes regiões do corpo."
+        "Atendimento personalizado para diferentes regiões do corpo.",
+      procedimentoSlug: "combo-depilacao"
     }
   ],
 

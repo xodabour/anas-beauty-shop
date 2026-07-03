@@ -50,7 +50,8 @@ export const saudeCapilar = {
     {
       titulo: "Hidratação",
       texto:
-        "Reposição de água para devolver maciez, brilho e movimento aos cabelos."
+        "Reposição de água para devolver maciez, brilho e movimento aos cabelos.",
+      procedimentoSlug: "hidratacao"
     },
     {
       titulo: "Nutrição",

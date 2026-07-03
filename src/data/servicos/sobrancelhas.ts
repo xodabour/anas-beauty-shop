@@ -50,7 +50,8 @@ export const sobrancelhas = {
     {
       titulo: "Design de Sobrancelhas",
       texto:
-        "Modelagem personalizada para valorizar o olhar e harmonizar o formato do rosto."
+        "Modelagem personalizada para valorizar o olhar e harmonizar o formato do rosto.",
+      procedimentoSlug: "design-de-sobrancelhas"
     },
     {
       titulo: "Limpeza de Sobrancelhas",
@@ -60,7 +61,8 @@ export const sobrancelhas = {
     {
       titulo: "Henna",
       texto:
-        "Aplicação de henna para preencher falhas e dar mais definição às sobrancelhas."
+        "Aplicação de henna para preencher falhas e dar mais definição às sobrancelhas.",
+      procedimentoSlug: "design-de-sobrancelhas-com-henna"
     },
     {
       titulo: "Correção de Formato",

@@ -50,12 +50,14 @@ export const unhas = {
     {
       titulo: "Manicure",
       texto:
-        "Cuidado completo com as unhas das mãos, acabamento delicado e esmaltação elegante."
+        "Cuidado completo com as unhas das mãos, acabamento delicado e esmaltação elegante.",
+      procedimentoSlug: "manicure"
     },
     {
       titulo: "Pedicure",
       texto:
-        "Cuidados para os pés com higiene, conforto e acabamento impecável."
+        "Cuidados para os pés com higiene, conforto e acabamento impecável.",
+      procedimentoSlug: "pedicure"
     },
     {
       titulo: "Esmaltação",
@@ -65,22 +67,26 @@ export const unhas = {
     {
       titulo: "Esmaltação em Gel",
       texto:
-        "Ideal para quem busca brilho intenso, resistência e maior durabilidade."
+        "Ideal para quem busca brilho intenso, resistência e maior durabilidade.",
+      procedimentoSlug: "esmaltacao-em-gel"
     },
     {
       titulo: "Alongamento de Unhas",
       texto:
-        "Técnica para quem deseja unhas mais longas, elegantes e bem estruturadas."
+        "Técnica para quem deseja unhas mais longas, elegantes e bem estruturadas.",
+      procedimentoSlug: "fibra-de-vidro"
     },
     {
       titulo: "Manutenção",
       texto:
-        "Manutenção das unhas em gel ou alongamento para preservar beleza, formato e resistência."
+        "Manutenção das unhas em gel ou alongamento para preservar beleza, formato e resistência.",
+      procedimentoSlug: "manutencao-fibra-de-vidro"
     },
     {
       titulo: "Spa dos Pés",
       texto:
-        "Momento de cuidado e relaxamento para deixar os pés mais macios e bem cuidados."
+        "Momento de cuidado e relaxamento para deixar os pés mais macios e bem cuidados.",
+      procedimentoSlug: "terapia-podal"
     },
     {
       titulo: "Cuticulagem",

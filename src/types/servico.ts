@@ -6,6 +6,7 @@ export type GaleriaImagem = ImageMetadata | string;
 export type ServicoOferecido = {
   titulo: string;
   texto: string;
+  procedimentoSlug?: string;
 };
 
 export type DiferencialServico = {

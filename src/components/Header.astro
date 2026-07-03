@@ -13,7 +13,10 @@ import { ui } from "../data/ui";
 >
   <div class={`${ui.container} py-4`}>
     <div class="grid grid-cols-3 items-center">
-      <nav class="hidden md:flex items-center gap-8 text-white font-medium">
+      <nav
+        class="hidden md:flex items-center gap-8 text-white font-medium"
+        aria-label="Navegação principal"
+      >
         <a href="/" class="hover:text-yellow-500 transition">Início</a>
         <a href="/servicos" class="hover:text-yellow-500 transition">Serviços</a>
         <a href="/#equipe" class="hover:text-yellow-500 transition">Nossa Equipe</a>
@@ -34,7 +37,10 @@ import { ui } from "../data/ui";
         </a>
       </div>
 
-      <nav class="hidden md:flex justify-end items-center gap-8 text-white font-medium">
+      <nav
+        class="hidden md:flex justify-end items-center gap-8 text-white font-medium"
+        aria-label="Navegação secundária"
+      >
         <a href="/#sobre" class="hover:text-yellow-500 transition">Sobre Nós</a>
 
         <a
@@ -94,7 +100,10 @@ import { ui } from "../data/ui";
       </button>
     </div>
 
-    <nav class="flex flex-col text-center px-8 py-8 gap-6 text-lg font-medium">
+    <nav
+      class="flex flex-col text-center px-8 py-8 gap-6 text-lg font-medium"
+      aria-label="Navegação mobile"
+    >
       <a href="/" class="mobile-link text-white hover:text-yellow-500 transition">Início</a>
       {listaServicosDestaque.map((servico) => (
         <a

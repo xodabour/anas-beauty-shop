@@ -10,6 +10,10 @@ const heroImage = await getHeroImageSources();
   id="inicio"
   class="relative min-h-screen overflow-hidden bg-black md:flex md:items-center"
 >
+  <h1 class="sr-only">
+    Sua beleza merece uma experiência inesquecível.
+  </h1>
+
   <div class="bg-black pt-24 md:absolute md:inset-0 md:pt-0">
     <div class="relative flex items-center justify-center overflow-hidden bg-black px-4 md:absolute md:inset-0 md:block md:px-0">
       <picture class="block md:absolute md:inset-0">
@@ -43,9 +47,12 @@ const heroImage = await getHeroImageSources();
         {config.nome}
       </span>
 
-      <h1 class="mt-5 mb-6 font-luxury text-4xl font-semibold leading-tight text-white">
+      <p
+        class="mt-5 mb-6 font-luxury text-4xl font-semibold leading-tight text-white"
+        aria-hidden="true"
+      >
         Sua beleza merece a melhor das experiências
-      </h1>
+      </p>
 
       <p class={`${ui.paragraph} mb-8`}>
         Cada detalhe é pensado para realçar sua essência com sofisticação,
@@ -74,9 +81,12 @@ const heroImage = await getHeroImageSources();
         {config.nome}
       </span>
 
-      <h1 class="mt-6 max-w-4xl font-luxury text-5xl font-semibold leading-[1.1] text-white md:text-6xl lg:text-7xl">
+      <p
+        class="mt-6 max-w-4xl font-luxury text-5xl font-semibold leading-[1.1] text-white md:text-6xl lg:text-7xl"
+        aria-hidden="true"
+      >
         Sua beleza merece uma experiência inesquecível.
-      </h1>
+      </p>
 
       <p class={`${ui.paragraph} mt-8 mb-12 max-w-2xl md:text-xl`}>
         Sofisticação, elegância e bem-estar em um ambiente pensado para você em
