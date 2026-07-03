@@ -29,3 +29,12 @@ export type FAQServicoData = {
 export type CTAAgendamentoData = {
   whatsapp: string;
 };
+
+export type ImagePreloadData = {
+  href: string;
+  srcset?: string;
+  sizes?: string;
+  media?: string;
+  type?: string;
+  fetchpriority?: "high" | "low" | "auto";
+};

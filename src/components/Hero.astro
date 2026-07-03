@@ -1,36 +1,9 @@
 ---
-import { getImage } from "astro:assets";
-
 import { config } from "../data/config";
-import { imagens } from "../data/imagens";
+import { getHeroImageSources } from "../data/hero-image";
 import { ui } from "../data/ui";
 
-const desktopWidths = [768, 1024, imagens.hero.width] as const;
-const mobileWidths = [320, 480, 640, 768] as const;
-
-async function createSrcSet(widths: readonly number[]) {
-  const images = await Promise.all(
-    widths.map((width) =>
-      getImage({
-        src: imagens.hero,
-        width,
-        format: "webp",
-      })
-    )
-  );
-
-  return images
-    .map((image, index) => `${image.src} ${widths[index]}w`)
-    .join(", ");
-}
-
-const desktopHeroSrcSet = await createSrcSet(desktopWidths);
-const mobileHeroSrcSet = await createSrcSet(mobileWidths);
-const mobileHeroFallback = await getImage({
-  src: imagens.hero,
-  width: 768,
-  format: "webp",
-});
+const heroImage = await getHeroImageSources();
 ---
 
 <section
@@ -42,19 +15,19 @@ const mobileHeroFallback = await getImage({
       <picture class="block md:absolute md:inset-0">
         <source
           media="(min-width: 768px)"
-          srcset={desktopHeroSrcSet}
+          srcset={heroImage.desktopSrcSet}
           sizes="100vw"
           type="image/webp"
         />
 
         <img
-          src={mobileHeroFallback.src}
-          srcset={mobileHeroSrcSet}
+          src={heroImage.mobileFallback.src}
+          srcset={heroImage.mobileSrcSet}
           sizes="100vw"
           alt={`Equipe ${config.nome}`}
           class="max-h-[520px] w-full object-contain md:absolute md:inset-0 md:h-full md:max-h-none md:scale-105 md:object-cover md:object-center"
-          width={imagens.hero.width}
-          height={imagens.hero.height}
+          width={heroImage.width}
+          height={heroImage.height}
           loading="eager"
           decoding="async"
           fetchpriority="high"

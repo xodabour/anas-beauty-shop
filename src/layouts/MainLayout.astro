@@ -6,6 +6,7 @@ import { config } from "../data/config";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import FloatingWhatsApp from "../components/FloatingWhatsApp.astro";
+import type { ImagePreloadData } from "../types/componentes";
 
 interface Props {
   title?: string;
@@ -13,9 +14,12 @@ interface Props {
   keywords?: string;
   image?: string;
   canonical?: string;
+  preloadImages?: ImagePreloadData[];
 }
 
 const defaultSocialImage = "/images/og-image.jpg";
+const fontStylesheet =
+  "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap";
 
 const {
   title = `${config.nome} | Salão de Beleza em ${config.cidade}`,
@@ -23,6 +27,7 @@ const {
   keywords = "salão de beleza Balneário Camboriú, cabeleireiro, manicure, maquiagem, depilação, sobrancelha, saúde capilar",
   image = defaultSocialImage,
   canonical = config.site,
+  preloadImages = [],
 } = Astro.props;
 
 const imageUrl = image.startsWith("http")
@@ -93,12 +98,30 @@ const schema = {
 
     <link rel="canonical" href={canonical} />
     <link rel="icon" type="image/png" href="/images/logo-dourada.png" />
+    {preloadImages.map((preloadImage) => (
+      <link
+        rel="preload"
+        as="image"
+        href={preloadImage.href}
+        imagesrcset={preloadImage.srcset}
+        imagesizes={preloadImage.sizes}
+        media={preloadImage.media}
+        type={preloadImage.type}
+        fetchpriority={preloadImage.fetchpriority}
+      />
+    ))}
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="preload" as="style" href={fontStylesheet} />
     <link
       rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap"
+      href={fontStylesheet}
+      media="print"
+      onload="this.media='all'"
     />
+    <noscript>
+      <link rel="stylesheet" href={fontStylesheet} />
+    </noscript>
 
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="pt_BR" />

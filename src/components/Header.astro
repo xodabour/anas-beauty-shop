@@ -26,8 +26,9 @@ import { ui } from "../data/ui";
             class="h-16 object-contain"
             widths={[160, 240, 320]}
             sizes="160px"
-            loading="eager"
+            loading="lazy"
             decoding="async"
+            fetchpriority="low"
           />
         </a>
       </div>
@@ -133,6 +134,7 @@ import { ui } from "../data/ui";
   const menuOverlay = document.getElementById("menuOverlay");
   const links = document.querySelectorAll(".mobile-link");
   const siteHeader = document.getElementById("siteHeader");
+  let isHeaderScrolled = false;
 
   function setMenuState(isOpen: boolean) {
     menuButton?.setAttribute("aria-expanded", String(isOpen));
@@ -178,13 +180,24 @@ import { ui } from "../data/ui";
     }
   });
 
-  window.addEventListener("scroll", () => {
-    if (window.scrollY > 50) {
+  function updateHeaderStyle() {
+    const shouldBeScrolled = window.scrollY > 50;
+
+    if (shouldBeScrolled === isHeaderScrolled) {
+      return;
+    }
+
+    isHeaderScrolled = shouldBeScrolled;
+
+    if (shouldBeScrolled) {
       siteHeader?.classList.remove("bg-black/30", "border-yellow-500/10");
       siteHeader?.classList.add("bg-black/90", "shadow-2xl", "border-yellow-500/30");
     } else {
       siteHeader?.classList.remove("bg-black/90", "shadow-2xl", "border-yellow-500/30");
       siteHeader?.classList.add("bg-black/30", "border-yellow-500/10");
     }
-  });
+  }
+
+  updateHeaderStyle();
+  window.addEventListener("scroll", updateHeaderStyle, { passive: true });
 </script>
