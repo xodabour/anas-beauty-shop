@@ -38,19 +38,21 @@ const { servico, canonical } = Astro.props as Props;
     canonical={canonical}
   />
 
-  <HeroServico servico={servico} />
-  <EstatisticasServico servico={servico} />
-  <BreadcrumbServico servico={servico} />
-  <IntroducaoServico servico={servico} />
-  <CardsServicos servico={servico} />
-  <GaleriaServico servico={servico} />
-  <DiferenciaisServico servico={servico} />
-  <ComoFuncionaServico servico={servico} />
-  <GoogleReviews />
-  <FAQServico servico={servico} />
+  <main>
+    <HeroServico servico={servico} />
+    <EstatisticasServico servico={servico} />
+    <BreadcrumbServico servico={servico} />
+    <IntroducaoServico servico={servico} />
+    <CardsServicos servico={servico} />
+    <GaleriaServico servico={servico} />
+    <DiferenciaisServico servico={servico} />
+    <ComoFuncionaServico servico={servico} />
+    <GoogleReviews />
+    <FAQServico servico={servico} />
 
-  <ServicosRelacionados atual={servico.slug} />
+    <ServicosRelacionados atual={servico.slug} />
 
-  <CTAAgendamento servico={servico} />
-  <MapaServico />
+    <CTAAgendamento servico={servico} />
+    <MapaServico />
+  </main>
 </MainLayout>

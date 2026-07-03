@@ -14,11 +14,20 @@ const imagemHero =
     ? servico.imagemHero
     : servico.imagemHero.src;
 
+const precoValido = servico.preco?.match(
+  /^R\$\s*\d+(?:\.\d{3})*(?:,\d{2})$/
+)
+  ? servico.preco
+      .replace(/^R\$\s*/, "")
+      .replace(/\./g, "")
+      .replace(",", ".")
+  : undefined;
+
 const offers = {
   "@type": "Offer",
-  ...(servico.preco
+  ...(precoValido
     ? {
-        price: servico.preco.replace("R$ ", "").replace(",", "."),
+        price: precoValido,
         priceCurrency: "BRL",
       }
     : {}),
