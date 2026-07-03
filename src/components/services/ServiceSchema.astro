@@ -1,0 +1,54 @@
+---
+import type { ImageMetadata } from "astro";
+
+import { config } from "../../data/config";
+
+interface Props {
+  servico: {
+    nome: string;
+    descricaoSeo: string;
+    imagemHero: ImageMetadata;
+    whatsapp: string;
+  };
+  canonical: string;
+}
+
+const { servico, canonical } = Astro.props as Props;
+
+const serviceSchema = {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  name: servico.nome,
+  description: servico.descricaoSeo,
+  image: `${config.site}${servico.imagemHero.src}`,
+  url: canonical,
+  provider: {
+    "@type": "BeautySalon",
+    name: config.nome,
+    url: config.site,
+    telephone: config.telefone,
+    address: {
+      "@type": "PostalAddress",
+      streetAddress: config.enderecoCurto,
+      addressLocality: config.cidade,
+      addressRegion: config.estado,
+      addressCountry: "BR",
+    },
+  },
+  areaServed: {
+    "@type": "City",
+    name: config.cidade,
+  },
+  offers: {
+    "@type": "Offer",
+    availability: "https://schema.org/InStock",
+    url: servico.whatsapp,
+  },
+};
+---
+
+<script
+  is:inline
+  type="application/ld+json"
+  set:html={JSON.stringify(serviceSchema)}
+/>

@@ -1,4 +1,5 @@
 ---
+import GoogleReviewsWidget from "./GoogleReviewsWidget.astro";
 import { ui } from "../data/ui";
 ---
 
@@ -25,17 +26,7 @@ import { ui } from "../data/ui";
     </div>
 
     <div class={ui.imageCard}>
-      <!-- Elfsight Google Reviews | Ana's Beauty Shop Reviews -->
-      <script
-        is:inline
-        src="https://elfsightcdn.com/platform.js"
-        async
-      ></script>
-
-      <div
-        class="elfsight-app-238aaa1b-d89b-4c83-a27b-c4a86f95e070"
-        data-elfsight-app-lazy
-      ></div>
+      <GoogleReviewsWidget />
     </div>
   </div>
 </section>

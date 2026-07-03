@@ -14,10 +14,13 @@ import FAQServico from "../../components/services/FAQServico.astro";
 import ServicosRelacionados from "../../components/services/ServicosRelacionados.astro";
 import CTAAgendamento from "../../components/services/CTAAgendamento.astro";
 import MapaServico from "../../components/services/MapaServico.astro";
+import ServiceSchema from "../../components/services/ServiceSchema.astro";
 
+import { config } from "../../data/config";
 import { servicos } from "../../data/servicos";
 
 const servico = servicos.cabelo;
+const canonical = `${config.site}/servicos/${servico.slug}`;
 ---
 
 <MainLayout
@@ -25,8 +28,13 @@ const servico = servicos.cabelo;
   description={servico.descricaoSeo}
   keywords="cabeleireiro Balneário Camboriú, corte feminino Balneário Camboriú, escova, coloração, luzes, mechas, morena iluminada, hidratação capilar, progressiva"
   image={servico.imagemHero.src}
-  canonical={`https://www.anasbeautyshop.com.br/servicos/${servico.slug}`}
+  canonical={canonical}
 >
+  <ServiceSchema
+    servico={servico}
+    canonical={canonical}
+  />
+
   <HeroServico servico={servico} />
   <EstatisticasServico servico={servico} />
   <BreadcrumbServico servico={servico} />

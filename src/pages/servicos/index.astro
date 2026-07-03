@@ -2,6 +2,7 @@
 import { Image } from "astro:assets";
 
 import MainLayout from "../../layouts/MainLayout.astro";
+import { config } from "../../data/config";
 import { servicos } from "../../data/servicos";
 import { ui } from "../../data/ui";
 
@@ -13,13 +14,15 @@ const listaServicos = [
   servicos.sobrancelhas,
   servicos.saudeCapilar,
 ];
+
+const canonical = `${config.site}/servicos`;
 ---
 
 <MainLayout
   title="Serviços | Ana's Beauty Shop em Balneário Camboriú"
   description="Conheça os serviços do Ana's Beauty Shop em Balneário Camboriú: cabelo, depilação, unhas, maquiagem, sobrancelhas e saúde capilar."
   keywords="serviços salão de beleza Balneário Camboriú, cabelo, depilação, unhas, maquiagem, sobrancelhas, saúde capilar"
-  canonical="https://www.anasbeautyshop.com.br/servicos"
+  canonical={canonical}
 >
   <main class="bg-black text-white">
 

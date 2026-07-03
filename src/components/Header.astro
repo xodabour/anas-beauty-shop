@@ -43,7 +43,10 @@ import { ui } from "../data/ui";
       <button
         id="menuButton"
         class="md:hidden col-start-3 justify-self-end text-yellow-500 text-4xl leading-none"
+        type="button"
         aria-label="Abrir menu"
+        aria-controls="mobileMenu"
+        aria-expanded="false"
       >
         ☰
       </button>
@@ -58,6 +61,8 @@ import { ui } from "../data/ui";
   <aside
     id="mobileMenu"
     class="md:hidden fixed top-0 right-0 h-screen w-[82%] max-w-sm bg-black text-white border-l border-yellow-500/20 translate-x-full transition-transform duration-500 ease-in-out z-50"
+    aria-hidden="true"
+    inert
   >
     <div class="flex items-center justify-between px-7 py-6 border-b border-yellow-500/20">
       <img
@@ -69,6 +74,7 @@ import { ui } from "../data/ui";
       <button
         id="closeMenu"
         class="text-yellow-500 text-4xl leading-none"
+        type="button"
         aria-label="Fechar menu"
       >
         ×
@@ -117,16 +123,31 @@ import { ui } from "../data/ui";
   const links = document.querySelectorAll(".mobile-link");
   const siteHeader = document.getElementById("siteHeader");
 
+  function setMenuState(isOpen: boolean) {
+    menuButton?.setAttribute("aria-expanded", String(isOpen));
+    mobileMenu?.setAttribute("aria-hidden", String(!isOpen));
+
+    if (isOpen) {
+      mobileMenu?.removeAttribute("inert");
+    } else {
+      mobileMenu?.setAttribute("inert", "");
+    }
+  }
+
   function openMenu() {
     mobileMenu?.classList.remove("translate-x-full");
     menuOverlay?.classList.remove("opacity-0", "invisible");
     document.body.style.overflow = "hidden";
+    setMenuState(true);
+    closeMenu?.focus();
   }
 
   function closeMobileMenu() {
     mobileMenu?.classList.add("translate-x-full");
     menuOverlay?.classList.add("opacity-0", "invisible");
     document.body.style.overflow = "";
+    setMenuState(false);
+    menuButton?.focus();
   }
 
   menuButton?.addEventListener("click", openMenu);
@@ -135,6 +156,15 @@ import { ui } from "../data/ui";
 
   links.forEach((link) => {
     link.addEventListener("click", closeMobileMenu);
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (
+      event.key === "Escape" &&
+      mobileMenu?.getAttribute("aria-hidden") === "false"
+    ) {
+      closeMobileMenu();
+    }
   });
 
   window.addEventListener("scroll", () => {

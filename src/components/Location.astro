@@ -1,4 +1,5 @@
 ---
+import GoogleMapEmbed from "./GoogleMapEmbed.astro";
 import { config } from "../data/config";
 import { ui } from "../data/ui";
 ---
@@ -104,14 +105,9 @@ import { ui } from "../data/ui";
       </div>
 
       <div class={ui.imageCard}>
-        <iframe
-          src={config.googleMapsEmbed}
-          title={`Mapa de localização do ${config.nome}`}
-          width="100%"
-          height="520"
-          style="border:0;"
-          loading="lazy"
-          referrerpolicy="no-referrer-when-downgrade"
+        <GoogleMapEmbed
+          height={520}
+          title={`Mapa de localizacao do ${config.nome}`}
         />
       </div>
     </div>
