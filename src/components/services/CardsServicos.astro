@@ -1,10 +1,11 @@
 ---
-type ServicoOferecido = {
-  titulo: string;
-  texto: string;
-};
+import type { ServicoCategoria } from "../../types/servico";
 
-const { servico } = Astro.props;
+interface Props {
+  servico: Pick<ServicoCategoria, "servicosOferecidos">;
+}
+
+const { servico } = Astro.props as Props;
 ---
 
 <section class="bg-black text-white py-24 px-6">
@@ -29,7 +30,7 @@ const { servico } = Astro.props;
 
     <div class="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
 
-      {servico.servicosOferecidos.map((item: ServicoOferecido) => (
+      {servico.servicosOferecidos.map((item) => (
 
         <article
           class="group bg-[#111111] rounded-3xl border border-yellow-500/20 p-8 hover:border-yellow-500 hover:-translate-y-2 transition-all duration-500"

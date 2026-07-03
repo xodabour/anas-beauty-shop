@@ -7,6 +7,7 @@ import GoogleReviews from "../../components/services/GoogleReviews.astro";
 import FAQServico from "../../components/services/FAQServico.astro";
 import CTAAgendamento from "../../components/services/CTAAgendamento.astro";
 import MapaServico from "../../components/services/MapaServico.astro";
+import ServiceSchema from "../../components/services/ServiceSchema.astro";
 
 import { config } from "../../data/config";
 import { procedimentos } from "../../data/procedimentos";
@@ -30,39 +31,6 @@ const imagemHero =
   typeof procedimento.imagemHero === "string"
     ? procedimento.imagemHero
     : procedimento.imagemHero.src;
-
-const serviceSchema = {
-  "@context": "https://schema.org",
-  "@type": "Service",
-  name: procedimento.nome,
-  description: procedimento.descricaoSeo,
-  image: imagemHero.startsWith("http") ? imagemHero : `${config.site}${imagemHero}`,
-  url: canonical,
-  provider: {
-    "@type": "BeautySalon",
-    name: config.nome,
-    url: config.site,
-    telephone: config.telefone,
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: config.enderecoCurto,
-      addressLocality: config.cidade,
-      addressRegion: config.estado,
-      addressCountry: "BR",
-    },
-  },
-  areaServed: {
-    "@type": "City",
-    name: config.cidade,
-  },
-  offers: {
-    "@type": "Offer",
-    price: procedimento.preco.replace("R$ ", "").replace(",", "."),
-    priceCurrency: "BRL",
-    availability: "https://schema.org/InStock",
-    url: procedimento.whatsapp,
-  },
-};
 ---
 
 <MainLayout
@@ -72,10 +40,9 @@ const serviceSchema = {
   image={imagemHero}
   canonical={canonical}
 >
-  <script
-    is:inline
-    type="application/ld+json"
-    set:html={JSON.stringify(serviceSchema)}
+  <ServiceSchema
+    servico={procedimento}
+    canonical={canonical}
   />
 
   <main class="bg-black text-white">

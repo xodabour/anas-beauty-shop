@@ -1,15 +1,10 @@
 ---
 import { Image } from "astro:assets";
 
-import type { ImageMetadata } from "astro";
-
-type GaleriaImagem = ImageMetadata | string;
+import type { ServicoCategoria } from "../../types/servico";
 
 interface Props {
-  servico: {
-    nome: string;
-    galeria: GaleriaImagem[];
-  };
+  servico: Pick<ServicoCategoria, "nome" | "galeria">;
 }
 
 const { servico } = Astro.props as Props;

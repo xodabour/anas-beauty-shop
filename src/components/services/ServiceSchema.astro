@@ -1,26 +1,37 @@
 ---
-import type { ImageMetadata } from "astro";
-
 import { config } from "../../data/config";
+import type { ServiceSchemaData } from "../../types/servico";
 
 interface Props {
-  servico: {
-    nome: string;
-    descricaoSeo: string;
-    imagemHero: ImageMetadata;
-    whatsapp: string;
-  };
+  servico: ServiceSchemaData;
   canonical: string;
 }
 
 const { servico, canonical } = Astro.props as Props;
+
+const imagemHero =
+  typeof servico.imagemHero === "string"
+    ? servico.imagemHero
+    : servico.imagemHero.src;
+
+const offers = {
+  "@type": "Offer",
+  ...(servico.preco
+    ? {
+        price: servico.preco.replace("R$ ", "").replace(",", "."),
+        priceCurrency: "BRL",
+      }
+    : {}),
+  availability: "https://schema.org/InStock",
+  url: servico.whatsapp,
+};
 
 const serviceSchema = {
   "@context": "https://schema.org",
   "@type": "Service",
   name: servico.nome,
   description: servico.descricaoSeo,
-  image: `${config.site}${servico.imagemHero.src}`,
+  image: imagemHero.startsWith("http") ? imagemHero : `${config.site}${imagemHero}`,
   url: canonical,
   provider: {
     "@type": "BeautySalon",
@@ -39,11 +50,7 @@ const serviceSchema = {
     "@type": "City",
     name: config.cidade,
   },
-  offers: {
-    "@type": "Offer",
-    availability: "https://schema.org/InStock",
-    url: servico.whatsapp,
-  },
+  offers,
 };
 ---
 

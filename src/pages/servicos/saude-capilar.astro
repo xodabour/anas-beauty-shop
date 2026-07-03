@@ -1,21 +1,5 @@
 ---
-import MainLayout from "../../layouts/MainLayout.astro";
-
-import HeroServico from "../../components/services/HeroServico.astro";
-import EstatisticasServico from "../../components/services/EstatisticasServico.astro";
-import BreadcrumbServico from "../../components/services/BreadcrumbServico.astro";
-import IntroducaoServico from "../../components/services/IntroducaoServico.astro";
-import CardsServicos from "../../components/services/CardsServicos.astro";
-import GaleriaServico from "../../components/services/GaleriaServico.astro";
-import DiferenciaisServico from "../../components/services/DiferenciaisServico.astro";
-import ComoFuncionaServico from "../../components/services/ComoFuncionaServico.astro";
-import GoogleReviews from "../../components/services/GoogleReviews.astro";
-import FAQServico from "../../components/services/FAQServico.astro";
-import ServicosRelacionados from "../../components/services/ServicosRelacionados.astro";
-import CTAAgendamento from "../../components/services/CTAAgendamento.astro";
-import MapaServico from "../../components/services/MapaServico.astro";
-import ServiceSchema from "../../components/services/ServiceSchema.astro";
-
+import CategoriaServicoPage from "../../components/services/CategoriaServicoPage.astro";
 import { config } from "../../data/config";
 import { servicos } from "../../data/servicos";
 
@@ -23,32 +7,7 @@ const servico = servicos.saudeCapilar;
 const canonical = `${config.site}/servicos/${servico.slug}`;
 ---
 
-<MainLayout
-  title={servico.tituloSeo}
-  description={servico.descricaoSeo}
-  keywords="tratamento capilar Balneário Camboriú, hidratação capilar, reconstrução capilar, cauterização, cronograma capilar, tratamento para queda de cabelo"
-  image={servico.imagemHero.src}
+<CategoriaServicoPage
+  servico={servico}
   canonical={canonical}
->
-  <ServiceSchema
-    servico={servico}
-    canonical={canonical}
-  />
-
-  <HeroServico servico={servico} />
-  <EstatisticasServico servico={servico} />
-  <BreadcrumbServico servico={servico} />
-  <IntroducaoServico servico={servico} />
-  <CardsServicos servico={servico} />
-  <GaleriaServico servico={servico} />
-  <DiferenciaisServico servico={servico} />
-  <ComoFuncionaServico servico={servico} />
-  <GoogleReviews />
-  <FAQServico servico={servico} />
-
-  <ServicosRelacionados atual={servico.slug} />
-
-
-  <CTAAgendamento servico={servico} />
-  <MapaServico />
-</MainLayout>
+/>

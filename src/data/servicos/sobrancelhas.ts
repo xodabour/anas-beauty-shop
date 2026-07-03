@@ -1,5 +1,6 @@
 import { config } from "../config";
 import { imagens } from "../imagens";
+import type { ServicoCategoria } from "../../types/servico";
 
 export const sobrancelhas = {
   slug: "sobrancelhas",
@@ -19,6 +20,14 @@ export const sobrancelhas = {
   imagemHero: imagens.sobrancelhas,
 
   imagemDestaque: imagens.sobrancelhas,
+
+  imagemHome: imagens.sobrancelhas,
+
+  keywords: "design de sobrancelhas Balneário Camboriú, sobrancelhas com henna, limpeza de sobrancelhas, modelagem de sobrancelhas",
+
+  resumoHome: "Design e modelagem para realçar sua expressão natural.",
+
+  estatisticasServicosLabel: "Serviços de sobrancelhas",
 
   galeria: [
     imagens.sobrancelhas,
@@ -152,4 +161,4 @@ export const sobrancelhas = {
         "Estamos na Rua 1536, nº 719, Centro, Balneário Camboriú - SC."
     }
   ]
-};
+} satisfies ServicoCategoria;

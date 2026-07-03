@@ -1,5 +1,6 @@
 import { config } from "../config";
 import { imagens } from "../imagens";
+import type { ServicoCategoria } from "../../types/servico";
 
 export const unhas = {
   slug: "unhas",
@@ -19,6 +20,14 @@ export const unhas = {
   imagemHero: imagens.unhas,
 
   imagemDestaque: imagens.unhas,
+
+  imagemHome: imagens.unhas,
+
+  keywords: "manicure Balneário Camboriú, pedicure Balneário Camboriú, unhas em gel, alongamento de unhas, esmaltação em gel, nail art",
+
+  resumoHome: "Unhas impecáveis com acabamento elegante e cuidado em cada detalhe.",
+
+  estatisticasServicosLabel: "Serviços de unhas",
 
   galeria: [
     imagens.unhas,
@@ -172,4 +181,4 @@ export const unhas = {
         "Estamos na Rua 1536, nº 719, Centro, Balneário Camboriú - SC."
     }
   ]
-};
+} satisfies ServicoCategoria;

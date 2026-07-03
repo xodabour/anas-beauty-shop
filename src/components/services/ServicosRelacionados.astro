@@ -1,12 +1,12 @@
 ---
 import { Image } from "astro:assets";
 
-import { servicos } from "../../data/servicos";
+import { listaServicos } from "../../data/servicos";
 import { ui } from "../../data/ui";
 
 const { atual } = Astro.props;
 
-const listaServicos = Object.values(servicos).filter(
+const servicosRelacionados = listaServicos.filter(
   (servico) => servico.slug !== atual
 );
 ---
@@ -28,7 +28,7 @@ const listaServicos = Object.values(servicos).filter(
     </div>
 
     <div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
-      {listaServicos.map((servico) => (
+      {servicosRelacionados.map((servico) => (
         <a
           href={`/servicos/${servico.slug}`}
           class={`${ui.card} group block overflow-hidden hover:border-yellow-500 transition-all duration-500 hover:-translate-y-2`}

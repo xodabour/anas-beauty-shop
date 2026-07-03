@@ -1,5 +1,6 @@
 import { config } from "../config";
 import { imagens } from "../imagens";
+import type { ServicoCategoria } from "../../types/servico";
 
 export const cabelo = {
   slug: "cabelo",
@@ -19,6 +20,14 @@ export const cabelo = {
   imagemHero: imagens.cabelo,
 
   imagemDestaque: imagens.cabelo,
+
+  imagemHome: imagens.cabelo,
+
+  keywords: "cabeleireiro Balneário Camboriú, corte feminino Balneário Camboriú, escova, coloração, luzes, mechas, morena iluminada, hidratação capilar, progressiva",
+
+  resumoHome: "Cuidados completos para fios mais bonitos, saudáveis e alinhados à sua beleza.",
+
+  estatisticasServicosLabel: "Serviços capilares",
 
   galeria: [
     imagens.cabelo,
@@ -172,4 +181,4 @@ export const cabelo = {
       resposta: "Estamos na Rua 1536, nº 719, Centro, Balneário Camboriú - SC."
     }
   ]
-};
+} satisfies ServicoCategoria;

@@ -1,0 +1,56 @@
+---
+import MainLayout from "../../layouts/MainLayout.astro";
+
+import HeroServico from "./HeroServico.astro";
+import EstatisticasServico from "./EstatisticasServico.astro";
+import BreadcrumbServico from "./BreadcrumbServico.astro";
+import IntroducaoServico from "./IntroducaoServico.astro";
+import CardsServicos from "./CardsServicos.astro";
+import GaleriaServico from "./GaleriaServico.astro";
+import DiferenciaisServico from "./DiferenciaisServico.astro";
+import ComoFuncionaServico from "./ComoFuncionaServico.astro";
+import GoogleReviews from "./GoogleReviews.astro";
+import FAQServico from "./FAQServico.astro";
+import ServicosRelacionados from "./ServicosRelacionados.astro";
+import CTAAgendamento from "./CTAAgendamento.astro";
+import MapaServico from "./MapaServico.astro";
+import ServiceSchema from "./ServiceSchema.astro";
+
+import type { ServicoCategoria } from "../../types/servico";
+
+interface Props {
+  servico: ServicoCategoria;
+  canonical: string;
+}
+
+const { servico, canonical } = Astro.props as Props;
+---
+
+<MainLayout
+  title={servico.tituloSeo}
+  description={servico.descricaoSeo}
+  keywords={servico.keywords}
+  image={servico.imagemHero.src}
+  canonical={canonical}
+>
+  <ServiceSchema
+    servico={servico}
+    canonical={canonical}
+  />
+
+  <HeroServico servico={servico} />
+  <EstatisticasServico servico={servico} />
+  <BreadcrumbServico servico={servico} />
+  <IntroducaoServico servico={servico} />
+  <CardsServicos servico={servico} />
+  <GaleriaServico servico={servico} />
+  <DiferenciaisServico servico={servico} />
+  <ComoFuncionaServico servico={servico} />
+  <GoogleReviews />
+  <FAQServico servico={servico} />
+
+  <ServicosRelacionados atual={servico.slug} />
+
+  <CTAAgendamento servico={servico} />
+  <MapaServico />
+</MainLayout>

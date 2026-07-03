@@ -3,17 +3,8 @@ import { Image } from "astro:assets";
 
 import MainLayout from "../../layouts/MainLayout.astro";
 import { config } from "../../data/config";
-import { servicos } from "../../data/servicos";
+import { listaServicos } from "../../data/servicos";
 import { ui } from "../../data/ui";
-
-const listaServicos = [
-  servicos.cabelo,
-  servicos.depilacao,
-  servicos.unhas,
-  servicos.maquiagem,
-  servicos.sobrancelhas,
-  servicos.saudeCapilar,
-];
 
 const canonical = `${config.site}/servicos`;
 ---

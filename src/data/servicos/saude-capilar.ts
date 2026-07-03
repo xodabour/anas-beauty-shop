@@ -1,5 +1,6 @@
 import { config } from "../config";
 import { imagens } from "../imagens";
+import type { ServicoCategoria } from "../../types/servico";
 
 export const saudeCapilar = {
   slug: "saude-capilar",
@@ -19,6 +20,14 @@ export const saudeCapilar = {
   imagemHero: imagens.cabelo,
 
   imagemDestaque: imagens.cabelo,
+
+  imagemHome: imagens.saudeCapilar,
+
+  keywords: "tratamento capilar Balneário Camboriú, hidratação capilar, reconstrução capilar, cauterização, cronograma capilar, tratamento para queda de cabelo",
+
+  resumoHome: "Protocolos capilares para fortalecer, tratar e devolver vida aos fios.",
+
+  estatisticasServicosLabel: "Tratamentos capilares",
 
   galeria: [
     imagens.cabelo,
@@ -152,4 +161,4 @@ export const saudeCapilar = {
         "Rua 1536, nº 719, Centro, Balneário Camboriú - SC."
     }
   ]
-};
+} satisfies ServicoCategoria;

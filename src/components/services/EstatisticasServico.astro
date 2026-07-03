@@ -1,5 +1,14 @@
 ---
-const { servico } = Astro.props;
+import type { ServicoCategoria } from "../../types/servico";
+
+interface Props {
+  servico: Pick<
+    ServicoCategoria,
+    "servicosOferecidos" | "estatisticasServicosLabel"
+  >;
+}
+
+const { servico } = Astro.props as Props;
 ---
 
 <section class="bg-[#080808] text-white py-10 px-5 md:py-12 md:px-6">
@@ -37,7 +46,7 @@ const { servico } = Astro.props;
         </div>
 
         <p class="text-gray-400 text-sm md:text-base mt-2">
-          Serviços capilares
+          {servico.estatisticasServicosLabel}
         </p>
       </div>
 

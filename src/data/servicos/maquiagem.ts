@@ -1,5 +1,6 @@
 import { config } from "../config";
 import { imagens } from "../imagens";
+import type { ServicoCategoria } from "../../types/servico";
 
 export const maquiagem = {
   slug: "maquiagem",
@@ -19,6 +20,14 @@ export const maquiagem = {
   imagemHero: imagens.maquiagem,
 
   imagemDestaque: imagens.maquiagem,
+
+  imagemHome: imagens.maquiagem,
+
+  keywords: "maquiagem Balneário Camboriú, maquiagem social, maquiagem para festa, maquiagem para noiva, maquiagem para formatura",
+
+  resumoHome: "Produções sofisticadas para eventos, festas e ocasiões especiais, realçando sua beleza com elegância.",
+
+  estatisticasServicosLabel: "Serviços de maquiagem",
 
   galeria: [
     imagens.maquiagem,
@@ -157,4 +166,4 @@ export const maquiagem = {
         "Estamos na Rua 1536, nº 719, Centro, Balneário Camboriú - SC."
     }
   ]
-};
+} satisfies ServicoCategoria;

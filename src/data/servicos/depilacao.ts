@@ -1,5 +1,6 @@
 import { config } from "../config";
 import { imagens } from "../imagens";
+import type { ServicoCategoria } from "../../types/servico";
 
 export const depilacao = {
   slug: "depilacao",
@@ -19,6 +20,14 @@ export const depilacao = {
   imagemHero: imagens.depilacao,
 
   imagemDestaque: imagens.depilacao,
+
+  imagemHome: imagens.depilacao,
+
+  keywords: "depilação Balneário Camboriú, depilação feminina, depilação facial, depilação corporal, depilação virilha, depilação pernas, depilação axilas",
+
+  resumoHome: "Técnicas de depilação que proporcionam conforto, suavidade e uma pele bem cuidada, valorizando sua beleza e bem-estar.",
+
+  estatisticasServicosLabel: "Serviços de depilação",
 
   galeria: [
     imagens.depilacao,
@@ -157,4 +166,4 @@ export const depilacao = {
         "Rua 1536, nº 719, Centro, Balneário Camboriú - SC."
     }
   ]
-};
+} satisfies ServicoCategoria;

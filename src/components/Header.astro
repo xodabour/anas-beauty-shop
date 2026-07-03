@@ -3,6 +3,7 @@ import { Image } from "astro:assets";
 
 import { config } from "../data/config";
 import { imagens } from "../data/imagens";
+import { listaServicosDestaque } from "../data/servicos";
 import { ui } from "../data/ui";
 ---
 
@@ -95,12 +96,14 @@ import { ui } from "../data/ui";
 
     <nav class="flex flex-col text-center px-8 py-8 gap-6 text-lg font-medium">
       <a href="/" class="mobile-link text-white hover:text-yellow-500 transition">Início</a>
-      <a href="/servicos/cabelo" class="mobile-link text-white hover:text-yellow-500 transition">Cabelo</a>
-      <a href="/servicos/depilacao" class="mobile-link text-white hover:text-yellow-500 transition">Depilação</a>
-      <a href="/servicos/maquiagem" class="mobile-link text-white hover:text-yellow-500 transition">Maquiagem</a>
-      <a href="/servicos/saude-capilar" class="mobile-link text-white hover:text-yellow-500 transition">Saúde Capilar</a>
-      <a href="/servicos/sobrancelhas" class="mobile-link text-white hover:text-yellow-500 transition">Sobrancelhas</a>
-      <a href="/servicos/unhas" class="mobile-link text-white hover:text-yellow-500 transition">Unhas</a>
+      {listaServicosDestaque.map((servico) => (
+        <a
+          href={`/servicos/${servico.slug}`}
+          class="mobile-link text-white hover:text-yellow-500 transition"
+        >
+          {servico.nome}
+        </a>
+      ))}
       <a href="/#equipe" class="mobile-link text-white hover:text-yellow-500 transition">Nossa Equipe</a>
       <a href="/#sobre" class="mobile-link text-white hover:text-yellow-500 transition">Sobre Nós</a>
 

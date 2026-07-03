@@ -13,3 +13,21 @@ export const servicos = {
   sobrancelhas,
   saudeCapilar,
 };
+
+export const listaServicos = [
+  cabelo,
+  depilacao,
+  unhas,
+  maquiagem,
+  sobrancelhas,
+  saudeCapilar,
+] as const;
+
+export const listaServicosDestaque = [
+  cabelo,
+  depilacao,
+  maquiagem,
+  saudeCapilar,
+  sobrancelhas,
+  unhas,
+] as const;
