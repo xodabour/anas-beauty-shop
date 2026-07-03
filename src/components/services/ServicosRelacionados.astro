@@ -3,8 +3,13 @@ import { Image } from "astro:assets";
 
 import { listaServicos } from "../../data/servicos";
 import { ui } from "../../data/ui";
+import type { ServicoCategoria } from "../../types/servico";
 
-const { atual } = Astro.props;
+interface Props {
+  atual: ServicoCategoria["slug"];
+}
+
+const { atual } = Astro.props as Props;
 
 const servicosRelacionados = listaServicos.filter(
   (servico) => servico.slug !== atual

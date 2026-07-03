@@ -28,7 +28,7 @@ const {
   image = defaultSocialImage,
   canonical = config.site,
   preloadImages = [],
-} = Astro.props;
+} = Astro.props as Props;
 
 const imageUrl = image.startsWith("http")
   ? image

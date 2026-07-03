@@ -11,6 +11,11 @@ import ServiceSchema from "../../components/services/ServiceSchema.astro";
 
 import { config } from "../../data/config";
 import { procedimentos } from "../../data/procedimentos";
+import type { Procedimento } from "../../types/procedimento";
+
+interface Props {
+  procedimento: Procedimento;
+}
 
 export function getStaticPaths() {
   return Object.values(procedimentos).map((procedimento) => ({
@@ -23,7 +28,7 @@ export function getStaticPaths() {
   }));
 }
 
-const { procedimento } = Astro.props;
+const { procedimento } = Astro.props as Props;
 
 const canonical = `${config.site}/procedimentos/${procedimento.slug}`;
 
