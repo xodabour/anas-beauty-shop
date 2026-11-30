@@ -11,6 +11,9 @@ export default defineConfig({
 
   compressHTML: true,
 
+  // Todas as páginas com barra no fim, igual ao sitemap e ao canonical
+  trailingSlash: "always",
+
   vite: {
     plugins: [tailwindcss()],
   },

@@ -28,6 +28,12 @@ export const config = {
 
   site: "https://www.anasbeautyshop.com.br",
 
+  // Endereço completo de uma página, sempre com barra no fim (igual ao sitemap)
+  url(caminho = "/") {
+    const comBarra = caminho.endsWith("/") ? caminho : `${caminho}/`;
+    return `${this.site}${comBarra}`;
+  },
+
   googleMapsEmbed:
     "https://www.google.com/maps?q=Rua+1536,+719,+Centro,+Balneário+Camboriú,+SC&output=embed",
 

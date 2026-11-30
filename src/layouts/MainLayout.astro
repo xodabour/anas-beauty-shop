@@ -26,7 +26,7 @@ const {
   description = `${config.nome} em ${config.cidade}. Especialistas em cabelos, depilação, maquiagem, saúde capilar, sobrancelhas e unhas.`,
   keywords = "salão de beleza Balneário Camboriú, cabeleireiro, manicure, maquiagem, depilação, sobrancelha, saúde capilar",
   image = defaultSocialImage,
-  canonical = config.site,
+  canonical = config.url(),
   preloadImages = [],
 } = Astro.props as Props;
 
@@ -41,7 +41,7 @@ const schema = {
   "@type": "BeautySalon",
   "@id": `${config.site}/#anasbeautyshop`,
   name: config.nome,
-  url: config.site,
+  url: config.url(),
   image: `${config.site}/images/logo-dourada.png`,
   logo: `${config.site}/images/logo-dourada.png`,
   description,

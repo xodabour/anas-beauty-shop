@@ -18,7 +18,7 @@ import { ui } from "../data/ui";
         aria-label="Navegação principal"
       >
         <a href="/" class="hover:text-yellow-500 transition">Início</a>
-        <a href="/servicos" class="hover:text-yellow-500 transition">Serviços</a>
+        <a href="/servicos/" class="hover:text-yellow-500 transition">Serviços</a>
         <a href="/#equipe" class="hover:text-yellow-500 transition">Nossa Equipe</a>
       </nav>
 
@@ -107,7 +107,7 @@ import { ui } from "../data/ui";
       <a href="/" class="mobile-link text-white hover:text-yellow-500 transition">Início</a>
       {listaServicosDestaque.map((servico) => (
         <a
-          href={`/servicos/${servico.slug}`}
+          href={`/servicos/${servico.slug}/`}
           class="mobile-link text-white hover:text-yellow-500 transition"
         >
           {servico.nome}

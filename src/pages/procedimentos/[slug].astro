@@ -30,7 +30,7 @@ export function getStaticPaths() {
 
 const { procedimento } = Astro.props as Props;
 
-const canonical = `${config.site}/procedimentos/${procedimento.slug}`;
+const canonical = config.url(`/procedimentos/${procedimento.slug}`);
 
 const imagemHero =
   typeof procedimento.imagemHero === "string"
