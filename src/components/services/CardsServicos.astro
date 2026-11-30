@@ -1,4 +1,5 @@
 ---
+import { ui } from "../../data/ui";
 import type { ServicoCategoria } from "../../types/servico";
 
 interface Props {
@@ -7,82 +8,76 @@ interface Props {
 
 const { servico } = Astro.props as Props;
 
-const cardClass =
-  "group block bg-[#111111] rounded-3xl border border-yellow-500/20 p-8 hover:border-yellow-500 hover:-translate-y-2 transition-all duration-500";
+// Celular: lista com linhas divisórias. Computador: cartões, como antes.
+const itemClass =
+  "group block border-b border-yellow-500/15 py-5 transition-all duration-500 md:rounded-3xl md:border md:border-yellow-500/20 md:bg-[#111111] md:p-8 md:hover:-translate-y-2 md:hover:border-yellow-500";
 ---
 
-<section class="bg-black text-white py-24 px-6">
-  <div class="max-w-7xl mx-auto">
-
-    <div class="text-center mb-16">
-
-      <span class="text-yellow-500 uppercase tracking-[0.35em] text-sm">
+<section class={`bg-black text-white ${ui.section}`}>
+  <div class={ui.container}>
+    <div class={ui.sectionHeader}>
+      <span class={ui.eyebrow}>
         Serviços
       </span>
 
-      <h2 class="font-luxury text-4xl md:text-5xl font-semibold mt-4">
+      <h2 class={`${ui.title} mt-4`}>
         Tudo o que oferecemos
       </h2>
 
-      <p class="text-gray-300 mt-6 max-w-3xl mx-auto text-lg">
+      <p class={`${ui.paragraph} mx-auto mt-6 max-w-3xl`}>
         Trabalhamos com técnicas modernas, produtos profissionais e atendimento
         personalizado para proporcionar resultados que valorizam sua beleza.
       </p>
-
     </div>
 
-    <div class="grid gap-8 md:grid-cols-2 lg:grid-cols-3">
+    <div class="border-t border-yellow-500/15 md:grid md:grid-cols-2 md:gap-8 md:border-t-0 lg:grid-cols-3">
+      {servico.servicosOferecidos.map((item) => {
+        const conteudo = (
+          <>
+            <div
+              class="mb-6 hidden h-16 w-16 items-center justify-center rounded-full border border-yellow-500/30 bg-yellow-500/10 text-3xl text-yellow-500 md:flex"
+              aria-hidden="true"
+            >
+              ✦
+            </div>
 
-      {servico.servicosOferecidos.map((item) => (
-        item.procedimentoSlug ? (
+            <h3 class="flex items-center justify-between gap-4 font-luxury text-2xl text-yellow-400 md:mb-5 md:text-3xl">
+              {item.titulo}
+
+              {item.procedimentoSlug && (
+                <svg
+                  viewBox="0 0 24 24"
+                  class="h-5 w-5 shrink-0 text-yellow-500 transition-transform group-hover:translate-x-1 md:hidden"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.75"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M9 6l6 6-6 6" />
+                </svg>
+              )}
+            </h3>
+
+            <p class="mt-2 leading-relaxed text-gray-300 md:mt-0">
+              {item.texto}
+            </p>
+          </>
+        );
+
+        return item.procedimentoSlug ? (
           <a
             href={`/procedimentos/${item.procedimentoSlug}/`}
-            class={cardClass}
+            class={itemClass}
             aria-label={`Conheça ${item.titulo}`}
           >
-            <div
-              class="w-16 h-16 rounded-full bg-yellow-500/10 border border-yellow-500/30 flex items-center justify-center text-3xl text-yellow-500 mb-6"
-            >
-              ✦
-            </div>
-
-            <h3
-              class="font-luxury text-3xl text-yellow-400 mb-5"
-            >
-              {item.titulo}
-            </h3>
-
-            <p
-              class="text-gray-300 leading-relaxed"
-            >
-              {item.texto}
-            </p>
+            {conteudo}
           </a>
         ) : (
-          <article class={cardClass}>
-            <div
-              class="w-16 h-16 rounded-full bg-yellow-500/10 border border-yellow-500/30 flex items-center justify-center text-3xl text-yellow-500 mb-6"
-            >
-              ✦
-            </div>
-
-            <h3
-              class="font-luxury text-3xl text-yellow-400 mb-5"
-            >
-              {item.titulo}
-            </h3>
-
-            <p
-              class="text-gray-300 leading-relaxed"
-            >
-              {item.texto}
-            </p>
-          </article>
-        )
-      ))}
-
-
+          <article class={itemClass}>{conteudo}</article>
+        );
+      })}
     </div>
-
   </div>
 </section>

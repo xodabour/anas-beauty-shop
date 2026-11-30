@@ -9,12 +9,13 @@ interface Props {
 }
 
 const { servico } = Astro.props as Props;
+import { ui } from "../../data/ui";
 ---
 
-<section class="bg-[#080808] text-white py-24 px-6">
+<section class={`bg-[#080808] text-white ${ui.section}`}>
   <div class="max-w-7xl mx-auto">
 
-    <div class="text-center mb-16">
+    <div class={ui.sectionHeader}>
       <span class="text-yellow-500 uppercase tracking-[0.35em] text-sm">
         Galeria
       </span>

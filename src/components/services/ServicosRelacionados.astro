@@ -19,7 +19,7 @@ const servicosRelacionados = listaServicos.filter(
 
 <section class={`bg-black text-white ${ui.section}`}>
   <div class={ui.container}>
-    <div class="text-center mb-14">
+    <div class={ui.sectionHeader}>
       <span class={ui.eyebrow}>
         Continue navegando
       </span>
@@ -33,30 +33,31 @@ const servicosRelacionados = listaServicos.filter(
       </p>
     </div>
 
-    <div class="grid gap-8 sm:grid-cols-2 lg:grid-cols-3">
+    <!-- Celular: os cartões correm para o lado (o próximo aparece cortado, indicando que dá para deslizar) -->
+    <div class="-mx-6 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-px-6 px-6 pb-4 sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-8 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-3">
       {servicosRelacionados.map((servico) => (
         <a
           href={`/servicos/${servico.slug}/`}
-          class={`${ui.card} group block overflow-hidden hover:border-yellow-500 transition-all duration-500 hover:-translate-y-2`}
+          class={`${ui.card} group block w-[78%] shrink-0 snap-start overflow-hidden hover:border-yellow-500 transition-all duration-500 sm:w-auto sm:hover:-translate-y-2`}
         >
           <div class="overflow-hidden">
             <Image
               src={servico.imagemDestaque}
               alt={textoAlternativo(servico.imagemDestaque, servico.nome)}
-              class="w-full h-56 object-cover group-hover:scale-110 transition duration-700"
+              class="w-full h-44 object-cover group-hover:scale-110 transition duration-700 sm:h-56"
               widths={[320, 480, 640, 768]}
-              sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+              sizes="(max-width: 640px) 78vw, (max-width: 1024px) 50vw, 33vw"
               loading="lazy"
               decoding="async"
             />
           </div>
 
-          <div class="p-7">
-            <h3 class="font-luxury text-3xl text-yellow-400 mb-4">
+          <div class="p-5 sm:p-7">
+            <h3 class="font-luxury text-2xl text-yellow-400 mb-2 sm:mb-4 sm:text-3xl">
               {servico.nome}
             </h3>
 
-            <p class={`${ui.paragraph} mb-6`}>
+            <p class="mb-4 text-base leading-relaxed text-gray-300 sm:mb-6 sm:text-lg">
               {servico.subtitulo}
             </p>
 

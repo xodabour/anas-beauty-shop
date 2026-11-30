@@ -1,7 +1,10 @@
 export const ui = {
-  section: "py-24 px-6",
+  // Celular primeiro: menos espaço entre seções no celular, o mesmo de antes no computador
+  section: "py-14 px-6 md:py-24",
 
-  sectionAlt: "py-20 px-6",
+  sectionAlt: "py-12 px-6 md:py-20",
+
+  sectionHeader: "mb-10 text-center md:mb-16",
 
   container: "max-w-7xl mx-auto",
 
