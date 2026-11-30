@@ -10,7 +10,8 @@ import { ui } from "../data/ui";
   id="siteHeader"
   class="fixed top-0 left-0 w-full z-50 bg-black/30 backdrop-blur-md border-b border-yellow-500/10 transition-all duration-300"
 >
-  <div class={`${ui.container} py-4`}>
+  <!-- Celular: topo mais baixo (73 px) e com margem lateral; computador como antes -->
+  <div class={`${ui.container} px-4 py-2 md:px-0 md:py-4`}>
     <!-- Coluna do meio do tamanho da logo, para ela não ficar espremida no celular -->
     <div class="grid grid-cols-[1fr_auto_1fr] items-center">
       <nav
@@ -74,11 +75,11 @@ import { ui } from "../data/ui";
 
   <aside
     id="mobileMenu"
-    class="md:hidden fixed top-0 right-0 h-screen w-[82%] max-w-sm bg-black text-white border-l border-yellow-500/20 translate-x-full transition-transform duration-500 ease-in-out z-50"
+    class="md:hidden fixed top-0 right-0 flex h-dvh w-[82%] max-w-sm flex-col bg-black text-white border-l border-yellow-500/20 translate-x-full transition-transform duration-500 ease-in-out z-50"
     aria-hidden="true"
     inert
   >
-    <div class="flex items-center justify-between px-7 py-6 border-b border-yellow-500/20">
+    <div class="flex shrink-0 items-center justify-between px-7 py-4 border-b border-yellow-500/20">
       <Logo altura={56} class="h-14" />
 
       <button
@@ -93,42 +94,53 @@ import { ui } from "../data/ui";
       </button>
     </div>
 
-    <!-- Cada link com pelo menos 44 px de altura para o dedo -->
+    <!-- Agendar primeiro; depois os grupos. Cada link com pelo menos 44 px de altura para o dedo -->
     <nav
-      class="flex flex-col text-center px-8 py-6 gap-2 text-lg font-medium [&>a.mobile-link]:flex [&>a.mobile-link]:min-h-11 [&>a.mobile-link]:items-center [&>a.mobile-link]:justify-center"
+      class="flex-1 overflow-y-auto px-7 pt-6 pb-10 font-medium [&_a.mobile-link]:flex [&_a.mobile-link]:min-h-11 [&_a.mobile-link]:items-center [&_li>a.mobile-link]:text-white [&_a.mobile-link]:transition [&_a.mobile-link:hover]:text-yellow-500"
       aria-label="Navegação mobile"
     >
-      <a href="/" class="mobile-link text-white hover:text-yellow-500 transition">Início</a>
-      {listaServicosDestaque.map((servico) => (
-        <a
-          href={`/servicos/${servico.slug}/`}
-          class="mobile-link text-white hover:text-yellow-500 transition"
-        >
-          {servico.nome}
-        </a>
-      ))}
-      <a href="/#equipe" class="mobile-link text-white hover:text-yellow-500 transition">Nossa Equipe</a>
-      <a href="/#sobre" class="mobile-link text-white hover:text-yellow-500 transition">Sobre Nós</a>
-
-      <a
-        href={config.instagram}
-        target="_blank"
-        rel="noopener noreferrer"
-        class="mobile-link text-white hover:text-yellow-500 transition"
-      >
-        Instagram
-      </a>
-
-      <a href="/#contato" class="mobile-link text-white hover:text-yellow-500 transition">Contato</a>
-
       <a
         href={config.whatsapp("Olá! Gostaria de agendar um horário no Ana's Beauty Shop.")}
         target="_blank"
         rel="noopener noreferrer"
-        class={ui.buttonPrimary}
+        class="flex min-h-12 w-full items-center justify-center rounded-full bg-yellow-500 px-6 font-semibold text-black transition-colors hover:bg-yellow-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yellow-300"
       >
         Agendar pelo WhatsApp
       </a>
+
+      <h2 id="menuServicos" class="mt-8 text-xs uppercase tracking-[0.3em] text-yellow-500">
+        Serviços
+      </h2>
+
+      <ul class="mt-2 grid grid-cols-2 gap-x-4 text-lg" aria-labelledby="menuServicos">
+        {listaServicosDestaque.map((servico) => (
+          <li>
+            <a href={`/servicos/${servico.slug}/`} class="mobile-link">
+              {servico.nome}
+            </a>
+          </li>
+        ))}
+      </ul>
+
+      <a href="/servicos/" class="mobile-link text-base text-yellow-400">
+        Ver todos os serviços
+      </a>
+
+      <h2 id="menuSalao" class="mt-8 text-xs uppercase tracking-[0.3em] text-yellow-500">
+        O salão
+      </h2>
+
+      <ul class="mt-2 text-lg" aria-labelledby="menuSalao">
+        <li><a href="/" class="mobile-link">Início</a></li>
+        <li><a href="/#equipe" class="mobile-link">Nossa Equipe</a></li>
+        <li><a href="/#sobre" class="mobile-link">Sobre Nós</a></li>
+        <li><a href="/#contato" class="mobile-link">Contato</a></li>
+        <li>
+          <a href={config.instagram} target="_blank" rel="noopener noreferrer" class="mobile-link">
+            Instagram
+          </a>
+        </li>
+      </ul>
     </nav>
   </aside>
 </header>

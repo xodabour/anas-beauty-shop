@@ -38,7 +38,7 @@ import { ui } from "../data/ui";
           Contato
         </h2>
 
-        <ul class="space-y-1 text-gray-300 [&_a]:inline-flex [&_a]:min-h-11 [&_a]:min-w-11 [&_a]:items-center">
+        <ul class="space-y-1 text-gray-300 [&_a]:inline-flex [&_a]:min-h-11 [&_a]:min-w-11 [&_a]:items-center [&_a]:gap-3">
           <li>
             <a
               href={config.googleMaps}
@@ -46,7 +46,8 @@ import { ui } from "../data/ui";
               rel="noopener noreferrer"
               class="hover:text-yellow-500 transition"
             >
-              📍 {config.endereco}
+              <svg viewBox="0 0 24 24" class="h-5 w-5 shrink-0 text-yellow-500" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z" /><circle cx="12" cy="9.5" r="2.5" /></svg>
+              <span>{config.endereco}</span>
             </a>
           </li>
 
@@ -56,7 +57,8 @@ import { ui } from "../data/ui";
               aria-label={`Ligar para ${config.telefone}`}
               class="hover:text-yellow-500 transition"
             >
-              📞 {config.telefone}
+              <svg viewBox="0 0 24 24" class="h-5 w-5 shrink-0 text-yellow-500" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h3.5l1.5 4-2 1.5a11 11 0 0 0 6.5 6.5L16 14l4 1.5V19a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1Z" /></svg>
+              <span>{config.telefone}</span>
             </a>
           </li>
 
@@ -67,7 +69,8 @@ import { ui } from "../data/ui";
               rel="noopener noreferrer"
               class="hover:text-yellow-500 transition"
             >
-              📸 @anas_beautyshop
+              <svg viewBox="0 0 24 24" class="h-5 w-5 shrink-0 text-yellow-500" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.2" cy="6.8" r="0.6" fill="currentColor" stroke="none" /></svg>
+              <span>@anas_beautyshop</span>
             </a>
           </li>
         </ul>
