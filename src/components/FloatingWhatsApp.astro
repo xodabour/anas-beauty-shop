@@ -12,8 +12,10 @@ const iconeWhatsApp =
 <!-- Celular: barra fixa no pé da tela. O espaço abaixo evita que ela cubra o fim da página. -->
 <div class="h-[calc(4.5rem+env(safe-area-inset-bottom))] md:hidden" aria-hidden="true"></div>
 
+<!-- Some enquanto um botão "Agendar" da própria página está na tela, para não aparecerem dois iguais -->
 <div
-  class="fixed inset-x-0 bottom-0 z-40 border-t border-yellow-500/20 bg-black/95 px-4 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] backdrop-blur-md md:hidden"
+  id="barraAgendar"
+  class="fixed inset-x-0 bottom-0 z-40 border-t border-yellow-500/20 bg-black/95 px-4 pt-3 pb-[calc(0.75rem+env(safe-area-inset-bottom))] backdrop-blur-md transition-transform duration-300 ease-out motion-reduce:transition-none md:hidden"
 >
   <a
     href={linkAgendar}
@@ -42,3 +44,30 @@ const iconeWhatsApp =
     <path d={iconeWhatsApp} />
   </svg>
 </a>
+
+<script>
+  const barra = document.getElementById("barraAgendar");
+
+  // Botões "Agendar pelo WhatsApp" que já fazem parte da página (fora da barra e do menu)
+  const botoesDaPagina = [
+    ...document.querySelectorAll<HTMLAnchorElement>('main a[href*="wa.me"], footer a[href*="wa.me"]'),
+  ];
+
+  if (barra && botoesDaPagina.length > 0 && "IntersectionObserver" in window) {
+    const visiveis = new Set<Element>();
+
+    const observador = new IntersectionObserver((entradas) => {
+      for (const entrada of entradas) {
+        if (entrada.isIntersecting) visiveis.add(entrada.target);
+        else visiveis.delete(entrada.target);
+      }
+
+      const esconder = visiveis.size > 0;
+      barra.classList.toggle("translate-y-full", esconder);
+      barra.toggleAttribute("inert", esconder);
+      barra.setAttribute("aria-hidden", String(esconder));
+    });
+
+    botoesDaPagina.forEach((botao) => observador.observe(botao));
+  }
+</script>

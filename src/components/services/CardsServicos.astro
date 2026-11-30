@@ -3,7 +3,7 @@ import { ui } from "../../data/ui";
 import type { ServicoCategoria } from "../../types/servico";
 
 interface Props {
-  servico: Pick<ServicoCategoria, "servicosOferecidos">;
+  servico: Pick<ServicoCategoria, "servicosOferecidos" | "whatsapp">;
 }
 
 const { servico } = Astro.props as Props;
@@ -78,6 +78,19 @@ const itemClass =
           <article class={itemClass}>{conteudo}</article>
         );
       })}
+    </div>
+
+    <!-- Agendar logo depois de ver os serviços, sem precisar rolar até o fim da página -->
+    <div class="mt-10 text-center md:mt-14">
+      <a
+        href={servico.whatsapp}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Agendar pelo WhatsApp (abre em nova aba)"
+        class={ui.buttonPrimary}
+      >
+        Agendar pelo WhatsApp
+      </a>
     </div>
   </div>
 </section>
