@@ -6,6 +6,7 @@ export const config = {
 
   endereco: "Rua 1536, nº 719, Centro, Balneário Camboriú - SC",
   enderecoCurto: "Rua 1536, nº 719",
+  cep: "88330-524",
 
   telefone: "+55 47 99162-0575",
   telefoneNumerico: "5547991620575",
