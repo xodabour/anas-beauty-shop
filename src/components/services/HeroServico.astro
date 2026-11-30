@@ -3,6 +3,7 @@ import { Image } from "astro:assets";
 
 import type { HeroServicoData } from "../../types/componentes";
 import { ui } from "../../data/ui";
+import { caminhoCategoria } from "../../data/servicos";
 
 interface Props {
   servico: HeroServicoData;
@@ -10,16 +11,8 @@ interface Props {
 
 const { servico } = Astro.props as Props;
 
-const categoriaLinks: Record<string, string> = {
-  Cabelo: "/servicos/cabelo/",
-  Depilação: "/servicos/depilacao/",
-  Maquiagem: "/servicos/maquiagem/",
-  Sobrancelhas: "/servicos/sobrancelhas/",
-  Unhas: "/servicos/unhas/",
-};
-
 const categoriaHref = servico.categoria
-  ? categoriaLinks[servico.categoria]
+  ? caminhoCategoria[servico.categoria]
   : undefined;
 ---
 

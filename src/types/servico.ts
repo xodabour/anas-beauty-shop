@@ -46,6 +46,5 @@ export type ServiceSchemaData = {
   nome: string;
   descricaoSeo: string;
   imagemHero: GaleriaImagem;
-  whatsapp: string;
   preco?: string;
 };

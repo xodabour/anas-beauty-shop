@@ -32,7 +32,7 @@ const offers = {
       }
     : {}),
   availability: "https://schema.org/InStock",
-  url: servico.whatsapp,
+  url: canonical,
 };
 
 const serviceSchema = {
@@ -42,18 +42,9 @@ const serviceSchema = {
   description: servico.descricaoSeo,
   image: imagemHero.startsWith("http") ? imagemHero : `${config.site}${imagemHero}`,
   url: canonical,
+  // Aponta para o salão descrito uma vez no layout (mesmo @id)
   provider: {
-    "@type": "BeautySalon",
-    name: config.nome,
-    url: config.url(),
-    telephone: config.telefone,
-    address: {
-      "@type": "PostalAddress",
-      streetAddress: config.enderecoCurto,
-      addressLocality: config.cidade,
-      addressRegion: config.estado,
-      addressCountry: "BR",
-    },
+    "@id": config.schemaId,
   },
   areaServed: {
     "@type": "City",

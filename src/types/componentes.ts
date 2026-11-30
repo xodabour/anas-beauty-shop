@@ -30,6 +30,11 @@ export type CTAAgendamentoData = {
   whatsapp: string;
 };
 
+export type BreadcrumbItem = {
+  nome: string;
+  caminho: string;
+};
+
 export type ImagePreloadData = {
   href: string;
   srcset?: string;

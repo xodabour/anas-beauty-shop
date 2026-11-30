@@ -23,6 +23,11 @@ export const listaServicos = [
   saudeCapilar,
 ] as const;
 
+// Nome da categoria → caminho da página dela (ex.: "Cabelo" → "/servicos/cabelo/")
+export const caminhoCategoria: Record<string, string> = Object.fromEntries(
+  listaServicos.map((servico) => [servico.nome, `/servicos/${servico.slug}/`])
+);
+
 export const listaServicosDestaque = [
   cabelo,
   depilacao,

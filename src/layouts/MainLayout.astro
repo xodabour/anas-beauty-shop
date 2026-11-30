@@ -21,9 +21,12 @@ const defaultSocialImage = "/images/og-image.jpg";
 const fontStylesheet =
   "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap";
 
+// Descrição fixa do salão (padrão das páginas e dados para o Google)
+const descricaoSalao = `${config.nome} em ${config.cidade}. Especialistas em cabelos, depilação, maquiagem, saúde capilar, sobrancelhas e unhas.`;
+
 const {
   title = `${config.nome} | Salão de Beleza em ${config.cidade}`,
-  description = `${config.nome} em ${config.cidade}. Especialistas em cabelos, depilação, maquiagem, saúde capilar, sobrancelhas e unhas.`,
+  description = descricaoSalao,
   keywords = "salão de beleza Balneário Camboriú, cabeleireiro, manicure, maquiagem, depilação, sobrancelha, saúde capilar",
   image = defaultSocialImage,
   canonical = config.url(),
@@ -39,12 +42,14 @@ const isDefaultSocialImage = image === defaultSocialImage;
 const schema = {
   "@context": "https://schema.org",
   "@type": "BeautySalon",
-  "@id": `${config.site}/#anasbeautyshop`,
+  "@id": config.schemaId,
   name: config.nome,
   url: config.url(),
+  // PENDENTE: trocar pela foto real do salão (public/images/salao.jpg) quando chegar
   image: `${config.site}/images/logo-dourada.png`,
   logo: `${config.site}/images/logo-dourada.png`,
-  description,
+  description: descricaoSalao,
+  hasMap: config.googleMaps,
   telephone: config.telefone,
   priceRange: "$$",
   address: {

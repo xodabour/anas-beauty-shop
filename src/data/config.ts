@@ -28,6 +28,11 @@ export const config = {
 
   site: "https://www.anasbeautyshop.com.br",
 
+  // Identificador do salão nos dados para o Google (os serviços apontam para ele)
+  get schemaId() {
+    return `${this.site}/#anasbeautyshop`;
+  },
+
   // Endereço completo de uma página, sempre com barra no fim (igual ao sitemap)
   url(caminho = "/") {
     const comBarra = caminho.endsWith("/") ? caminho : `${caminho}/`;

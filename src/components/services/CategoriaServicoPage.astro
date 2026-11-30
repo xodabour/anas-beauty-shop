@@ -41,7 +41,13 @@ const { servico, canonical } = Astro.props as Props;
   <main>
     <HeroServico servico={servico} />
     <EstatisticasServico servico={servico} />
-    <BreadcrumbServico servico={servico} />
+    <BreadcrumbServico
+      itens={[
+        { nome: "Início", caminho: "/" },
+        { nome: "Serviços", caminho: "/servicos/" },
+        { nome: servico.nome, caminho: `/servicos/${servico.slug}/` },
+      ]}
+    />
     <IntroducaoServico servico={servico} />
     <CardsServicos servico={servico} />
     <GaleriaServico servico={servico} />

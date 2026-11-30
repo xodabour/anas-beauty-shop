@@ -1,45 +1,59 @@
 ---
-import type { ServicoCategoria } from "../../types/servico";
+import { config } from "../../data/config";
+import type { BreadcrumbItem } from "../../types/componentes";
 
 interface Props {
-  servico: Pick<ServicoCategoria, "nome">;
+  // Do início até a página atual (o último item é a página aberta)
+  itens: BreadcrumbItem[];
+  // false = só os dados para o Google, sem a trilha visível
+  visivel?: boolean;
 }
 
-const { servico } = Astro.props as Props;
+const { itens, visivel = true } = Astro.props as Props;
+
+const breadcrumbSchema = {
+  "@context": "https://schema.org",
+  "@type": "BreadcrumbList",
+  itemListElement: itens.map((item, indice) => ({
+    "@type": "ListItem",
+    position: indice + 1,
+    name: item.nome,
+    item: config.url(item.caminho),
+  })),
+};
+
+const anteriores = itens.slice(0, -1);
+const atual = itens[itens.length - 1];
 ---
 
-<section class="bg-[#080808] border-b border-yellow-500/10">
-  <div class="max-w-7xl mx-auto px-6 py-5">
+<script
+  is:inline
+  type="application/ld+json"
+  set:html={JSON.stringify(breadcrumbSchema)}
+/>
 
-    <nav
-      class="flex items-center gap-2 text-sm text-gray-400"
-      aria-label="Breadcrumb"
-    >
-      <a
-        href="/"
-        class="hover:text-yellow-500 transition"
-      >
-        Início
-      </a>
+{
+  visivel && (
+    <section class="bg-[#080808] border-b border-yellow-500/10">
+      <div class="max-w-7xl mx-auto px-6 py-5">
+        <nav
+          class="flex flex-wrap items-center gap-2 text-sm text-gray-400"
+          aria-label="Breadcrumb"
+        >
+          {anteriores.map((item) => (
+            <>
+              <a href={item.caminho} class="hover:text-yellow-500 transition">
+                {item.nome}
+              </a>
+              <span aria-hidden="true">/</span>
+            </>
+          ))}
 
-      <span>/</span>
-
-      <a
-        href="/servicos/"
-        class="hover:text-yellow-500 transition"
-      >
-        Serviços
-      </a>
-
-      <span>/</span>
-
-      <span
-        class="text-yellow-500"
-        aria-current="page"
-      >
-        {servico.nome}
-      </span>
-    </nav>
-
-  </div>
-</section>
+          <span class="text-yellow-500" aria-current="page">
+            {atual.nome}
+          </span>
+        </nav>
+      </div>
+    </section>
+  )
+}
