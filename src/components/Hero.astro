@@ -1,5 +1,6 @@
 ---
 import { config } from "../data/config";
+import { imagens, textoAlternativo } from "../data/imagens";
 import { getHeroImageSources } from "../data/hero-image";
 import { ui } from "../data/ui";
 
@@ -24,7 +25,7 @@ const heroImage = await getHeroImageSources();
           src={heroImage.mobileFallback.src}
           srcset={heroImage.mobileSrcSet}
           sizes="100vw"
-          alt={`Equipe ${config.nome}`}
+          alt={textoAlternativo(imagens.hero, `Equipe ${config.nome}`)}
           class="max-h-[520px] w-full object-contain md:absolute md:inset-0 md:h-full md:max-h-none md:scale-105 md:object-cover md:object-center"
           width={heroImage.width}
           height={heroImage.height}

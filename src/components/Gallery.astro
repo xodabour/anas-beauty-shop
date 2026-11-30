@@ -1,39 +1,34 @@
 ---
 import { Image } from "astro:assets";
 
-import { imagens } from "../data/imagens";
+import { config } from "../data/config";
+import { imagens, textoAlternativo } from "../data/imagens";
 import { ui } from "../data/ui";
 
 const photos = [
   {
     src: imagens.gallery01,
     type: "unhas",
-    alt: "Unhas finalizadas no Ana's Beauty Shop",
   },
   {
     src: imagens.gallery02,
     type: "unhas",
-    alt: "Alongamento e acabamento de unhas no Ana's Beauty Shop",
   },
   {
     src: imagens.gallery03,
     type: "unhas",
-    alt: "Unhas decoradas realizadas no Ana's Beauty Shop",
   },
   {
     src: imagens.gallery04,
     type: "cabelo",
-    alt: "Resultado de procedimento capilar no Ana's Beauty Shop",
   },
   {
     src: imagens.gallery05,
     type: "cabelo",
-    alt: "Transformação capilar realizada no Ana's Beauty Shop",
   },
   {
     src: imagens.gallery06,
     type: "cabelo",
-    alt: "Cabelo finalizado com brilho e movimento no Ana's Beauty Shop",
   },
 ];
 ---
@@ -67,7 +62,7 @@ const photos = [
         >
           <Image
             src={photo.src}
-            alt={photo.alt}
+            alt={textoAlternativo(photo.src, `Trabalho realizado no ${config.nome}`)}
             class={`h-full w-full transition duration-700 group-hover:scale-110 ${
               photo.type === "cabelo"
                 ? "object-cover object-top"

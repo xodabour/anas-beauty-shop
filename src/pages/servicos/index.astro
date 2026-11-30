@@ -1,5 +1,6 @@
 ---
 import { Image } from "astro:assets";
+import { textoAlternativo } from "../../data/imagens";
 
 import MainLayout from "../../layouts/MainLayout.astro";
 import BreadcrumbServico from "../../components/services/BreadcrumbServico.astro";
@@ -54,7 +55,7 @@ const canonical = config.url("/servicos");
               <div class="overflow-hidden">
                 <Image
                   src={servico.imagemDestaque}
-                  alt={servico.nome}
+                  alt={textoAlternativo(servico.imagemDestaque, servico.nome)}
                   class="w-full h-64 object-cover group-hover:scale-110 transition duration-700"
                   widths={[320, 480, 640, 768]}
                   sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"

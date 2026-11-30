@@ -1,5 +1,6 @@
 ---
 import { Image } from "astro:assets";
+import { textoAlternativo } from "../../data/imagens";
 
 import type { IntroducaoServicoData } from "../../types/componentes";
 import { ui } from "../../data/ui";
@@ -36,7 +37,7 @@ const { servico } = Astro.props as Props;
         typeof servico.imagemDestaque === "string" ? (
           <img
             src={servico.imagemDestaque}
-            alt={servico.nome}
+            alt={textoAlternativo(servico.imagemDestaque, servico.nome)}
             class="h-[360px] w-full object-cover md:h-[460px]"
             loading="lazy"
             decoding="async"
@@ -44,7 +45,7 @@ const { servico } = Astro.props as Props;
         ) : (
           <Image
             src={servico.imagemDestaque}
-            alt={servico.nome}
+            alt={textoAlternativo(servico.imagemDestaque, servico.nome)}
             class="h-[360px] w-full object-cover md:h-[460px]"
             widths={[480, 640, 768, 1024]}
             sizes="(max-width: 1024px) 100vw, 50vw"

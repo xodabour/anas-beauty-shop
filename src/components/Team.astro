@@ -59,7 +59,7 @@ const team = [
           <div class="flex items-center justify-center bg-[#111] p-6">
             <Image
               src={person.image}
-              alt={person.name}
+              alt={`${person.name}, ${person.role.toLowerCase()}`}
               class="max-h-[500px] w-auto object-contain transition duration-700 group-hover:scale-105"
               widths={[320, 480, 640]}
               sizes="(max-width: 768px) 100vw, 33vw"

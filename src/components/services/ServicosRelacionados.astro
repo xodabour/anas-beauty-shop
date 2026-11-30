@@ -1,5 +1,6 @@
 ---
 import { Image } from "astro:assets";
+import { textoAlternativo } from "../../data/imagens";
 
 import { listaServicos } from "../../data/servicos";
 import { ui } from "../../data/ui";
@@ -41,7 +42,7 @@ const servicosRelacionados = listaServicos.filter(
           <div class="overflow-hidden">
             <Image
               src={servico.imagemDestaque}
-              alt={servico.nome}
+              alt={textoAlternativo(servico.imagemDestaque, servico.nome)}
               class="w-full h-56 object-cover group-hover:scale-110 transition duration-700"
               widths={[320, 480, 640, 768]}
               sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"

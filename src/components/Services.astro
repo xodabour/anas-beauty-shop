@@ -1,5 +1,6 @@
 ---
 import { Image } from "astro:assets";
+import { textoAlternativo } from "../data/imagens";
 
 import { listaServicosDestaque } from "../data/servicos";
 import { ui } from "../data/ui";
@@ -38,7 +39,7 @@ import { ui } from "../data/ui";
             <div class={`${ui.imageCard} mb-6`}>
               <Image
                 src={service.imagemHome}
-                alt={service.nome}
+                alt={textoAlternativo(service.imagemHome, service.nome)}
                 class="h-64 w-full object-cover transition duration-700 group-hover:scale-110"
                 widths={[320, 480, 640, 768]}
                 sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
