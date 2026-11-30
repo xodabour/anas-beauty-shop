@@ -13,5 +13,10 @@
       "pattern": "www.anasbeautyshop.com.br/*",
       "zone_name": "anasbeautyshop.com.br"
     }
-  ]
+  ],
+  // Site oficial continua só no domínio próprio (sem anas-beauty-shop.<conta>.workers.dev)
+  "workers_dev": false,
+  // Links de prévia para branches e pull requests (Worker Previews)
+  "preview_urls": true,
+  "previews": {}
 }
