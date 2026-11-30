@@ -11,7 +11,7 @@ export const maquiagem: Procedimento = {
 
   nome: "Maquiagem",
 
-  tituloSeo: "Maquiagem em Balneário Camboriú | Ana's Beauty Shop",
+  tituloSeo: "Maquiagem Social em Balneário Camboriú | Ana's Beauty Shop",
 
   descricaoSeo:
     "Maquiagem profissional em Balneário Camboriú para festas, formaturas, casamentos e eventos especiais no Ana's Beauty Shop.",

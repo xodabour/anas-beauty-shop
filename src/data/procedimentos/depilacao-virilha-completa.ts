@@ -12,7 +12,7 @@ export const depilacaoVirilhaCompleta: Procedimento = {
   nome: "Depilação Virilha Completa",
 
   tituloSeo:
-    "Depilação Virilha Completa em Balneário Camboriú | Ana's Beauty Shop",
+    "Depilação Virilha Completa em Balneário Camboriú",
 
   descricaoSeo:
     "Depilação de virilha completa em Balneário Camboriú por R$ 85,00. Atendimento com discrição, higiene e conforto.",

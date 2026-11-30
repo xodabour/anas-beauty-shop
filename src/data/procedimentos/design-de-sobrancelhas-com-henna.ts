@@ -12,7 +12,7 @@ export const designDeSobrancelhasComHenna: Procedimento = {
   nome: "Design de Sobrancelhas com Henna",
 
   tituloSeo:
-    "Design de Sobrancelhas com Henna em Balneário Camboriú | Ana's Beauty Shop",
+    "Design de Sobrancelhas com Henna em Balneário Camboriú",
 
   descricaoSeo:
     "Design de sobrancelhas com henna em Balneário Camboriú para realçar o olhar, corrigir pequenas falhas e proporcionar um acabamento natural no Ana's Beauty Shop.",

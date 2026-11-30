@@ -7,7 +7,7 @@ export const saudeCapilar = {
 
   nome: "Saúde Capilar",
 
-  tituloSeo: "Tratamentos Capilares em Balneário Camboriú | Ana's Beauty Shop",
+  tituloSeo: "Tratamentos Capilares em Balneário Camboriú",
 
   descricaoSeo:
     "Tratamentos capilares em Balneário Camboriú. Hidratação, reconstrução, cauterização, cronograma capilar e tratamentos para queda.",

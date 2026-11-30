@@ -11,7 +11,7 @@ export const depilacaoGluteos: Procedimento = {
 
   nome: "Depilação de Glúteos",
 
-  tituloSeo: "Depilação de Glúteos em Balneário Camboriú | Ana's Beauty Shop",
+  tituloSeo: "Depilação de Glúteos em Balneário Camboriú",
 
   descricaoSeo:
     "Depilação de glúteos em Balneário Camboriú por R$ 50,00. Atendimento cuidadoso, discreto e profissional no Ana's Beauty Shop.",

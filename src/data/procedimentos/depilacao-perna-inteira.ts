@@ -11,7 +11,7 @@ export const depilacaoPernaInteira: Procedimento = {
 
   nome: "Depilação de Perna Inteira",
 
-  tituloSeo: "Depilação de Perna Inteira em Balneário Camboriú | Ana's Beauty Shop",
+  tituloSeo: "Depilação de Perna Inteira em Balneário Camboriú",
 
   descricaoSeo:
     "Depilação de perna inteira em Balneário Camboriú por R$ 85,00. Pele lisa, macia e bem cuidada com atendimento profissional no Ana's Beauty Shop.",

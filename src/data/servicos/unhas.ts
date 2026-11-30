@@ -7,7 +7,7 @@ export const unhas = {
 
   nome: "Unhas",
 
-  tituloSeo: "Manicure e Pedicure em Balneário Camboriú | Ana's Beauty Shop",
+  tituloSeo: "Manicure e Pedicure em Balneário Camboriú",
 
   descricaoSeo:
     "Manicure e pedicure em Balneário Camboriú. Unhas decoradas, esmaltação, gel, alongamento, manutenção, spa dos pés e cuidados completos no Ana's Beauty Shop.",

@@ -11,7 +11,7 @@ export const manutencaoFibraDeVidro: Procedimento = {
 
   nome: "Manutenção de Fibra de Vidro",
 
-  tituloSeo: "Manutenção de Fibra de Vidro em Balneário Camboriú | Ana's Beauty Shop",
+  tituloSeo: "Manutenção de Fibra de Vidro em Balneário Camboriú",
 
   descricaoSeo:
     "Manutenção de fibra de vidro em Balneário Camboriú por R$ 160,00. Preserve a beleza, resistência e acabamento das suas unhas no Ana's Beauty Shop.",

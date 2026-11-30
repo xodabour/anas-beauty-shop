@@ -12,7 +12,7 @@ export const designDeSobrancelhas: Procedimento = {
   nome: "Design de Sobrancelhas",
 
   tituloSeo:
-    "Design de Sobrancelhas em Balneário Camboriú | Ana's Beauty Shop",
+    "Design de Sobrancelhas em Balneário Camboriú",
 
   descricaoSeo:
     "Design de sobrancelhas em Balneário Camboriú para realçar o olhar com um formato personalizado e harmonioso no Ana's Beauty Shop.",
