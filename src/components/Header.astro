@@ -1,8 +1,7 @@
 ---
-import { Image } from "astro:assets";
+import Logo from "./Logo.astro";
 
 import { config } from "../data/config";
-import { imagens } from "../data/imagens";
 import { listaServicosDestaque } from "../data/servicos";
 import { ui } from "../data/ui";
 ---
@@ -12,7 +11,8 @@ import { ui } from "../data/ui";
   class="fixed top-0 left-0 w-full z-50 bg-black/30 backdrop-blur-md border-b border-yellow-500/10 transition-all duration-300"
 >
   <div class={`${ui.container} py-4`}>
-    <div class="grid grid-cols-3 items-center">
+    <!-- Coluna do meio do tamanho da logo, para ela não ficar espremida no celular -->
+    <div class="grid grid-cols-[1fr_auto_1fr] items-center">
       <nav
         class="hidden md:flex items-center gap-8 text-white font-medium"
         aria-label="Navegação principal"
@@ -23,16 +23,13 @@ import { ui } from "../data/ui";
       </nav>
 
       <div class="flex justify-center col-start-2">
-        <a href="/">
+        <a href="/" class="block rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-yellow-500">
           <!-- Logo do topo: aparece logo de cara, então carrega junto com a página -->
-          <Image
-            src={imagens.logo}
+          <Logo
+            altura={64}
             alt={`${config.nome}, página inicial`}
-            class="h-16 object-contain"
-            widths={[160, 240, 320]}
-            sizes="160px"
-            loading="eager"
-            decoding="async"
+            class="h-14 md:h-16"
+            carregarJunto
           />
         </a>
       </div>
@@ -57,13 +54,15 @@ import { ui } from "../data/ui";
 
       <button
         id="menuButton"
-        class="md:hidden col-start-3 justify-self-end text-yellow-500 text-4xl leading-none"
+        class="md:hidden col-start-3 justify-self-end -mr-2 flex h-12 w-12 items-center justify-center rounded-full text-yellow-500 focus-visible:outline-2 focus-visible:outline-yellow-500"
         type="button"
         aria-label="Abrir menu"
         aria-controls="mobileMenu"
         aria-expanded="false"
       >
-        ☰
+        <svg viewBox="0 0 24 24" class="h-7 w-7" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16" />
+        </svg>
       </button>
     </div>
   </div>
@@ -80,28 +79,23 @@ import { ui } from "../data/ui";
     inert
   >
     <div class="flex items-center justify-between px-7 py-6 border-b border-yellow-500/20">
-      <Image
-        src={imagens.logo}
-        alt={config.nome}
-        class="h-14 object-contain"
-        widths={[140, 210, 280]}
-        sizes="140px"
-        loading="lazy"
-        decoding="async"
-      />
+      <Logo altura={56} class="h-14" />
 
       <button
         id="closeMenu"
-        class="text-yellow-500 text-4xl leading-none"
+        class="-mr-2 flex h-12 w-12 items-center justify-center rounded-full text-yellow-500 focus-visible:outline-2 focus-visible:outline-yellow-500"
         type="button"
         aria-label="Fechar menu"
       >
-        ×
+        <svg viewBox="0 0 24 24" class="h-7 w-7" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
+          <path d="M6 6l12 12M18 6L6 18" />
+        </svg>
       </button>
     </div>
 
+    <!-- Cada link com pelo menos 44 px de altura para o dedo -->
     <nav
-      class="flex flex-col text-center px-8 py-8 gap-6 text-lg font-medium"
+      class="flex flex-col text-center px-8 py-6 gap-2 text-lg font-medium [&>a.mobile-link]:flex [&>a.mobile-link]:min-h-11 [&>a.mobile-link]:items-center [&>a.mobile-link]:justify-center"
       aria-label="Navegação mobile"
     >
       <a href="/" class="mobile-link text-white hover:text-yellow-500 transition">Início</a>
