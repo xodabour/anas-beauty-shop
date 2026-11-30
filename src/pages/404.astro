@@ -1,0 +1,74 @@
+---
+import MainLayout from "../layouts/MainLayout.astro";
+import { config } from "../data/config";
+import { listaServicos } from "../data/servicos";
+import { ui } from "../data/ui";
+---
+
+<MainLayout
+  title={`Página não encontrada | ${config.nome}`}
+  description={`Esta página não existe no site do ${config.nome}. Volte ao início ou agende pelo WhatsApp.`}
+  noindex
+>
+  <main class="bg-black text-white">
+    <section
+      class="px-6 pt-36 pb-24 md:pt-44 md:pb-32"
+      aria-labelledby="titulo-404"
+    >
+      <div class="mx-auto max-w-4xl text-center">
+        <span class={ui.eyebrow}>Página não encontrada</span>
+
+        <h1
+          id="titulo-404"
+          class="mx-auto mt-6 max-w-3xl font-luxury text-4xl font-semibold leading-tight md:text-6xl"
+        >
+          Ops! Essa página não existe.
+        </h1>
+
+        <p class={`${ui.paragraph} mx-auto mt-6 max-w-xl`}>
+          O link pode estar incompleto ou a página mudou de lugar. Volte ao
+          início ou fale com a gente pelo WhatsApp para agendar.
+        </p>
+
+        <div class="mt-10 flex flex-col gap-4 sm:flex-row sm:justify-center">
+          <a
+            href={config.whatsapp("Olá! Gostaria de agendar um horário.")}
+            target="_blank"
+            rel="noopener noreferrer"
+            aria-label="Agendar pelo WhatsApp (abre em nova aba)"
+            class={ui.buttonPrimary}
+          >
+            Agendar pelo WhatsApp
+          </a>
+
+          <a
+            href="/"
+            class="inline-block w-full rounded-full border border-yellow-500 px-8 py-4 text-center font-semibold text-yellow-400 transition-all duration-300 hover:bg-yellow-500 hover:text-black sm:w-auto md:px-10"
+          >
+            Voltar ao início
+          </a>
+        </div>
+
+        <nav
+          class="mt-16 border-t border-yellow-500/15 pt-10"
+          aria-label="Serviços do salão"
+        >
+          <p class="text-gray-400">Ou veja direto um dos nossos serviços:</p>
+
+          <ul class="mt-5 flex flex-wrap justify-center gap-3">
+            {listaServicos.map((servico) => (
+              <li>
+                <a
+                  href={`/servicos/${servico.slug}/`}
+                  class="inline-block rounded-full border border-white/15 px-5 py-2 text-gray-200 transition hover:border-yellow-500 hover:text-yellow-400"
+                >
+                  {servico.nome}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </nav>
+      </div>
+    </section>
+  </main>
+</MainLayout>

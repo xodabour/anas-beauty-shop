@@ -1,0 +1,54 @@
+import type { APIRoute } from "astro";
+
+import { config } from "../data/config";
+import { listaServicos } from "../data/servicos";
+import { procedimentos } from "../data/procedimentos";
+
+// Resumo do site para ferramentas de IA (padrão llms.txt), montado a partir dos dados do site
+export const GET: APIRoute = () => {
+  const servicos = listaServicos
+    .map(
+      (servico) =>
+        `- [${servico.nome}](${config.url(`/servicos/${servico.slug}`)}): ${servico.descricaoSeo}`
+    )
+    .join("\n");
+
+  const listaProcedimentos = Object.values(procedimentos)
+    .map(
+      (procedimento) =>
+        `- [${procedimento.nome}](${config.url(`/procedimentos/${procedimento.slug}`)}): ${procedimento.categoria}`
+    )
+    .join("\n");
+
+  const texto = `# ${config.nome}
+
+> ${config.descricao}
+
+## Informações
+
+- Endereço: ${config.endereco}, CEP ${config.cep}
+- Telefone e WhatsApp: ${config.telefone}
+- Horário: ${config.horario.semana}. ${config.horario.sabado}.
+- Agendamento pelo WhatsApp: ${config.whatsapp("Olá! Gostaria de agendar um horário.")}
+- Mapa: ${config.googleMaps}
+- Perfil no Google: ${config.perfilGoogle}
+- Instagram: ${config.instagram}
+
+## Serviços
+
+${servicos}
+
+## Procedimentos
+
+${listaProcedimentos}
+
+## Páginas
+
+- [Início](${config.url()}): apresentação do salão, equipe e localização
+- [Todos os serviços](${config.url("/servicos")}): lista das categorias de serviço
+`;
+
+  return new Response(texto, {
+    headers: { "Content-Type": "text/plain; charset=utf-8" },
+  });
+};

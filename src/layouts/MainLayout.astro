@@ -15,22 +15,22 @@ interface Props {
   image?: string;
   canonical?: string;
   preloadImages?: ImagePreloadData[];
+  // true = página que o Google não deve indexar (ex.: 404); também omite o canonical
+  noindex?: boolean;
 }
 
 const defaultSocialImage = "/images/og-image.jpg";
 const fontStylesheet =
   "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap";
 
-// Descrição fixa do salão (padrão das páginas e dados para o Google)
-const descricaoSalao = `${config.nome} em ${config.cidade}. Especialistas em cabelos, depilação, maquiagem, saúde capilar, sobrancelhas e unhas.`;
-
 const {
   title = `${config.nome} | Salão de Beleza em ${config.cidade}`,
-  description = descricaoSalao,
+  description = config.descricao,
   keywords = "salão de beleza Balneário Camboriú, cabeleireiro, manicure, maquiagem, depilação, sobrancelha, saúde capilar",
   image = defaultSocialImage,
   canonical = config.url(),
   preloadImages = [],
+  noindex = false,
 } = Astro.props as Props;
 
 const imageUrl = image.startsWith("http")
@@ -48,7 +48,7 @@ const schema = {
   // PENDENTE: trocar pela foto real do salão (public/images/salao.jpg) quando chegar
   image: `${config.site}/images/logo-dourada.png`,
   logo: `${config.site}/images/logo-dourada.png`,
-  description: descricaoSalao,
+  description: config.descricao,
   hasMap: config.googleMaps,
   telephone: config.telefone,
   priceRange: "$$",
@@ -98,10 +98,10 @@ const schema = {
     <meta name="description" content={description} />
     <meta name="keywords" content={keywords} />
     <meta name="author" content={config.nome} />
-    <meta name="robots" content="index, follow" />
+    <meta name="robots" content={noindex ? "noindex, follow" : "index, follow"} />
     <meta name="theme-color" content="#000000" />
 
-    <link rel="canonical" href={canonical} />
+    {!noindex && <link rel="canonical" href={canonical} />}
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     {preloadImages.map((preloadImage) => (
       <link
