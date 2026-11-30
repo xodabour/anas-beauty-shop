@@ -22,6 +22,9 @@ export const config = {
 
   instagram: "https://www.instagram.com/anas_beautyshop/",
 
+  // Perfil do salão no Google (ID fixo do Knowledge Graph: /g/11bx9nbsbx)
+  perfilGoogle: "https://www.google.com/search?kgmid=/g/11bx9nbsbx",
+
   site: "https://www.anasbeautyshop.com.br",
 
   googleMapsEmbed:
