@@ -10,10 +10,6 @@ const heroImage = await getHeroImageSources();
   id="inicio"
   class="relative min-h-screen overflow-hidden bg-black md:flex md:items-center"
 >
-  <h1 class="sr-only">
-    Sua beleza merece uma experiência inesquecível.
-  </h1>
-
   <div class="bg-black pt-24 md:absolute md:inset-0 md:pt-0">
     <div class="relative flex items-center justify-center overflow-hidden bg-black px-4 md:absolute md:inset-0 md:block md:px-0">
       <picture class="block md:absolute md:inset-0">
@@ -43,13 +39,18 @@ const heroImage = await getHeroImageSources();
     </div>
 
     <div class="relative z-10 -mt-16 bg-black px-7 pb-16 text-center md:hidden">
-      <span class="text-xs font-medium uppercase tracking-[0.35em] text-yellow-400">
-        {config.nome}
-      </span>
+      <!-- Só um dos dois h1 do hero aparece por vez (mobile ou desktop). -->
+      <h1 class="flex flex-col items-center gap-2">
+        <span class="text-xs font-medium uppercase tracking-[0.35em] text-yellow-400">
+          {config.nome}
+        </span>
+        <span class="text-sm font-normal text-gray-300">
+          Salão de beleza em {config.cidade}
+        </span>
+      </h1>
 
       <p
         class="mt-5 mb-6 font-luxury text-4xl font-semibold leading-tight text-white"
-        aria-hidden="true"
       >
         Sua beleza merece a melhor das experiências
       </p>
@@ -77,13 +78,17 @@ const heroImage = await getHeroImageSources();
   <!-- Desktop -->
   <div class={`relative z-10 hidden w-full px-8 md:block ${ui.container}`}>
     <div class="max-w-4xl">
-      <span class="text-sm font-medium uppercase tracking-[0.45em] text-yellow-400">
-        {config.nome}
-      </span>
+      <h1 class="flex flex-col gap-2">
+        <span class="text-sm font-medium uppercase tracking-[0.45em] text-yellow-400">
+          {config.nome}
+        </span>
+        <span class="text-base font-normal text-gray-300">
+          Salão de beleza em {config.cidade}
+        </span>
+      </h1>
 
       <p
         class="mt-6 max-w-4xl font-luxury text-5xl font-semibold leading-[1.1] text-white md:text-6xl lg:text-7xl"
-        aria-hidden="true"
       >
         Sua beleza merece uma experiência inesquecível.
       </p>
