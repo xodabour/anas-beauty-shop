@@ -61,11 +61,8 @@ import { ui } from "../data/ui";
 
           <li>
             <a
-              href={config.whatsapp(
-                "Olá! Encontrei o site da Ana's Beauty Shop e gostaria de agendar um horário."
-              )}
-              target="_blank"
-              rel="noopener noreferrer"
+              href={config.telefoneLink}
+              aria-label={`Ligar para ${config.telefone}`}
               class="hover:text-yellow-500 transition"
             >
               📞 {config.telefone}

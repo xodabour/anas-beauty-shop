@@ -10,6 +10,10 @@ export const config = {
   telefone: "+55 47 99162-0575",
   telefoneNumerico: "5547991620575",
 
+  get telefoneLink() {
+    return `tel:+${this.telefoneNumerico}`;
+  },
+
   whatsapp(mensagem: string) {
     return `https://wa.me/${this.telefoneNumerico}?text=${encodeURIComponent(
       mensagem
