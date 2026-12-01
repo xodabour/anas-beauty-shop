@@ -1,0 +1,27 @@
+---
+import { ui } from "../ui";
+import { textosInicio } from "../../../data/textos";
+---
+
+<section
+  id="sobre"
+  class={`bg-[#111111] text-white ${ui.section}`}
+  aria-labelledby="sobre-title"
+>
+  <div class={`${ui.containerSmall} text-center`}>
+    <span class={ui.eyebrowSmall}>
+      {textosInicio.sobre.rotulo}
+    </span>
+
+    <h2
+      id="sobre-title"
+      class={`${ui.title} mt-4 mb-6`}
+    >
+      {textosInicio.sobre.titulo}
+    </h2>
+
+    <p class={`${ui.paragraph} mx-auto max-w-3xl`}>
+      {textosInicio.sobre.texto}
+    </p>
+  </div>
+</section>

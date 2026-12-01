@@ -1,0 +1,55 @@
+---
+import MainLayout from "../../Layout.astro";
+
+import HeroServico from "./HeroServico.astro";
+import EstatisticasServico from "./EstatisticasServico.astro";
+import BreadcrumbServico from "./BreadcrumbServico.astro";
+import IntroducaoServico from "./IntroducaoServico.astro";
+import CardsServicos from "./CardsServicos.astro";
+import GaleriaServico from "./GaleriaServico.astro";
+import DiferenciaisServico from "./DiferenciaisServico.astro";
+import ComoFuncionaServico from "./ComoFuncionaServico.astro";
+import GoogleReviews from "./GoogleReviews.astro";
+import FAQServico from "./FAQServico.astro";
+import ServicosRelacionados from "./ServicosRelacionados.astro";
+import CTAAgendamento from "./CTAAgendamento.astro";
+import MapaServico from "./MapaServico.astro";
+import { schemaFaq, schemaServico, schemaTrilha } from "../../../../seo/schemas";
+import { trilhaCategoria } from "../../../../seo/trilhas";
+import type { ServicoCategoria } from "../../../../types/servico";
+
+interface Props {
+  servico: ServicoCategoria;
+  canonical: string;
+}
+
+const { servico, canonical } = Astro.props as Props;
+const trilha = trilhaCategoria(servico);
+---
+
+<MainLayout
+  title={servico.tituloSeo}
+  description={servico.descricaoSeo}
+  keywords={servico.keywords}
+  image={servico.imagemHero.src}
+  canonical={canonical}
+  schemas={[schemaServico(servico, canonical), schemaTrilha(trilha), schemaFaq(servico.faq)]}
+>
+  <main>
+    <HeroServico servico={servico} />
+    <EstatisticasServico servico={servico} />
+    <BreadcrumbServico itens={trilha} />
+    <IntroducaoServico servico={servico} />
+    <CardsServicos servico={servico} />
+    <GaleriaServico servico={servico} />
+    <DiferenciaisServico servico={servico} />
+    <ComoFuncionaServico servico={servico} />
+    <GoogleReviews />
+    <FAQServico servico={servico} />
+
+    <ServicosRelacionados atual={servico.slug} />
+
+    <CTAAgendamento servico={servico} />
+    <MapaServico />
+  </main>
+</MainLayout>

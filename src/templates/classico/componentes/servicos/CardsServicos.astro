@@ -1,0 +1,96 @@
+---
+import { ui } from "../../ui";
+import type { ServicoCategoria } from "../../../../types/servico";
+import { acoes, textosSecoesServico } from "../../../../data/textos";
+
+interface Props {
+  servico: Pick<ServicoCategoria, "servicosOferecidos" | "whatsapp">;
+}
+
+const { servico } = Astro.props as Props;
+
+// Celular: lista com linhas divisórias. Computador: cartões, como antes.
+const itemClass =
+  "group block border-b border-yellow-500/15 py-5 transition-all duration-500 md:rounded-3xl md:border md:border-yellow-500/20 md:bg-[#111111] md:p-8 md:hover:-translate-y-2 md:hover:border-yellow-500";
+---
+
+<section class={`bg-black text-white ${ui.section}`}>
+  <div class={ui.container}>
+    <div class={ui.sectionHeader}>
+      <span class={ui.eyebrow}>
+        {textosSecoesServico.oferecemos.rotulo}
+      </span>
+
+      <h2 class={`${ui.title} mt-4`}>
+        {textosSecoesServico.oferecemos.titulo}
+      </h2>
+
+      <p class={`${ui.paragraph} mx-auto mt-6 max-w-3xl`}>
+        {textosSecoesServico.oferecemos.texto}
+      </p>
+    </div>
+
+    <div class="border-t border-yellow-500/15 md:grid md:grid-cols-2 md:gap-8 md:border-t-0 lg:grid-cols-3">
+      {servico.servicosOferecidos.map((item) => {
+        const conteudo = (
+          <>
+            <div
+              class="mb-6 hidden h-16 w-16 items-center justify-center rounded-full border border-yellow-500/30 bg-yellow-500/10 text-3xl text-yellow-500 md:flex"
+              aria-hidden="true"
+            >
+              ✦
+            </div>
+
+            <h3 class="flex items-center justify-between gap-4 font-luxury text-2xl text-yellow-400 md:mb-5 md:text-3xl">
+              {item.titulo}
+
+              {item.procedimentoSlug && (
+                <svg
+                  viewBox="0 0 24 24"
+                  class="h-5 w-5 shrink-0 text-yellow-500 transition-transform group-hover:translate-x-1 md:hidden"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.75"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <path d="M9 6l6 6-6 6" />
+                </svg>
+              )}
+            </h3>
+
+            <p class="mt-2 leading-relaxed text-gray-300 md:mt-0">
+              {item.texto}
+            </p>
+          </>
+        );
+
+        return item.procedimentoSlug ? (
+          <a
+            href={`/procedimentos/${item.procedimentoSlug}/`}
+            class={itemClass}
+            aria-label={`Conheça ${item.titulo}`}
+          >
+            {conteudo}
+          </a>
+        ) : (
+          <article class={itemClass}>{conteudo}</article>
+        );
+      })}
+    </div>
+
+    <!-- Agendar logo depois de ver os serviços, sem precisar rolar até o fim da página -->
+    <div class="mt-10 text-center md:mt-14">
+      <a
+        href={servico.whatsapp}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Agendar pelo WhatsApp (abre em nova aba)"
+        class={ui.buttonPrimary}
+      >
+        {acoes.agendar}
+      </a>
+    </div>
+  </div>
+</section>

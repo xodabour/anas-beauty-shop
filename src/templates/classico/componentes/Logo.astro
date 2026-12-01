@@ -1,0 +1,37 @@
+---
+import { Image } from "astro:assets";
+
+import { config } from "../../../data/config";
+import { imagens } from "../../../data/imagens";
+
+interface Props {
+  // Altura máxima na tela, em px (a largura sai da proporção do arquivo)
+  altura: number;
+  alt?: string;
+  class?: string;
+  carregarJunto?: boolean;
+}
+
+const {
+  altura,
+  alt = config.nome,
+  class: classe = "",
+  carregarJunto = false,
+} = Astro.props as Props;
+
+// Proporção do arquivo original (973 × 375): a logo nunca estica
+const largura = Math.round((altura * imagens.logo.width) / imagens.logo.height);
+---
+
+<!-- Versões 1x, 2x e 3x para ficar nítida em telas de alta densidade -->
+<Image
+  src={imagens.logo}
+  alt={alt}
+  width={largura}
+  height={altura}
+  densities={[1, 2, 3]}
+  quality={90}
+  class={`w-auto object-contain ${classe}`}
+  loading={carregarJunto ? "eager" : "lazy"}
+  decoding="async"
+/>

@@ -1,0 +1,117 @@
+---
+import { config } from "../../../data/config";
+
+interface Props {
+  height: number;
+  title?: string;
+}
+
+const {
+  height,
+  title = `Mapa de localizacao do ${config.nome}`,
+} = Astro.props as Props;
+
+const heightStyle = `${height}px`;
+---
+
+<div
+  class="relative w-full bg-black"
+  style={`height: ${heightStyle};`}
+  data-google-map-embed
+  data-map-src={config.googleMapsEmbed}
+  data-map-title={title}
+  data-map-height={String(height)}
+>
+  <div
+    class="absolute inset-0 flex flex-col items-center justify-center px-6 text-center text-gray-300"
+    data-google-map-fallback
+  >
+    <p class="mb-5 text-lg leading-relaxed">
+      Mapa interativo do {config.nome}
+    </p>
+
+    <a
+      href={config.googleMaps}
+      target="_blank"
+      rel="noopener noreferrer"
+      class="inline-block rounded-full border border-yellow-500 px-8 py-3 font-semibold text-yellow-400 transition hover:bg-yellow-500 hover:text-black"
+    >
+      Abrir no Google Maps
+    </a>
+  </div>
+</div>
+
+<script>
+  const mapContainers = Array.from(
+    document.querySelectorAll("[data-google-map-embed]")
+  ).filter(
+    (container): container is HTMLElement =>
+      container instanceof HTMLElement && !container.dataset.googleMapObserved
+  );
+
+  function createMapIframe(container: HTMLElement) {
+    const iframe = document.createElement("iframe");
+
+    iframe.src = container.dataset.mapSrc ?? "";
+    iframe.title = container.dataset.mapTitle ?? "Mapa de localizacao";
+    iframe.width = "100%";
+    iframe.height = container.dataset.mapHeight ?? "450";
+    iframe.loading = "lazy";
+    iframe.referrerPolicy = "no-referrer-when-downgrade";
+    iframe.className = "absolute inset-0 h-full w-full";
+    iframe.style.border = "0";
+    iframe.style.opacity = "0";
+
+    iframe.addEventListener(
+      "load",
+      () => {
+        const fallback = container.querySelector("[data-google-map-fallback]");
+
+        if (fallback instanceof HTMLElement) {
+          fallback.hidden = true;
+        }
+
+        iframe.style.opacity = "1";
+      },
+      { once: true }
+    );
+
+    return iframe;
+  }
+
+  function loadMap(container: HTMLElement) {
+    if (container.dataset.googleMapLoaded === "true") {
+      return;
+    }
+
+    container.dataset.googleMapLoaded = "true";
+    container.appendChild(createMapIframe(container));
+  }
+
+  function observeMap(container: HTMLElement) {
+    container.dataset.googleMapObserved = "true";
+
+    if (!("IntersectionObserver" in window)) {
+      loadMap(container);
+      return;
+    }
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            loadMap(container);
+            observer.disconnect();
+          }
+        });
+      },
+      {
+        rootMargin: "700px 0px",
+      }
+    );
+
+    observer.observe(container);
+  }
+
+  mapContainers.forEach(observeMap);
+</script>

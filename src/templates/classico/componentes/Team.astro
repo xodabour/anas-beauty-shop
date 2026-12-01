@@ -1,0 +1,71 @@
+---
+import { Image } from "astro:assets";
+
+
+import { ui } from "../ui";
+import { textosInicio } from "../../../data/textos";
+
+const team = textosInicio.equipe.pessoas.map((pessoa) => ({
+  name: pessoa.nome,
+  role: pessoa.cargo,
+  image: pessoa.foto,
+  text: pessoa.texto,
+}));
+---
+
+<section
+  id="equipe"
+  class={`bg-black text-white ${ui.section}`}
+  aria-labelledby="team-title"
+>
+  <div class={`${ui.container} text-center`}>
+    <span class={ui.eyebrow}>
+      {textosInicio.equipe.rotulo}
+    </span>
+
+    <h2
+      id="team-title"
+      class={`${ui.title} mt-4 mb-4 text-white`}
+    >
+      {textosInicio.equipe.titulo}
+    </h2>
+
+    <p class={`${ui.paragraph} mx-auto mb-16 max-w-2xl`}>
+      {textosInicio.equipe.texto}
+    </p>
+
+    <div class="grid gap-10 md:grid-cols-3">
+      {team.map((person) => (
+        <article
+          class={`${ui.card} overflow-hidden transition duration-300 hover:border-yellow-400`}
+        >
+          <div class="flex items-center justify-center bg-[#111] p-6">
+            <Image
+              src={person.image}
+              alt={`${person.name}, ${person.role.toLowerCase()}`}
+              class="max-h-[500px] w-auto object-contain transition duration-700 group-hover:scale-105"
+              widths={[320, 480, 640]}
+              sizes="(max-width: 768px) 100vw, 33vw"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+
+          <div class="p-8">
+            <h3 class="mb-3 font-luxury text-3xl font-semibold text-yellow-400">
+              {person.name}
+            </h3>
+
+            <span class="mb-5 inline-block rounded-full border border-yellow-500/40 px-5 py-2 text-sm font-semibold text-yellow-400">
+              {person.role}
+            </span>
+
+            <p class={ui.paragraph}>
+              {person.text}
+            </p>
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>

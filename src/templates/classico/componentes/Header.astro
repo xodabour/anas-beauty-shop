@@ -1,0 +1,221 @@
+---
+import Logo from "./Logo.astro";
+
+import { config } from "../../../data/config";
+import { listaServicosDestaque } from "../../../data/servicos";
+import { ui } from "../ui";
+import { acoes, mensagensWhatsApp } from "../../../data/textos";
+---
+
+<header
+  id="siteHeader"
+  class="fixed top-0 left-0 w-full z-50 bg-black/30 backdrop-blur-md border-b border-yellow-500/10 transition-all duration-300"
+>
+  <!-- Celular: topo mais baixo (73 px) e com margem lateral; computador como antes -->
+  <div class={`${ui.container} px-4 py-2 md:px-0 md:py-4`}>
+    <!-- Coluna do meio do tamanho da logo, para ela não ficar espremida no celular -->
+    <div class="grid grid-cols-[1fr_auto_1fr] items-center">
+      <nav
+        class="hidden md:flex items-center gap-8 text-white font-medium"
+        aria-label="Navegação principal"
+      >
+        <a href="/" class="hover:text-yellow-500 transition">Início</a>
+        <a href="/servicos/" class="hover:text-yellow-500 transition">Serviços</a>
+        <a href="/#equipe" class="hover:text-yellow-500 transition">Nossa Equipe</a>
+      </nav>
+
+      <div class="flex justify-center col-start-2">
+        <a href="/" class="block rounded-lg focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-yellow-500">
+          <!-- Logo do topo: aparece logo de cara, então carrega junto com a página -->
+          <Logo
+            altura={64}
+            alt={`${config.nome}, página inicial`}
+            class="h-14 md:h-16"
+            carregarJunto
+          />
+        </a>
+      </div>
+
+      <nav
+        class="hidden md:flex justify-end items-center gap-8 text-white font-medium"
+        aria-label="Navegação secundária"
+      >
+        <a href="/#sobre" class="hover:text-yellow-500 transition">Sobre Nós</a>
+
+        <a
+          href={config.instagram}
+          target="_blank"
+          rel="noopener noreferrer"
+          class="hover:text-yellow-500 transition"
+        >
+          Instagram
+        </a>
+
+        <a href="/#contato" class="hover:text-yellow-500 transition">Contato</a>
+      </nav>
+
+      <button
+        id="menuButton"
+        class="md:hidden col-start-3 justify-self-end -mr-2 flex h-12 w-12 items-center justify-center rounded-full text-yellow-500 focus-visible:outline-2 focus-visible:outline-yellow-500"
+        type="button"
+        aria-label="Abrir menu"
+        aria-controls="mobileMenu"
+        aria-expanded="false"
+      >
+        <svg viewBox="0 0 24 24" class="h-7 w-7" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
+          <path d="M4 7h16M4 12h16M4 17h16" />
+        </svg>
+      </button>
+    </div>
+  </div>
+
+  <div
+    id="menuOverlay"
+    class="md:hidden fixed inset-0 bg-black/70 opacity-0 invisible transition-all duration-300"
+  ></div>
+
+  <aside
+    id="mobileMenu"
+    class="md:hidden fixed top-0 right-0 flex h-dvh w-[82%] max-w-sm flex-col bg-black text-white border-l border-yellow-500/20 translate-x-full transition-transform duration-500 ease-in-out z-50"
+    aria-hidden="true"
+    inert
+  >
+    <!-- Só o X para fechar, à direita (mesma posição do botão ☰ que abre o menu) -->
+    <div class="flex shrink-0 justify-end px-4 pt-3">
+      <button
+        id="closeMenu"
+        class="-mr-2 flex h-12 w-12 items-center justify-center rounded-full text-yellow-500 focus-visible:outline-2 focus-visible:outline-yellow-500"
+        type="button"
+        aria-label="Fechar menu"
+      >
+        <svg viewBox="0 0 24 24" class="h-7 w-7" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" aria-hidden="true">
+          <path d="M6 6l12 12M18 6L6 18" />
+        </svg>
+      </button>
+    </div>
+
+    <!-- Agendar primeiro; depois os grupos. Cada link com pelo menos 44 px de altura para o dedo -->
+    <nav
+      class="flex-1 overflow-y-auto px-7 pt-2 pb-10 font-medium [&_a.mobile-link]:flex [&_a.mobile-link]:min-h-11 [&_a.mobile-link]:items-center [&_li>a.mobile-link]:text-white [&_a.mobile-link]:transition [&_a.mobile-link:hover]:text-yellow-500"
+      aria-label="Navegação mobile"
+    >
+      <a
+        href={config.whatsapp(mensagensWhatsApp.salao)}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="flex min-h-12 w-full items-center justify-center rounded-full bg-yellow-500 px-6 font-semibold text-black transition-colors hover:bg-yellow-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yellow-300"
+      >
+        {acoes.agendar}
+      </a>
+
+      <h2 id="menuServicos" class="mt-8 text-xs uppercase tracking-[0.3em] text-yellow-500">
+        Serviços
+      </h2>
+
+      <ul class="mt-2 grid grid-cols-2 gap-x-4 text-lg" aria-labelledby="menuServicos">
+        {listaServicosDestaque.map((servico) => (
+          <li>
+            <a href={`/servicos/${servico.slug}/`} class="mobile-link">
+              {servico.nome}
+            </a>
+          </li>
+        ))}
+      </ul>
+
+      <a href="/servicos/" class="mobile-link text-base text-yellow-400">
+        {acoes.verTodosServicos}
+      </a>
+
+      <h2 id="menuSalao" class="mt-8 text-xs uppercase tracking-[0.3em] text-yellow-500">
+        O salão
+      </h2>
+
+      <ul class="mt-2 text-lg" aria-labelledby="menuSalao">
+        <li><a href="/" class="mobile-link">Início</a></li>
+        <li><a href="/#equipe" class="mobile-link">Nossa Equipe</a></li>
+        <li><a href="/#sobre" class="mobile-link">Sobre Nós</a></li>
+        <li><a href="/#contato" class="mobile-link">Contato</a></li>
+        <li>
+          <a href={config.instagram} target="_blank" rel="noopener noreferrer" class="mobile-link">
+            Instagram
+          </a>
+        </li>
+      </ul>
+    </nav>
+  </aside>
+</header>
+
+<script>
+  const menuButton = document.getElementById("menuButton");
+  const closeMenu = document.getElementById("closeMenu");
+  const mobileMenu = document.getElementById("mobileMenu");
+  const menuOverlay = document.getElementById("menuOverlay");
+  const links = document.querySelectorAll(".mobile-link");
+  const siteHeader = document.getElementById("siteHeader");
+  let isHeaderScrolled = false;
+
+  function setMenuState(isOpen: boolean) {
+    menuButton?.setAttribute("aria-expanded", String(isOpen));
+    mobileMenu?.setAttribute("aria-hidden", String(!isOpen));
+
+    if (isOpen) {
+      mobileMenu?.removeAttribute("inert");
+    } else {
+      mobileMenu?.setAttribute("inert", "");
+    }
+  }
+
+  function openMenu() {
+    mobileMenu?.classList.remove("translate-x-full");
+    menuOverlay?.classList.remove("opacity-0", "invisible");
+    document.body.style.overflow = "hidden";
+    setMenuState(true);
+    closeMenu?.focus();
+  }
+
+  function closeMobileMenu() {
+    mobileMenu?.classList.add("translate-x-full");
+    menuOverlay?.classList.add("opacity-0", "invisible");
+    document.body.style.overflow = "";
+    setMenuState(false);
+    menuButton?.focus();
+  }
+
+  menuButton?.addEventListener("click", openMenu);
+  closeMenu?.addEventListener("click", closeMobileMenu);
+  menuOverlay?.addEventListener("click", closeMobileMenu);
+
+  links.forEach((link) => {
+    link.addEventListener("click", closeMobileMenu);
+  });
+
+  document.addEventListener("keydown", (event) => {
+    if (
+      event.key === "Escape" &&
+      mobileMenu?.getAttribute("aria-hidden") === "false"
+    ) {
+      closeMobileMenu();
+    }
+  });
+
+  function updateHeaderStyle() {
+    const shouldBeScrolled = window.scrollY > 50;
+
+    if (shouldBeScrolled === isHeaderScrolled) {
+      return;
+    }
+
+    isHeaderScrolled = shouldBeScrolled;
+
+    if (shouldBeScrolled) {
+      siteHeader?.classList.remove("bg-black/30", "border-yellow-500/10");
+      siteHeader?.classList.add("bg-black/90", "shadow-2xl", "border-yellow-500/30");
+    } else {
+      siteHeader?.classList.remove("bg-black/90", "shadow-2xl", "border-yellow-500/30");
+      siteHeader?.classList.add("bg-black/30", "border-yellow-500/10");
+    }
+  }
+
+  updateHeaderStyle();
+  window.addEventListener("scroll", updateHeaderStyle, { passive: true });
+</script>

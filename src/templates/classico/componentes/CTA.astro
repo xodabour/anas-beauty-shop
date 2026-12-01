@@ -1,0 +1,37 @@
+---
+import { config } from "../../../data/config";
+import { ui } from "../ui";
+import { acoes, mensagensWhatsApp, textosInicio } from "../../../data/textos";
+---
+
+<section
+  class={`bg-black text-white ${ui.section}`}
+  aria-labelledby="cta-title"
+>
+  <div class={`${ui.containerSmall} rounded-[2rem] border border-yellow-500/30 bg-[#111111] p-12 text-center`}>
+    <span class={ui.eyebrowSmall}>
+      {textosInicio.chamada.rotulo}
+    </span>
+
+    <h2
+      id="cta-title"
+      class={`${ui.title} mt-4 mb-6`}
+    >
+      {textosInicio.chamada.titulo}
+    </h2>
+
+    <p class={`${ui.paragraph} mb-10`}>
+      {textosInicio.chamada.texto}
+    </p>
+
+    <a
+      href={config.whatsapp(mensagensWhatsApp.padrao)}
+      target="_blank"
+      rel="noopener noreferrer"
+      aria-label="Agendar pelo WhatsApp (abre em nova aba)"
+      class={ui.buttonPrimary}
+    >
+      {acoes.agendar}
+    </a>
+  </div>
+</section>

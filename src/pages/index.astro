@@ -1,16 +1,16 @@
 ---
-import MainLayout from "../layouts/MainLayout.astro";
+import MainLayout from "../templates/classico/Layout.astro";
 
-import Hero from "../components/Hero.astro";
-import About from "../components/About.astro";
-import Services from "../components/Services.astro";
-import WhyChoose from "../components/WhyChoose.astro";
-import Team from "../components/Team.astro";
-import Location from "../components/Location.astro";
-import Gallery from "../components/Gallery.astro";
-import Testimonials from "../components/Testimonials.astro";
-import CTA from "../components/CTA.astro";
-import { getHeroImageSources } from "../data/hero-image";
+import Hero from "../templates/classico/componentes/Hero.astro";
+import About from "../templates/classico/componentes/About.astro";
+import Services from "../templates/classico/componentes/Services.astro";
+import WhyChoose from "../templates/classico/componentes/WhyChoose.astro";
+import Team from "../templates/classico/componentes/Team.astro";
+import Location from "../templates/classico/componentes/Location.astro";
+import Gallery from "../templates/classico/componentes/Gallery.astro";
+import Testimonials from "../templates/classico/componentes/Testimonials.astro";
+import CTA from "../templates/classico/componentes/CTA.astro";
+import { getHeroImageSources } from "../templates/classico/hero-image";
 
 const heroImage = await getHeroImageSources();
 ---
