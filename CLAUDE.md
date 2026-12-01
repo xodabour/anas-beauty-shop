@@ -73,23 +73,38 @@ Consult these guides before implementing related features:
 
 # Arquitetura do Projeto
 
+O site usa um sistema de templates: o **conteúdo** (dados, textos, SEO) é compartilhado e o **visual** fica em um template.
+
 ```
 src/
-│
-├── assets/
-│
-├── components/
-│
-├── data/
-│
-├── layouts/
-│
-├── pages/
-│
-├── styles/
-│
-└── types/
+├── assets/            imagens originais (conteúdo)
+├── data/              conteúdo compartilhado: config, preços, serviços, procedimentos, imagens, textos/
+├── seo/               tudo o que o Google lê: Documento.astro (<head>), schemas.ts, trilhas.ts
+├── pages/             endereços do site; montam os dados de SEO e chamam o template ativo
+├── layouts/           Site.astro (junta SEO + template ativo) e PaginaCategoria.astro
+├── templates/
+│   ├── ativo.ts       qual template está em uso
+│   ├── index.ts       lista de templates disponíveis
+│   └── classico/      visual atual (preto e dourado)
+│       ├── index.ts         entrega as peças do contrato
+│       ├── Layout.astro     topo, rodapé, barra de agendamento
+│       ├── paginas/         Inicio, Servicos, Categoria, Procedimento, NaoEncontrada
+│       ├── componentes/     componentes visuais
+│       ├── ui.ts            classes de estilo do template
+│       ├── hero-image.ts    imagem do topo da home
+│       └── estilos.css      CSS global e fontes do template
+└── types/             tipos do conteúdo, de SEO e o contrato dos templates (template.ts)
 ```
+
+---
+
+# Templates
+
+- **Trocar o template:** mudar o nome em `src/templates/ativo.ts`.
+- **Criar um template:** criar `src/templates/<nome>/` com um `index.ts` que cumpra o contrato de `src/types/template.ts` (Cabecalho, Layout e as 5 páginas) e acrescentá-lo em `src/templates/index.ts`. O `npm run check` acusa peças faltando ou com dados errados.
+- **O template só desenha.** Ele nunca define endereço, título, descrição, canonical, Open Graph ou dados para o Google; isso vem de `src/pages` + `src/seo`. Trocar de template não pode mudar nada disso.
+- **Nenhum texto dentro do template.** Títulos, parágrafos, botões e mensagens do WhatsApp ficam em `src/data/textos`. No template ficam só itens de interface (nomes do menu, textos de acessibilidade) e ícones.
+- Páginas em `src/pages` nunca importam um template diretamente: usam `template` de `src/templates` e `layouts/Site.astro`.
 
 ---
 
@@ -105,11 +120,11 @@ Principais arquivos:
 
 ```
 config.ts
-ui.ts
 imagens.ts
 precos.ts
 procedimentos/
 servicos/
+textos/        textos de todas as páginas (inicio.ts, servicos.ts, geral.ts)
 ```
 
 Nunca repetir informações existentes nesses arquivos.
@@ -153,10 +168,10 @@ Errado:
 
 # UI
 
-O projeto possui um pequeno Design System em:
+Cada template possui um pequeno Design System próprio. No template clássico:
 
 ```
-src/data/ui.ts
+src/templates/classico/ui.ts
 ```
 
 Sempre reutilizar.
@@ -190,6 +205,8 @@ Caso um padrão seja reutilizado em vários componentes, centralize em `ui.ts`.
 ---
 
 # Componentes
+
+Componentes visuais ficam dentro do template (`src/templates/<nome>/componentes`).
 
 Componentes devem ser reutilizáveis.
 
@@ -341,6 +358,12 @@ O projeto já possui:
 - Service Schema
 - FAQ Schema
 - Sitemap
+
+Tudo isso fica em `src/seo` e é montado pelas páginas (`src/pages`), nunca pelos templates:
+
+- `src/seo/Documento.astro`: `<head>` completo (título, descrição, canonical, Open Graph, Twitter, favicon) e os dados para o Google
+- `src/seo/schemas.ts`: BeautySalon, Service, FAQ e trilha (BreadcrumbList)
+- `src/seo/trilhas.ts`: trilha de cada tipo de página
 
 Não remover nem duplicar informações de SEO.
 
