@@ -1,0 +1,45 @@
+---
+// Página 404 no template profissional
+import Titulo from "../componentes/Titulo.astro";
+import { config } from "../../../data/config";
+import { listaServicos } from "../../../data/servicos";
+import { acoes, mensagensWhatsApp, paginaNaoEncontrada } from "../../../data/textos";
+import { ui } from "../ui";
+---
+
+<main>
+  <section class="overflow-hidden bg-(--creme) px-6 pt-16 pb-20 md:pt-24 md:pb-28" aria-labelledby="titulo-404">
+    <div class={`${ui.containerSmall} text-center`}>
+      <Titulo nivel="h1" id="titulo-404" rotulo="404" titulo={paginaNaoEncontrada.titulo} texto={paginaNaoEncontrada.texto} class="!mb-0 pt-6" />
+
+      <div class="mt-9 flex flex-col gap-3 sm:flex-row sm:justify-center">
+        <a
+          href={config.whatsapp(mensagensWhatsApp.padrao)}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Agendar pelo WhatsApp (abre em nova aba)"
+          class={ui.buttonPrimary}
+        >
+          {acoes.agendar}
+        </a>
+        <a href="/" class={ui.buttonSecondary}>{acoes.voltarInicio}</a>
+      </div>
+
+      <nav class="mt-14 border-t border-(--linha) pt-9" aria-label="Serviços do salão">
+        <p class="text-(--texto)">{paginaNaoEncontrada.tituloCategorias}</p>
+        <ul class="mt-5 flex flex-wrap justify-center gap-3">
+          {listaServicos.map((servico) => (
+            <li>
+              <a
+                href={`/servicos/${servico.slug}/`}
+                class={`inline-flex min-h-11 items-center rounded-full bg-white px-5 font-semibold text-(--tinta) shadow-[0_4px_14px_rgba(30,30,30,0.08)] transition hover:text-(--marrom) ${ui.foco}`}
+              >
+                {servico.nome}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </div>
+  </section>
+</main>

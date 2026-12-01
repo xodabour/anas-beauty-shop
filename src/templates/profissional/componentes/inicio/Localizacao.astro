@@ -1,0 +1,50 @@
+---
+// Onde fica: mapa grande, endereço com alfinete, horário e botão de agendar
+import MapaGoogle from "../MapaGoogle.astro";
+import Titulo from "../Titulo.astro";
+import { config } from "../../../../data/config";
+import { ui } from "../../ui";
+import { acoes, mensagensWhatsApp, textosInicio } from "../../../../data/textos";
+
+const t = textosInicio.localizacao;
+const icone = "mt-0.5 h-6 w-6 shrink-0 text-(--marrom-medio)";
+---
+
+<section id="localizacao" class={`${ui.fundo} ${ui.section} overflow-hidden`} aria-labelledby="localizacao-titulo">
+  <div class={ui.containerMedium}>
+    <Titulo id="localizacao-titulo" rotulo={t.rotulo} titulo={t.titulo} texto={t.texto} />
+
+    <div class="overflow-hidden rounded-2xl shadow-[0_8px_30px_rgba(30,30,30,0.08)]">
+      <MapaGoogle height={360} title={t.tituloMapa} />
+    </div>
+
+    <ul class="mt-8 space-y-6">
+      <li class="flex gap-3">
+        <svg viewBox="0 0 24 24" class={icone} fill="currentColor" aria-hidden="true"><path d="M12 2a7.5 7.5 0 0 0-7.5 7.5C4.5 15 12 22 12 22s7.5-7 7.5-12.5A7.5 7.5 0 0 0 12 2Zm0 10.2a2.7 2.7 0 1 1 0-5.4 2.7 2.7 0 0 1 0 5.4Z" /></svg>
+        <div>
+          <p class="text-[1.0625rem] font-semibold text-(--tinta)">{config.endereco}</p>
+          <p class={`${ui.paragraph} mt-1`}>{t.textoEspaco}</p>
+        </div>
+      </li>
+      <li class="flex gap-3">
+        <svg viewBox="0 0 24 24" class={icone} fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5" /><path d="M12 7.5V12l3 2" /></svg>
+        <div>
+          <p class="text-[1.0625rem] font-semibold text-(--tinta)">{t.tituloHorario}</p>
+          <p class={`${ui.paragraph} mt-1`}>{config.horario.semana}<br />{config.horario.sabado}</p>
+        </div>
+      </li>
+    </ul>
+
+    <div class="mt-9 text-center">
+      <a
+        href={config.whatsapp(mensagensWhatsApp.salao)}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Agendar pelo WhatsApp (abre em nova aba)"
+        class={ui.buttonPrimary}
+      >
+        {acoes.agendar}
+      </a>
+    </div>
+  </div>
+</section>

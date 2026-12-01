@@ -1,0 +1,67 @@
+---
+// Topo das páginas de categoria e de procedimento: foto grande que se dissolve no creme,
+// trilha, título, preço (quando houver) e botão de agendar
+import { Image } from "astro:assets";
+
+import Trilha from "./Trilha.astro";
+import { textoAlternativo } from "../../../../data/imagens";
+import { caminhoCategoria } from "../../../../data/servicos";
+import type { BreadcrumbItem, HeroServicoData } from "../../../../types/componentes";
+import { ui } from "../../ui";
+import { acoes, textosSecoesServico } from "../../../../data/textos";
+
+interface Props {
+  servico: HeroServicoData;
+  trilha: BreadcrumbItem[];
+}
+
+const { servico, trilha } = Astro.props as Props;
+const categoriaHref = servico.categoria ? caminhoCategoria[servico.categoria] : undefined;
+const classeFoto = "h-[22rem] w-full object-cover md:absolute md:inset-0 md:h-full";
+const classeCategoria = "inline-flex min-h-11 items-center text-sm font-bold tracking-[0.18em] text-(--marrom-medio) uppercase";
+---
+
+<section class="relative -mt-20 bg-(--creme) md:-mt-24">
+  <div class="md:grid md:min-h-[38rem] md:grid-cols-2">
+    <div class="relative md:order-2">
+      {typeof servico.imagemHero === "string" ? (
+        <img src={servico.imagemHero} alt={textoAlternativo(servico.imagemHero, servico.titulo)} class={classeFoto} loading="eager" decoding="async" fetchpriority="high" />
+      ) : (
+        <Image
+          src={servico.imagemHero}
+          alt={textoAlternativo(servico.imagemHero, servico.titulo)}
+          class={classeFoto}
+          widths={[390, 640, 828, 1200]}
+          sizes="(min-width: 768px) 50vw, 100vw"
+          loading="eager"
+          decoding="async"
+          fetchpriority="high"
+        />
+      )}
+      <div class="absolute inset-x-0 bottom-0 h-32 bg-gradient-to-t from-(--creme) via-(--creme)/70 to-transparent md:inset-y-0 md:right-auto md:h-auto md:w-40 md:bg-gradient-to-r"></div>
+    </div>
+
+    <div class="relative -mt-10 px-6 pb-12 text-center md:mt-0 md:flex md:flex-col md:justify-center md:px-12 md:pt-32 md:text-left lg:px-20">
+      <Trilha itens={trilha} />
+
+      {servico.categoria && categoriaHref && <a href={categoriaHref} class={`${classeCategoria} mt-2`}>{servico.categoria}</a>}
+      {servico.categoria && !categoriaHref && <p class={`${classeCategoria} mt-2`}>{servico.categoria}</p>}
+
+      <h1 class={`${ui.titleHero} mt-2`}>{servico.titulo}</h1>
+      <p class={`${ui.paragraph} mx-auto mt-4 max-w-xl md:mx-0`}>{servico.subtitulo}</p>
+
+      {servico.preco && (
+        <p class="mt-5 inline-flex items-baseline gap-3 self-center rounded-xl bg-white px-5 py-3 shadow-[0_6px_20px_rgba(30,30,30,0.07)] md:self-start">
+          <span class="text-[0.95rem] text-(--texto)">{textosSecoesServico.rotuloValor}</span>
+          <strong class="fonte-titulo text-xl text-(--marrom)">{servico.preco}</strong>
+        </p>
+      )}
+
+      <div class="mt-7">
+        <a href={servico.whatsapp} target="_blank" rel="noopener noreferrer" aria-label="Agendar pelo WhatsApp (abre em nova aba)" class={ui.buttonPrimary}>
+          {acoes.agendar}
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

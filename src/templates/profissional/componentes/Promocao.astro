@@ -1,0 +1,16 @@
+---
+// Faixa de promoção no topo. Texto e liga/desliga ficam em src/data/promocao.ts.
+import { promocao } from "../../../data/promocao";
+---
+
+{promocao.ativa && (
+  <div class="bg-(--carvao) px-4 py-2.5 text-center text-sm leading-snug font-semibold text-white md:text-[0.95rem]">
+    {promocao.link ? (
+      <a href={promocao.link} target="_blank" rel="noopener noreferrer" class="inline-flex min-h-6 items-center underline-offset-4 hover:underline">
+        {promocao.texto}
+      </a>
+    ) : (
+      <p>{promocao.texto}</p>
+    )}
+  </div>
+)}

@@ -1,0 +1,40 @@
+---
+// "Por que nos escolher": cartões brancos com ícone, título e texto (tudo visível, sem depender do mouse)
+import Icone from "../Icone.astro";
+import Titulo from "../Titulo.astro";
+import { config } from "../../../../data/config";
+import { ui } from "../../ui";
+import { acoes, mensagensWhatsApp, textosInicio } from "../../../../data/textos";
+
+// Ícones são do visual (template); títulos e textos vêm de src/data/textos
+const icones = ["brilho", "flor", "pessoa", "poltrona", "relogio"] as const;
+const t = textosInicio.porQueEscolher;
+---
+
+<section class={`${ui.fundoAlt} ${ui.section} overflow-hidden`} aria-labelledby="motivos-titulo">
+  <div class={ui.container}>
+    <Titulo id="motivos-titulo" rotulo={t.rotulo} titulo={`${t.rotulo} ${t.titulo}`} texto={t.texto} />
+
+    <ul class="grid gap-5 sm:grid-cols-2 lg:grid-cols-5">
+      {t.motivos.map((motivo, i) => (
+        <li class={`${ui.card} flex flex-col items-center px-6 py-8 text-center`}>
+          <Icone nome={icones[i % icones.length]} />
+          <h3 class="mt-4 text-[1.45rem] leading-snug">{motivo.titulo}</h3>
+          <p class={`${ui.paragraph} mt-2`}>{motivo.texto}</p>
+        </li>
+      ))}
+    </ul>
+
+    <div class="mt-10 text-center">
+      <a
+        href={config.whatsapp(mensagensWhatsApp.padrao)}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Agendar pelo WhatsApp (abre em nova aba)"
+        class={ui.buttonPrimary}
+      >
+        {acoes.agendeExperienciaExclusiva}
+      </a>
+    </div>
+  </div>
+</section>

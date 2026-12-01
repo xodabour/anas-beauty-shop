@@ -1,0 +1,29 @@
+---
+// Chamada para agendar: quadro creme com título com serifa e botão em degradê
+import { ui } from "../ui";
+import { acoes } from "../../../data/textos";
+
+interface Props {
+  titulo: string;
+  texto: string;
+  whatsapp: string;
+  rotulo?: string;
+  // Link secundário opcional (ex.: ver localização)
+  secundario?: { texto: string; href: string };
+}
+
+const { titulo, texto, whatsapp, secundario } = Astro.props as Props;
+---
+
+<section class={`${ui.fundo} px-6 py-14 md:py-20`}>
+  <div class={`${ui.containerSmall} rounded-3xl bg-(--creme) px-6 py-12 text-center md:px-14 md:py-16`}>
+    <h2 class={ui.title}>{titulo}</h2>
+    <p class={`${ui.paragraph} mx-auto mt-4 max-w-xl`}>{texto}</p>
+    <div class="mt-8 flex flex-col justify-center gap-3 sm:flex-row">
+      <a href={whatsapp} target="_blank" rel="noopener noreferrer" aria-label="Agendar pelo WhatsApp (abre em nova aba)" class={ui.buttonPrimary}>
+        {acoes.agendar}
+      </a>
+      {secundario && <a href={secundario.href} class={ui.buttonSecondary}>{secundario.texto}</a>}
+    </div>
+  </div>
+</section>

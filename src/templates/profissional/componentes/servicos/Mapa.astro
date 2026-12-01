@@ -1,0 +1,18 @@
+---
+import MapaGoogle from "../MapaGoogle.astro";
+import Titulo from "../Titulo.astro";
+import { config } from "../../../../data/config";
+import { ui } from "../../ui";
+import { textosSecoesServico } from "../../../../data/textos";
+
+const t = textosSecoesServico.mapa;
+---
+
+<section class={`${ui.fundo} ${ui.section} overflow-hidden`}>
+  <div class={ui.container}>
+    <Titulo rotulo={t.rotulo} titulo={t.titulo} texto={t.texto} />
+    <div class="overflow-hidden rounded-2xl border border-(--linha)">
+      <MapaGoogle height={380} title={`Mapa de localizacao do ${config.nome}`} />
+    </div>
+  </div>
+</section>

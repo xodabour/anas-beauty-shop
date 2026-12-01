@@ -1,0 +1,39 @@
+---
+// Logo do profissional (arquivos do salão em src/assets/images/profissional):
+// - branca: topo escuro, menu e rodapé
+// - dourada: topo claro (depois de rolar a página)
+// As logos dos outros templates não são usadas aqui.
+import { Image } from "astro:assets";
+
+import { config } from "../../../data/config";
+import logoBranca from "../../../assets/images/profissional/logo-branca.png";
+import logoDourada from "../../../assets/images/profissional/logo-dourada.png";
+
+interface Props {
+  // Altura máxima na tela, em px (a largura sai da proporção do arquivo)
+  altura: number;
+  cor?: "branca" | "dourada";
+  alt?: string;
+  class?: string;
+  carregarJunto?: boolean;
+}
+
+const { altura, cor = "branca", alt = config.nome, class: classe = "", carregarJunto = false } = Astro.props as Props;
+
+const logo = cor === "dourada" ? logoDourada : logoBranca;
+// Proporção do arquivo (1537 × 452): a logo nunca estica
+const largura = Math.round((altura * logo.width) / logo.height);
+---
+
+<!-- Versões 1x, 2x e 3x para ficar nítida em telas de alta densidade -->
+<Image
+  src={logo}
+  alt={alt}
+  width={largura}
+  height={altura}
+  densities={[1, 2, 3]}
+  quality={90}
+  class={`w-auto object-contain ${classe}`}
+  loading={carregarJunto ? "eager" : "lazy"}
+  decoding="async"
+/>

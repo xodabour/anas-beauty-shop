@@ -1,0 +1,37 @@
+---
+// Equipe: faixa em degradê marrom/dourado, foto de cada profissional, nome, cargo e descrição
+import { Image } from "astro:assets";
+
+import Titulo from "../Titulo.astro";
+import { ui } from "../../ui";
+import { textosInicio } from "../../../../data/textos";
+
+const t = textosInicio.equipe;
+---
+
+<section id="equipe" class={`degrade-faixa faixa-escura ${ui.section} overflow-hidden text-white`} aria-labelledby="equipe-titulo">
+  <div class={ui.container}>
+    <Titulo id="equipe-titulo" rotulo={t.rotulo} titulo={t.titulo} texto={t.texto} claro />
+
+    <ul class="grid gap-12 md:grid-cols-3 md:gap-8">
+      {t.pessoas.map((pessoa) => (
+        <li class="text-center">
+          <div class="overflow-hidden rounded-2xl">
+            <Image
+              src={pessoa.foto}
+              alt={`${pessoa.nome}, ${pessoa.cargo.toLowerCase()}`}
+              class="aspect-[4/5] w-full object-cover object-top"
+              widths={[360, 540, 720]}
+              sizes="(max-width: 768px) calc(100vw - 3rem), 30vw"
+              loading="lazy"
+              decoding="async"
+            />
+          </div>
+          <h3 class="mt-5 text-[1.7rem] !text-white">{pessoa.nome}</h3>
+          <p class="mx-auto mt-2 inline-block rounded-full border border-white/35 bg-white/15 px-5 py-1.5 font-semibold">{pessoa.cargo}</p>
+          <p class="mx-auto mt-4 max-w-md text-[1.0625rem] leading-relaxed text-white/90">{pessoa.texto}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

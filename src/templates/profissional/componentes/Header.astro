@@ -1,0 +1,144 @@
+---
+// Topo flutuante com cantos arredondados, que acompanha a rolagem:
+// escuro com a logo branca no início da página; claro com a logo dourada depois de rolar (troca suave)
+import Logo from "./Logo.astro";
+
+import { config } from "../../../data/config";
+import { listaServicosDestaque } from "../../../data/servicos";
+import { ui } from "../ui";
+import { acoes, mensagensWhatsApp } from "../../../data/textos";
+
+const linksSalao = [
+  { nome: "Início", href: "/" },
+  { nome: "Serviços", href: "/servicos/" },
+  { nome: "Nossa Equipe", href: "/#equipe" },
+  { nome: "Sobre Nós", href: "/#sobre" },
+  { nome: "Contato", href: "/#contato" },
+];
+---
+
+<header id="siteHeader" class="group pointer-events-none sticky top-0 z-50 px-3 py-2 md:px-6 md:py-3">
+  <div class={`${ui.container} pointer-events-auto flex h-16 items-center justify-between rounded-2xl border border-white/10 bg-(--carvao)/88 px-4 shadow-[0_8px_24px_rgba(0,0,0,0.18)] backdrop-blur-md transition-colors duration-500 group-data-[rolado]:border-(--linha) group-data-[rolado]:bg-white/92 group-data-[rolado]:shadow-[0_8px_24px_rgba(30,30,30,0.1)] motion-reduce:transition-none md:h-[4.5rem] md:px-6`}>
+    <a href="/" class={`relative -ml-1 block rounded-md p-1 ${ui.foco}`} aria-label={`${config.nome}, página inicial`}>
+      <!-- As duas logos ficam uma sobre a outra; ao rolar, a branca some e a dourada aparece -->
+      <Logo altura={40} cor="branca" alt="" class="h-10 transition-opacity duration-500 group-data-[rolado]:opacity-0 motion-reduce:transition-none md:h-11" carregarJunto />
+      <Logo altura={40} cor="dourada" alt="" class="absolute inset-1 h-10 opacity-0 transition-opacity duration-500 group-data-[rolado]:opacity-100 motion-reduce:transition-none md:h-11" carregarJunto />
+    </a>
+
+    <nav class="hidden items-center gap-7 text-[0.95rem] font-semibold text-white transition-colors duration-500 group-data-[rolado]:text-(--tinta) md:flex" aria-label="Navegação principal">
+      {linksSalao.slice(1).map((link) => (
+        <a href={link.href} class="transition hover:text-(--dourado)">{link.nome}</a>
+      ))}
+      <a href={config.instagram} target="_blank" rel="noopener noreferrer" class="transition hover:text-(--dourado)">Instagram</a>
+    </nav>
+
+    <button
+      id="menuButton"
+      class={`-mr-2 flex h-12 w-12 items-center justify-center rounded-full text-white transition-colors duration-500 group-data-[rolado]:text-(--marrom) md:hidden ${ui.foco}`}
+      type="button"
+      aria-label="Abrir menu"
+      aria-controls="mobileMenu"
+      aria-expanded="false"
+    >
+      <svg viewBox="0 0 24 24" class="h-7 w-7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+        <path d="M4 7h16M4 12h16M4 17h16" />
+      </svg>
+    </button>
+  </div>
+
+  <div id="menuOverlay" class="pointer-events-auto invisible fixed inset-0 bg-black/50 opacity-0 transition-all duration-300 md:hidden"></div>
+
+  <aside
+    id="mobileMenu"
+    class="pointer-events-auto fixed top-0 right-0 z-50 flex h-dvh w-[86%] max-w-sm translate-x-full flex-col bg-(--carvao) text-white transition-transform duration-500 ease-out md:hidden"
+    aria-hidden="true"
+    inert
+  >
+    <div class="flex h-[4.75rem] shrink-0 items-center justify-between border-b border-white/10 pr-4 pl-6">
+      <Logo altura={40} cor="branca" class="h-10" />
+      <button
+        id="closeMenu"
+        class={`-mr-2 flex h-12 w-12 items-center justify-center rounded-full text-(--dourado-claro) ${ui.foco}`}
+        type="button"
+        aria-label="Fechar menu"
+      >
+        <svg viewBox="0 0 24 24" class="h-7 w-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+          <path d="M6 6l12 12M18 6L6 18" />
+        </svg>
+      </button>
+    </div>
+
+    <nav class="flex-1 overflow-y-auto px-6 pt-6 pb-10" aria-label="Navegação mobile">
+      <a href={config.whatsapp(mensagensWhatsApp.salao)} target="_blank" rel="noopener noreferrer" class={ui.buttonPrimary}>
+        {acoes.agendar}
+      </a>
+
+      <h2 id="menuServicos" class="mt-9 !text-lg !text-(--dourado-claro)">Serviços</h2>
+      <ul class="mt-1 grid grid-cols-2 gap-x-4" aria-labelledby="menuServicos">
+        {listaServicosDestaque.map((servico) => (
+          <li>
+            <a href={`/servicos/${servico.slug}/`} class="mobile-link flex min-h-11 items-center text-[1.05rem] transition hover:text-(--dourado-claro)">
+              {servico.nome}
+            </a>
+          </li>
+        ))}
+      </ul>
+      <a href="/servicos/" class="mobile-link mt-1 inline-flex min-h-11 items-center font-semibold text-(--dourado-claro) underline underline-offset-4">
+        {acoes.verTodosServicos}
+      </a>
+
+      <h2 id="menuSalao" class="mt-8 !text-lg !text-(--dourado-claro)">O salão</h2>
+      <ul class="mt-1 border-t border-white/10" aria-labelledby="menuSalao">
+        {linksSalao.filter((link) => link.href !== "/servicos/").map((link) => (
+          <li class="border-b border-white/10">
+            <a href={link.href} class="mobile-link flex min-h-12 items-center transition hover:text-(--dourado-claro)">{link.nome}</a>
+          </li>
+        ))}
+        <li class="border-b border-white/10">
+          <a href={config.instagram} target="_blank" rel="noopener noreferrer" class="mobile-link flex min-h-12 items-center transition hover:text-(--dourado-claro)">Instagram</a>
+        </li>
+      </ul>
+    </nav>
+  </aside>
+</header>
+
+<script>
+  const menuButton = document.getElementById("menuButton");
+  const closeMenu = document.getElementById("closeMenu");
+  const mobileMenu = document.getElementById("mobileMenu");
+  const menuOverlay = document.getElementById("menuOverlay");
+
+  function definirMenu(aberto: boolean) {
+    mobileMenu?.classList.toggle("translate-x-full", !aberto);
+    menuOverlay?.classList.toggle("opacity-0", !aberto);
+    menuOverlay?.classList.toggle("invisible", !aberto);
+    document.body.style.overflow = aberto ? "hidden" : "";
+    menuButton?.setAttribute("aria-expanded", String(aberto));
+    mobileMenu?.setAttribute("aria-hidden", String(!aberto));
+    mobileMenu?.toggleAttribute("inert", !aberto);
+    (aberto ? closeMenu : menuButton)?.focus();
+  }
+
+  menuButton?.addEventListener("click", () => definirMenu(true));
+  closeMenu?.addEventListener("click", () => definirMenu(false));
+  menuOverlay?.addEventListener("click", () => definirMenu(false));
+  document.querySelectorAll(".mobile-link").forEach((link) => link.addEventListener("click", () => definirMenu(false)));
+
+  // Topo claro depois de rolar um pouco a página
+  const siteHeader = document.getElementById("siteHeader");
+  let rolado = false;
+
+  function atualizarTopo() {
+    const agora = window.scrollY > 40;
+    if (agora === rolado) return;
+    rolado = agora;
+    siteHeader?.toggleAttribute("data-rolado", agora);
+  }
+
+  atualizarTopo();
+  window.addEventListener("scroll", atualizarTopo, { passive: true });
+
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && mobileMenu?.getAttribute("aria-hidden") === "false") definirMenu(false);
+  });
+</script>

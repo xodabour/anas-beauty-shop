@@ -1,0 +1,31 @@
+---
+// Benefícios do procedimento: cartões brancos com marcador em degradê
+import Titulo from "../Titulo.astro";
+import type { BeneficiosServicoData } from "../../../../types/componentes";
+import { ui } from "../../ui";
+import { textosSecoesServico } from "../../../../data/textos";
+
+interface Props {
+  servico: BeneficiosServicoData;
+}
+
+const { servico } = Astro.props as Props;
+const t = textosSecoesServico.beneficios;
+---
+
+<section class={`${ui.fundoAlt} ${ui.section} overflow-hidden`}>
+  <div class={ui.containerMedium}>
+    <Titulo rotulo={t.rotulo} titulo={t.titulo} />
+
+    <ul class="grid gap-3 md:grid-cols-2 md:gap-5">
+      {servico.beneficios.map((beneficio) => (
+        <li class={`${ui.card} flex items-center gap-4 px-5 py-4`}>
+          <span class="degrade-ouro flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-white" aria-hidden="true">
+            <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7" /></svg>
+          </span>
+          <p class="text-[1.0625rem] leading-snug font-semibold text-(--tinta)">{beneficio}</p>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

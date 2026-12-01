@@ -1,0 +1,31 @@
+---
+// Cabeçalho de seção: palavra grande e clarinha ao fundo (enfeite), título com serifa e texto
+// A palavra do fundo sai do rótulo da seção (última palavra), então nenhum texto fica no template.
+import { ui } from "../ui";
+
+interface Props {
+  rotulo?: string;
+  titulo: string;
+  texto?: string;
+  id?: string;
+  // Títulos de página usam h1; seções usam h2
+  nivel?: "h1" | "h2";
+  class?: string;
+  // Texto claro, para faixas escuras
+  claro?: boolean;
+}
+
+const { rotulo, titulo, texto, id, nivel = "h2", class: classe = "", claro = false } = Astro.props as Props;
+const Tag = nivel;
+
+const ultima = (rotulo ?? titulo).trim().split(/\s+/).pop() ?? "";
+const marca = ultima.charAt(0).toUpperCase() + ultima.slice(1).replace(/[?!.,:]$/, "");
+// Palavras longas ficam menores para caber inteiras na largura do celular
+const tamanho = `min(var(--tam-marca), calc(92vw / ${(marca.length * 0.6).toFixed(2)}))`;
+---
+
+<div class={`relative mb-10 text-center md:mb-14 ${classe}`}>
+  <span class="marca-dagua absolute inset-x-0 -top-7 overflow-hidden [--tam-marca:4.25rem] md:-top-10 md:[--tam-marca:7rem]" style={`font-size: ${tamanho}`} aria-hidden="true">{marca}</span>
+  <Tag id={id} class={`relative ${nivel === "h1" ? ui.titleHero : ui.title} ${claro ? "!text-white" : ""}`}>{titulo}</Tag>
+  {texto && <p class={`${ui.paragraph} relative mx-auto mt-3 max-w-2xl ${claro ? "!text-white/90" : ""}`}>{texto}</p>}
+</div>

@@ -1,0 +1,35 @@
+---
+// Perguntas frequentes. Os dados para o Google do FAQ ficam em src/seo (compartilhados).
+import Titulo from "../Titulo.astro";
+import type { FAQServicoData } from "../../../../types/componentes";
+import { ui } from "../../ui";
+import { textosSecoesServico } from "../../../../data/textos";
+
+interface Props {
+  servico: FAQServicoData;
+}
+
+const { servico } = Astro.props as Props;
+const t = textosSecoesServico.perguntas;
+---
+
+<section class={`${ui.fundo} ${ui.section} overflow-hidden`}>
+  <div class={ui.containerSmall}>
+    <Titulo rotulo={t.rotulo} titulo={t.titulo} texto={t.texto} />
+
+    <div class="border-t border-(--linha)">
+      {servico.faq.map((item) => (
+        <details class="group border-b border-(--linha)">
+          <summary class={`flex min-h-14 cursor-pointer list-none items-center justify-between gap-4 py-4 [&::-webkit-details-marker]:hidden ${ui.foco}`}>
+            <h3 class="font-[inherit]! text-[1.0625rem] font-medium tracking-normal! text-(--tinta)">{item.pergunta}</h3>
+            <span class="relative h-4 w-4 shrink-0 text-(--marrom)" aria-hidden="true">
+              <span class="absolute top-1/2 left-0 h-px w-4 bg-current"></span>
+              <span class="absolute top-0 left-1/2 h-4 w-px bg-current transition-transform duration-300 group-open:rotate-90"></span>
+            </span>
+          </summary>
+          <p class={`${ui.paragraph} pb-5`}>{item.resposta}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>

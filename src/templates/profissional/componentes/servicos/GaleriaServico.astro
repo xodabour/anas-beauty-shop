@@ -1,0 +1,43 @@
+---
+import { Image } from "astro:assets";
+
+import Titulo from "../Titulo.astro";
+import { textoAlternativo } from "../../../../data/imagens";
+import type { ServicoCategoria } from "../../../../types/servico";
+import { ui } from "../../ui";
+import { textosSecoesServico } from "../../../../data/textos";
+
+interface Props {
+  servico: Pick<ServicoCategoria, "nome" | "galeria">;
+}
+
+const { servico } = Astro.props as Props;
+const t = textosSecoesServico.galeria;
+const classeFoto = "aspect-[4/5] w-full object-cover";
+---
+
+<section class={`${ui.fundo} ${ui.section} overflow-hidden`}>
+  <div class={ui.container}>
+    <Titulo rotulo={t.rotulo} titulo={t.titulo} texto={t.texto} />
+
+    <div class="grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-6">
+      {servico.galeria.map((imagem) => (
+        <div class="overflow-hidden rounded-2xl bg-(--creme)">
+          {typeof imagem === "string" ? (
+            <img src={imagem} alt={textoAlternativo(imagem, t.textoAlternativo(servico.nome))} class={classeFoto} loading="lazy" decoding="async" />
+          ) : (
+            <Image
+              src={imagem}
+              alt={textoAlternativo(imagem, t.textoAlternativo(servico.nome))}
+              class={classeFoto}
+              widths={[240, 360, 480, 640]}
+              sizes="(max-width: 768px) 46vw, 23vw"
+              loading="lazy"
+              decoding="async"
+            />
+          )}
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
