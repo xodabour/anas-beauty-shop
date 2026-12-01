@@ -1,0 +1,35 @@
+---
+// Galeria: grade uniforme (duas colunas no celular, três no computador)
+import { Image } from "astro:assets";
+
+import Rotulo from "../Rotulo.astro";
+import { config } from "../../../../data/config";
+import { textoAlternativo } from "../../../../data/imagens";
+import { ui } from "../../ui";
+import { textosInicio } from "../../../../data/textos";
+---
+
+<section class={`${ui.fundo} ${ui.section}`} aria-labelledby="galeria-titulo">
+  <div class={ui.container}>
+    <div class={ui.sectionHeader}>
+      <Rotulo>{textosInicio.galeria.rotulo}</Rotulo>
+      <h2 id="galeria-titulo" class={`${ui.title} mt-3`}>{textosInicio.galeria.titulo}</h2>
+    </div>
+
+    <div class="grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-6">
+      {textosInicio.galeria.fotos.map((item) => (
+        <figure class="overflow-hidden rounded-2xl bg-(--nude)">
+          <Image
+            src={item.foto}
+            alt={textoAlternativo(item.foto, `Trabalho realizado no ${config.nome}`)}
+            class={`aspect-[4/5] w-full object-cover ${item.tipo === "cabelo" ? "object-top" : ""}`}
+            widths={[240, 360, 480, 640]}
+            sizes="(max-width: 768px) 46vw, 30vw"
+            loading="lazy"
+            decoding="async"
+          />
+        </figure>
+      ))}
+    </div>
+  </div>
+</section>

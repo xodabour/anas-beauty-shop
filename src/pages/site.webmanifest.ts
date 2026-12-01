@@ -1,6 +1,7 @@
 import type { APIRoute } from "astro";
 
 import { config } from "../data/config";
+import { template } from "../templates";
 
 // Manifesto para o Android: nome e ícone quando o site é adicionado à tela inicial
 export const GET: APIRoute = () => {
@@ -10,11 +11,11 @@ export const GET: APIRoute = () => {
     description: config.descricao,
     start_url: "/",
     display: "browser",
-    background_color: "#000000",
-    theme_color: "#000000",
+    background_color: template.corTema,
+    theme_color: template.corTema,
     icons: [
-      { src: "/icon-192.png", sizes: "192x192", type: "image/png" },
-      { src: "/icon-512.png", sizes: "512x512", type: "image/png" },
+      { src: template.icones.android192, sizes: "192x192", type: "image/png" },
+      { src: template.icones.android512, sizes: "512x512", type: "image/png" },
     ],
   };
 

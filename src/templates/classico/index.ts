@@ -11,6 +11,14 @@ import NaoEncontrada from "./paginas/NaoEncontrada.astro";
 
 const classico: Template = {
   classeCorpo: "bg-black text-white",
+  icones: {
+    ico: "/favicon.ico",
+    svg: "/favicon.svg",
+    apple: "/apple-touch-icon.png",
+    android192: "/icon-192.png",
+    android512: "/icon-512.png",
+  },
+  corTema: "#000000",
   Cabecalho,
   Layout,
   paginas: { Inicio, Servicos, Categoria, Procedimento, NaoEncontrada },

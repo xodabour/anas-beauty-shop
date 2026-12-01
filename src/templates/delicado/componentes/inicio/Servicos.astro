@@ -1,0 +1,46 @@
+---
+// Serviços da home: duas colunas de fotos em arco no celular, três no computador
+import { Image } from "astro:assets";
+
+import Rotulo from "../Rotulo.astro";
+import { textoAlternativo } from "../../../../data/imagens";
+import { listaServicosDestaque } from "../../../../data/servicos";
+import { ui } from "../../ui";
+import { acoes, textosInicio } from "../../../../data/textos";
+---
+
+<section id="servicos" class={`${ui.fundo} ${ui.section}`} aria-labelledby="servicos-titulo">
+  <div class={ui.container}>
+    <div class={ui.sectionHeader}>
+      <Rotulo>{textosInicio.servicos.rotulo}</Rotulo>
+      <h2 id="servicos-titulo" class={`${ui.title} mt-3`}>{textosInicio.servicos.titulo}</h2>
+      <p class={`${ui.paragraph} mx-auto mt-4 max-w-2xl`}>{textosInicio.servicos.texto}</p>
+    </div>
+
+    <ul class="grid grid-cols-2 gap-x-4 gap-y-9 md:grid-cols-3 md:gap-x-8 md:gap-y-14">
+      {listaServicosDestaque.map((servico) => (
+        <li>
+          <a href={`/servicos/${servico.slug}/`} class={`group block rounded-2xl ${ui.foco}`} aria-label={`Conheça o serviço de ${servico.nome}`}>
+            <div class="arco bg-(--nude)">
+              <Image
+                src={servico.imagemHome}
+                alt={textoAlternativo(servico.imagemHome, servico.nome)}
+                class="aspect-[3/4] w-full object-cover transition duration-700 group-hover:scale-105"
+                widths={[240, 360, 480, 640]}
+                sizes="(max-width: 768px) 46vw, 30vw"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <h3 class="mt-4 text-[1.4rem] leading-tight text-(--cacau) md:text-3xl">{servico.nome}</h3>
+            <p class={`${ui.paragraph} mt-2 hidden md:block`}>{servico.resumoHome}</p>
+            <span class="mt-2 inline-flex items-center gap-1.5 text-[0.95rem] font-medium text-(--rose)">
+              {acoes.saibaMais}
+              <span class="transition-transform group-hover:translate-x-1" aria-hidden="true">→</span>
+            </span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

@@ -1,0 +1,55 @@
+---
+// "Conheça também": no celular os cartões correm para o lado
+import { Image } from "astro:assets";
+
+import Rotulo from "../Rotulo.astro";
+import { textoAlternativo } from "../../../../data/imagens";
+import { listaServicos } from "../../../../data/servicos";
+import type { ServicoCategoria } from "../../../../types/servico";
+import { ui } from "../../ui";
+import { acoes, textosSecoesServico } from "../../../../data/textos";
+
+interface Props {
+  atual: ServicoCategoria["slug"];
+}
+
+const { atual } = Astro.props as Props;
+const outros = listaServicos.filter((servico) => servico.slug !== atual);
+const t = textosSecoesServico.relacionados;
+---
+
+<section class={`${ui.fundoAlt} ${ui.section}`}>
+  <div class={ui.container}>
+    <div class={ui.sectionHeader}>
+      <Rotulo>{t.rotulo}</Rotulo>
+      <h2 class={`${ui.title} mt-3`}>{t.titulo}</h2>
+      <p class={`${ui.paragraph} mx-auto mt-4 max-w-2xl`}>{t.texto}</p>
+    </div>
+
+    <ul class="-mx-6 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-px-6 px-6 pb-4 sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-8 sm:overflow-visible sm:px-0 lg:grid-cols-3">
+      {outros.map((servico) => (
+        <li class="w-[62%] shrink-0 snap-start sm:w-auto">
+          <a href={`/servicos/${servico.slug}/`} class={`group block rounded-2xl ${ui.foco}`}>
+            <div class="arco bg-(--blush)">
+              <Image
+                src={servico.imagemDestaque}
+                alt={textoAlternativo(servico.imagemDestaque, servico.nome)}
+                class="aspect-[3/4] w-full object-cover transition duration-700 group-hover:scale-105"
+                widths={[240, 360, 480, 640]}
+                sizes="(max-width: 640px) 62vw, (max-width: 1024px) 45vw, 30vw"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <h3 class="mt-4 text-[1.4rem] leading-tight text-(--cacau)">{servico.nome}</h3>
+            <p class={`${ui.paragraph} mt-1 line-clamp-2`}>{servico.subtitulo}</p>
+            <span class="mt-2 inline-flex items-center gap-1.5 text-[0.95rem] font-medium text-(--rose)">
+              {acoes.saibaMais}
+              <span class="transition-transform group-hover:translate-x-1" aria-hidden="true">→</span>
+            </span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

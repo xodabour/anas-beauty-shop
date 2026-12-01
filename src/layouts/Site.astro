@@ -16,4 +16,4 @@ const { Cabecalho, Layout } = template;
 
 // Em uma linha só: o conteúdo de um slot não é compactado, e assim o HTML sai igual ao de antes
 ---
-<Documento seo={seo} classeCorpo={template.classeCorpo}><Layout><slot /></Layout><Cabecalho slot="cabecalho" pagina={pagina} /></Documento>
+<Documento seo={seo} classeCorpo={template.classeCorpo} icones={template.icones} corTema={template.corTema}><Layout><slot /></Layout><Cabecalho slot="cabecalho" pagina={pagina} /></Documento>

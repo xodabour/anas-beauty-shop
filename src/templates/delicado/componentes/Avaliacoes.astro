@@ -1,0 +1,27 @@
+---
+// Avaliações do Google (home e páginas de serviço): os textos vêm de quem usa
+import AvaliacoesGoogle from "./AvaliacoesGoogle.astro";
+import Rotulo from "./Rotulo.astro";
+import { ui } from "../ui";
+
+interface Props {
+  rotulo: string;
+  titulo: string;
+  texto: string;
+}
+
+const { rotulo, titulo, texto } = Astro.props as Props;
+---
+
+<section class={`${ui.fundoAlt} ${ui.section}`}>
+  <div class={ui.containerMedium}>
+    <div class={ui.sectionHeader}>
+      <Rotulo>{rotulo}</Rotulo>
+      <h2 class={`${ui.title} mt-3`}>{titulo}</h2>
+      <p class={`${ui.paragraph} mt-4`}>{texto}</p>
+    </div>
+    <div class="rounded-2xl border border-(--blush) bg-white p-3 md:p-6">
+      <AvaliacoesGoogle />
+    </div>
+  </div>
+</section>
