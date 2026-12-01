@@ -3,10 +3,11 @@ import { Image } from "astro:assets";
 import { textoAlternativo } from "../../data/imagens";
 
 import MainLayout from "../../layouts/MainLayout.astro";
-import BreadcrumbServico from "../../components/services/BreadcrumbServico.astro";
 import { config } from "../../data/config";
 import { listaServicos } from "../../data/servicos";
 import { ui } from "../../data/ui";
+import { schemaTrilha } from "../../seo/schemas";
+import { trilhaServicos } from "../../seo/trilhas";
 
 const canonical = config.url("/servicos");
 ---
@@ -16,15 +17,8 @@ const canonical = config.url("/servicos");
   description="Conheça os serviços do Ana's Beauty Shop em Balneário Camboriú: cabelo, depilação, unhas, maquiagem, sobrancelhas e saúde capilar."
   keywords="serviços salão de beleza Balneário Camboriú, cabelo, depilação, unhas, maquiagem, sobrancelhas, saúde capilar"
   canonical={canonical}
+  schemas={[schemaTrilha(trilhaServicos())]}
 >
-  <BreadcrumbServico
-    visivel={false}
-    itens={[
-      { nome: "Início", caminho: "/" },
-      { nome: "Serviços", caminho: "/servicos/" },
-    ]}
-  />
-
   <main class="bg-black text-white">
 
     <section class="pt-36 pb-20 px-6 bg-[#050505]">

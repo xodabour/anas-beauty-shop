@@ -1,167 +1,20 @@
 ---
 import "../styles/global.css";
 
-import { config } from "../data/config";
-
+import Documento from "../seo/Documento.astro";
+import Cabecalho from "../components/Cabecalho.astro";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import FloatingWhatsApp from "../components/FloatingWhatsApp.astro";
 import type { ImagePreloadData } from "../types/componentes";
+import type { DadosSeo } from "../types/seo";
 
-interface Props {
-  title?: string;
-  description?: string;
-  keywords?: string;
-  image?: string;
-  canonical?: string;
+interface Props extends DadosSeo {
   preloadImages?: ImagePreloadData[];
-  // true = página que o Google não deve indexar (ex.: 404); também omite o canonical
-  noindex?: boolean;
 }
 
-const defaultSocialImage = "/images/og-image.jpg";
-const fontStylesheet =
-  "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap";
+const { preloadImages = [], ...seo } = Astro.props as Props;
 
-const {
-  title = `${config.nome} | Salão de Beleza em ${config.cidade}`,
-  description = config.descricao,
-  keywords = "salão de beleza Balneário Camboriú, cabeleireiro, manicure, maquiagem, depilação, sobrancelha, saúde capilar",
-  image = defaultSocialImage,
-  canonical = config.url(),
-  preloadImages = [],
-  noindex = false,
-} = Astro.props as Props;
-
-const imageUrl = image.startsWith("http")
-  ? image
-  : `${config.site}${image}`;
-
-const isDefaultSocialImage = image === defaultSocialImage;
-
-const schema = {
-  "@context": "https://schema.org",
-  "@type": "BeautySalon",
-  "@id": config.schemaId,
-  name: config.nome,
-  url: config.url(),
-  // PENDENTE: trocar pela foto real do salão (public/images/salao.jpg) quando chegar
-  image: `${config.site}/images/logo-dourada.png`,
-  logo: `${config.site}/images/logo-dourada.png`,
-  description: config.descricao,
-  hasMap: config.googleMaps,
-  telephone: config.telefone,
-  priceRange: "$$",
-  address: {
-    "@type": "PostalAddress",
-    streetAddress: config.enderecoCurto,
-    addressLocality: config.cidade,
-    addressRegion: config.estado,
-    postalCode: config.cep,
-    addressCountry: "BR",
-  },
-  geo: {
-    "@type": "GeoCoordinates",
-    latitude: -26.9931239,
-    longitude: -48.6359855,
-  },
-  openingHoursSpecification: [
-    {
-      "@type": "OpeningHoursSpecification",
-      dayOfWeek: ["Tuesday", "Wednesday", "Thursday", "Friday"],
-      opens: "09:00",
-      closes: "19:00",
-    },
-    {
-      "@type": "OpeningHoursSpecification",
-      dayOfWeek: "Saturday",
-      opens: "09:00",
-      closes: "17:00",
-    },
-  ],
-  sameAs: [config.instagram, config.perfilGoogle],
-  areaServed: {
-    "@type": "City",
-    name: config.cidade,
-  },
-};
+// Peças em uma linha só: o conteúdo de um slot não é compactado, e assim o HTML sai igual ao de antes
 ---
-
-<!DOCTYPE html>
-<html lang="pt-BR">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-
-    <title>{title}</title>
-
-    <meta name="description" content={description} />
-    <meta name="keywords" content={keywords} />
-    <meta name="author" content={config.nome} />
-    <meta name="robots" content={noindex ? "noindex, follow" : "index, follow"} />
-    <meta name="theme-color" content="#000000" />
-
-    {!noindex && <link rel="canonical" href={canonical} />}
-    <!-- Aba: "A" da fonte dos títulos. iPhone e Android: "A" cursivo da logo com o florão -->
-    <link rel="icon" href="/favicon.ico" sizes="48x48" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <link rel="manifest" href="/site.webmanifest" />
-    {preloadImages.map((preloadImage) => (
-      <link
-        rel="preload"
-        as="image"
-        href={preloadImage.href}
-        imagesrcset={preloadImage.srcset}
-        imagesizes={preloadImage.sizes}
-        media={preloadImage.media}
-        type={preloadImage.type}
-        fetchpriority={preloadImage.fetchpriority}
-      />
-    ))}
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link rel="preload" as="style" href={fontStylesheet} />
-    <link
-      rel="stylesheet"
-      href={fontStylesheet}
-      media="print"
-      onload="this.media='all'"
-    />
-    <noscript>
-      <link rel="stylesheet" href={fontStylesheet} />
-    </noscript>
-
-    <meta property="og:type" content="website" />
-    <meta property="og:locale" content="pt_BR" />
-    <meta property="og:site_name" content={config.nome} />
-    <meta property="og:title" content={title} />
-    <meta property="og:description" content={description} />
-    <meta property="og:image" content={imageUrl} />
-    <meta property="og:image:alt" content={title} />
-    {isDefaultSocialImage && <meta property="og:image:width" content="1200" />}
-    {isDefaultSocialImage && <meta property="og:image:height" content="630" />}
-    <meta property="og:url" content={canonical} />
-
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content={title} />
-    <meta name="twitter:description" content={description} />
-    <meta name="twitter:image" content={imageUrl} />
-    <meta name="twitter:image:alt" content={title} />
-
-    <script
-      is:inline
-      type="application/ld+json"
-      set:html={JSON.stringify(schema)}
-    />
-  </head>
-
-  <body class="bg-black text-white">
-    <Header />
-
-    <slot />
-
-    <Footer />
-    <FloatingWhatsApp />
-  </body>
-</html>
+<Documento seo={seo} classeCorpo="bg-black text-white"><Header /> <slot /> <Footer /> <FloatingWhatsApp /><Cabecalho slot="cabecalho" preloadImages={preloadImages} /></Documento>

@@ -1,0 +1,83 @@
+---
+// Documento HTML compartilhado por todos os templates.
+// Tudo o que o Google lê (título, descrição, canonical, Open Graph, dados estruturados)
+// é montado aqui a partir dos dados da página — o template não consegue mudar.
+import { config } from "../data/config";
+import { schemaSalao } from "./schemas";
+import type { DadosSeo } from "../types/seo";
+
+interface Props {
+  seo: DadosSeo;
+  // Classes do <body>, definidas pelo template
+  classeCorpo?: string;
+}
+
+const defaultSocialImage = "/images/og-image.jpg";
+
+const { seo, classeCorpo } = Astro.props as Props;
+const {
+  title = `${config.nome} | Salão de Beleza em ${config.cidade}`,
+  description = config.descricao,
+  keywords = "salão de beleza Balneário Camboriú, cabeleireiro, manicure, maquiagem, depilação, sobrancelha, saúde capilar",
+  image = defaultSocialImage,
+  canonical = config.url(),
+  noindex = false,
+  schemas = [],
+} = seo;
+
+const imageUrl = image.startsWith("http") ? image : `${config.site}${image}`;
+const isDefaultSocialImage = image === defaultSocialImage;
+
+const dadosParaOGoogle = [schemaSalao(), ...schemas];
+---
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+
+    <title>{title}</title>
+
+    <meta name="description" content={description} />
+    <meta name="keywords" content={keywords} />
+    <meta name="author" content={config.nome} />
+    <meta name="robots" content={noindex ? "noindex, follow" : "index, follow"} />
+    <meta name="theme-color" content="#000000" />
+
+    {!noindex && <link rel="canonical" href={canonical} />}
+    <!-- Aba: "A" da fonte dos títulos. iPhone e Android: "A" cursivo da logo com o florão -->
+    <link rel="icon" href="/favicon.ico" sizes="48x48" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="manifest" href="/site.webmanifest" />
+
+    {/* Espaço do template: fontes e pré-carregamento de imagens */}
+    <slot name="cabecalho" />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pt_BR" />
+    <meta property="og:site_name" content={config.nome} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:image" content={imageUrl} />
+    <meta property="og:image:alt" content={title} />
+    {isDefaultSocialImage && <meta property="og:image:width" content="1200" />}
+    {isDefaultSocialImage && <meta property="og:image:height" content="630" />}
+    <meta property="og:url" content={canonical} />
+
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={imageUrl} />
+    <meta name="twitter:image:alt" content={title} />
+
+    {dadosParaOGoogle.map((dados) => (
+      <script is:inline type="application/ld+json" set:html={JSON.stringify(dados)} />
+    ))}
+  </head>
+
+  <body class={classeCorpo}>
+    <slot />
+  </body>
+</html>

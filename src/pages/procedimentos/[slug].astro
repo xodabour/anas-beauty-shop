@@ -7,14 +7,13 @@ import GoogleReviews from "../../components/services/GoogleReviews.astro";
 import FAQServico from "../../components/services/FAQServico.astro";
 import CTAAgendamento from "../../components/services/CTAAgendamento.astro";
 import MapaServico from "../../components/services/MapaServico.astro";
-import ServiceSchema from "../../components/services/ServiceSchema.astro";
 import BreadcrumbServico from "../../components/services/BreadcrumbServico.astro";
 
 import { config } from "../../data/config";
 import { procedimentos } from "../../data/procedimentos";
-import { caminhoCategoria } from "../../data/servicos";
+import { schemaFaq, schemaServico, schemaTrilha } from "../../seo/schemas";
+import { trilhaProcedimento } from "../../seo/trilhas";
 import type { Procedimento } from "../../types/procedimento";
-import type { BreadcrumbItem } from "../../types/componentes";
 
 interface Props {
   procedimento: Procedimento;
@@ -35,16 +34,7 @@ const { procedimento } = Astro.props as Props;
 
 const canonical = config.url(`/procedimentos/${procedimento.slug}`);
 
-const caminhoDaCategoria = caminhoCategoria[procedimento.categoria];
-
-const trilha: BreadcrumbItem[] = [
-  { nome: "Início", caminho: "/" },
-  { nome: "Serviços", caminho: "/servicos/" },
-  ...(caminhoDaCategoria
-    ? [{ nome: procedimento.categoria, caminho: caminhoDaCategoria }]
-    : []),
-  { nome: procedimento.nome, caminho: `/procedimentos/${procedimento.slug}/` },
-];
+const trilha = trilhaProcedimento(procedimento);
 
 const imagemHero =
   typeof procedimento.imagemHero === "string"
@@ -58,12 +48,8 @@ const imagemHero =
   keywords={`${procedimento.nome} Balneário Camboriú, ${procedimento.categoria}, salão de beleza Balneário Camboriú`}
   image={imagemHero}
   canonical={canonical}
+  schemas={[schemaServico(procedimento, canonical), schemaTrilha(trilha), schemaFaq(procedimento.faq)]}
 >
-  <ServiceSchema
-    servico={procedimento}
-    canonical={canonical}
-  />
-
   <main class="bg-black text-white">
     <HeroServico servico={procedimento} />
 
