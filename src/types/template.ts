@@ -11,9 +11,24 @@ type Componente<P> = (props: P) => any;
 // Qual página está sendo montada (o template usa, por exemplo, para pré-carregar a imagem da home)
 export type NomePagina = "inicio" | "servicos" | "categoria" | "procedimento" | "nao-encontrada";
 
+// Ícones do site (aba do navegador, iPhone e Android), arquivos em public/
+export interface Icones {
+  ico: string;
+  svg: string;
+  apple: string;
+  android192: string;
+  android512: string;
+}
+
 export interface Template {
   // Classes do <body>
   classeCorpo: string;
+
+  // Favicon e ícones de tela inicial
+  icones: Icones;
+
+  // Cor da barra do navegador no celular e do manifesto do Android
+  corTema: string;
 
   // Parte do <head> que é do visual: fontes e pré-carregamento de imagens
   Cabecalho: Componente<{ pagina: NomePagina }>;

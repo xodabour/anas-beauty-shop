@@ -5,16 +5,20 @@
 import { config } from "../data/config";
 import { schemaSalao } from "./schemas";
 import type { DadosSeo } from "../types/seo";
+import type { Icones } from "../types/template";
 
 interface Props {
   seo: DadosSeo;
   // Classes do <body>, definidas pelo template
   classeCorpo?: string;
+  // Ícones e cor do navegador, definidos pelo template
+  icones: Icones;
+  corTema: string;
 }
 
 const defaultSocialImage = "/images/og-image.jpg";
 
-const { seo, classeCorpo } = Astro.props as Props;
+const { seo, classeCorpo, icones, corTema } = Astro.props as Props;
 const {
   title = `${config.nome} | Salão de Beleza em ${config.cidade}`,
   description = config.descricao,
@@ -43,13 +47,13 @@ const dadosParaOGoogle = [schemaSalao(), ...schemas];
     <meta name="keywords" content={keywords} />
     <meta name="author" content={config.nome} />
     <meta name="robots" content={noindex ? "noindex, follow" : "index, follow"} />
-    <meta name="theme-color" content="#000000" />
+    <meta name="theme-color" content={corTema} />
 
     {!noindex && <link rel="canonical" href={canonical} />}
     <!-- Aba: "A" da fonte dos títulos. iPhone e Android: "A" cursivo da logo com o florão -->
-    <link rel="icon" href="/favicon.ico" sizes="48x48" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="icon" href={icones.ico} sizes="48x48" />
+    <link rel="icon" type="image/svg+xml" href={icones.svg} />
+    <link rel="apple-touch-icon" href={icones.apple} />
     <link rel="manifest" href="/site.webmanifest" />
 
     {/* Espaço do template: fontes e pré-carregamento de imagens */}

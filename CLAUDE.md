@@ -83,9 +83,10 @@ src/
 ├── pages/             endereços do site; montam os dados de SEO e chamam o template ativo
 ├── layouts/           Site.astro (junta SEO + template ativo) e PaginaCategoria.astro
 ├── templates/
-│   ├── ativo.ts       qual template está em uso
+│   ├── ativo.ts       qual template está em uso (só ele entra no site)
 │   ├── index.ts       lista de templates disponíveis
-│   └── classico/      visual atual (preto e dourado)
+│   ├── delicado/      fundo claro, nude e rosa suave, com detalhe dourado (mesma organização)
+│   └── classico/      preto e dourado
 │       ├── index.ts         entrega as peças do contrato
 │       ├── Layout.astro     topo, rodapé, barra de agendamento
 │       ├── paginas/         Inicio, Servicos, Categoria, Procedimento, NaoEncontrada
@@ -100,8 +101,10 @@ src/
 
 # Templates
 
-- **Trocar o template:** mudar o nome em `src/templates/ativo.ts`.
-- **Criar um template:** criar `src/templates/<nome>/` com um `index.ts` que cumpra o contrato de `src/types/template.ts` (Cabecalho, Layout e as 5 páginas) e acrescentá-lo em `src/templates/index.ts`. O `npm run check` acusa peças faltando ou com dados errados.
+- **Trocar o template:** mudar o nome da pasta no import de `src/templates/ativo.ts`. Só o template ativo entra no site (CSS, fontes e imagens dos outros não são carregados).
+- **Criar um template:** criar `src/templates/<nome>/` com um `index.ts` (tipado como `Template`) que cumpra o contrato de `src/types/template.ts` (Cabecalho, Layout, as 5 páginas, ícones e cor do navegador) e acrescentar o nome na lista de `src/templates/index.ts`. O `npm run check` acusa peças faltando ou com dados errados.
+- **Ícones:** cada template diz quais arquivos de favicon usa (o clássico usa os de `public/`, o delicado os de `public/delicado/`).
+- **CSS do template:** o do delicado fica preso à classe `.tema-delicado` do `<body>`; as cores são variáveis (`bg-(--porcelana)`, `text-(--cacau)`).
 - **O template só desenha.** Ele nunca define endereço, título, descrição, canonical, Open Graph ou dados para o Google; isso vem de `src/pages` + `src/seo`. Trocar de template não pode mudar nada disso.
 - **Nenhum texto dentro do template.** Títulos, parágrafos, botões e mensagens do WhatsApp ficam em `src/data/textos`. No template ficam só itens de interface (nomes do menu, textos de acessibilidade) e ícones.
 - Páginas em `src/pages` nunca importam um template diretamente: usam `template` de `src/templates` e `layouts/Site.astro`.
@@ -168,7 +171,7 @@ Errado:
 
 # UI
 
-Cada template possui um pequeno Design System próprio. No template clássico:
+Cada template possui um pequeno Design System próprio (`src/templates/<nome>/ui.ts`). No template clássico:
 
 ```
 src/templates/classico/ui.ts

@@ -1,5 +1,7 @@
-// Qual template o site usa. Para trocar, mude o nome abaixo para outro da lista em src/templates/index.ts.
+// Qual template o site usa. Para trocar, mude o nome da pasta no import abaixo
+// (os disponíveis estão listados em src/templates/index.ts).
+// Só o template ativo entra no site: CSS, fontes e imagens dos outros não são carregados.
 // Trocar o template muda só a aparência: endereços, títulos, textos e dados para o Google continuam iguais.
-import type { NomeTemplate } from "./index";
+import ativo from "./classico";
 
-export const templateAtivo: NomeTemplate = "classico";
+export const templateAtivo = ativo;
