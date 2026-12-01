@@ -3,7 +3,9 @@
   Todo o CSS fica preso à classe .tema-delicado (no <body>), para não mexer no clássico.
   As cores ficam aqui como variáveis e são usadas no Tailwind assim: bg-(--porcelana), text-(--cacau).
 */
-@import "tailwindcss";
+/* O Tailwind lê só a pasta deste template (e não a dos outros), para o CSS do site ter só o que este template usa */
+@import "tailwindcss" source(none);
+@source "./";
 
 .tema-delicado {
   --porcelana: #fbf7f4; /* fundo principal */
