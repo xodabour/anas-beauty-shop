@@ -1,13 +1,6 @@
 ---
-import CategoriaServicoPage from "../../templates/classico/componentes/servicos/CategoriaServicoPage.astro";
-import { config } from "../../data/config";
+import PaginaCategoria from "../../layouts/PaginaCategoria.astro";
 import { servicos } from "../../data/servicos";
-
-const servico = servicos.depilacao;
-const canonical = config.url(`/servicos/${servico.slug}`);
 ---
 
-<CategoriaServicoPage
-  servico={servico}
-  canonical={canonical}
-/>
+<PaginaCategoria servico={servicos.depilacao} />

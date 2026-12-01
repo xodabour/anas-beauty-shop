@@ -1,20 +1,11 @@
 ---
+// Moldura de todas as páginas no template clássico: topo, conteúdo, rodapé e barra de agendamento
 import "./estilos.css";
 
-import Documento from "../../seo/Documento.astro";
-import Cabecalho from "./componentes/Cabecalho.astro";
 import Header from "./componentes/Header.astro";
 import Footer from "./componentes/Footer.astro";
 import FloatingWhatsApp from "./componentes/FloatingWhatsApp.astro";
-import type { ImagePreloadData } from "../../types/componentes";
-import type { DadosSeo } from "../../types/seo";
-
-interface Props extends DadosSeo {
-  preloadImages?: ImagePreloadData[];
-}
-
-const { preloadImages = [], ...seo } = Astro.props as Props;
 
 // Peças em uma linha só: o conteúdo de um slot não é compactado, e assim o HTML sai igual ao de antes
 ---
-<Documento seo={seo} classeCorpo="bg-black text-white"><Header /> <slot /> <Footer /> <FloatingWhatsApp /><Cabecalho slot="cabecalho" preloadImages={preloadImages} /></Documento>
+<Header /> <slot /> <Footer /> <FloatingWhatsApp />

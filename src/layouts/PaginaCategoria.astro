@@ -1,0 +1,32 @@
+---
+// Monta uma página de categoria (/servicos/<categoria>/): SEO compartilhado + corpo do template ativo
+import Site from "./Site.astro";
+import { config } from "../data/config";
+import { schemaFaq, schemaServico, schemaTrilha } from "../seo/schemas";
+import { trilhaCategoria } from "../seo/trilhas";
+import { template } from "../templates";
+import type { ServicoCategoria } from "../types/servico";
+
+interface Props {
+  servico: ServicoCategoria;
+}
+
+const { servico } = Astro.props as Props;
+const canonical = config.url(`/servicos/${servico.slug}`);
+const trilha = trilhaCategoria(servico);
+const { Categoria } = template.paginas;
+---
+
+<Site
+  pagina="categoria"
+  seo={{
+    title: servico.tituloSeo,
+    description: servico.descricaoSeo,
+    keywords: servico.keywords,
+    image: servico.imagemHero.src,
+    canonical,
+    schemas: [schemaServico(servico, canonical), schemaTrilha(trilha), schemaFaq(servico.faq)],
+  }}
+>
+  <Categoria servico={servico} trilha={trilha} />
+</Site>

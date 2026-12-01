@@ -1,0 +1,44 @@
+---
+// Página de categoria (/servicos/cabelo/ etc.) no template clássico
+import HeroServico from "../componentes/servicos/HeroServico.astro";
+import EstatisticasServico from "../componentes/servicos/EstatisticasServico.astro";
+import BreadcrumbServico from "../componentes/servicos/BreadcrumbServico.astro";
+import IntroducaoServico from "../componentes/servicos/IntroducaoServico.astro";
+import CardsServicos from "../componentes/servicos/CardsServicos.astro";
+import GaleriaServico from "../componentes/servicos/GaleriaServico.astro";
+import DiferenciaisServico from "../componentes/servicos/DiferenciaisServico.astro";
+import ComoFuncionaServico from "../componentes/servicos/ComoFuncionaServico.astro";
+import GoogleReviews from "../componentes/servicos/GoogleReviews.astro";
+import FAQServico from "../componentes/servicos/FAQServico.astro";
+import ServicosRelacionados from "../componentes/servicos/ServicosRelacionados.astro";
+import CTAAgendamento from "../componentes/servicos/CTAAgendamento.astro";
+import MapaServico from "../componentes/servicos/MapaServico.astro";
+
+import type { BreadcrumbItem } from "../../../types/componentes";
+import type { ServicoCategoria } from "../../../types/servico";
+
+interface Props {
+  servico: ServicoCategoria;
+  trilha: BreadcrumbItem[];
+}
+
+const { servico, trilha } = Astro.props as Props;
+---
+
+<main>
+  <HeroServico servico={servico} />
+  <EstatisticasServico servico={servico} />
+  <BreadcrumbServico itens={trilha} />
+  <IntroducaoServico servico={servico} />
+  <CardsServicos servico={servico} />
+  <GaleriaServico servico={servico} />
+  <DiferenciaisServico servico={servico} />
+  <ComoFuncionaServico servico={servico} />
+  <GoogleReviews />
+  <FAQServico servico={servico} />
+
+  <ServicosRelacionados atual={servico.slug} />
+
+  <CTAAgendamento servico={servico} />
+  <MapaServico />
+</main>

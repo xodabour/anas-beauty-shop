@@ -1,0 +1,19 @@
+---
+// Junta o documento compartilhado (SEO) com o template ativo.
+// Toda página do site passa por aqui; nenhuma página importa um template diretamente.
+import Documento from "../seo/Documento.astro";
+import { template } from "../templates";
+import type { DadosSeo } from "../types/seo";
+import type { NomePagina } from "../types/template";
+
+interface Props {
+  seo: DadosSeo;
+  pagina: NomePagina;
+}
+
+const { seo, pagina } = Astro.props as Props;
+const { Cabecalho, Layout } = template;
+
+// Em uma linha só: o conteúdo de um slot não é compactado, e assim o HTML sai igual ao de antes
+---
+<Documento seo={seo} classeCorpo={template.classeCorpo}><Layout><slot /></Layout><Cabecalho slot="cabecalho" pagina={pagina} /></Documento>

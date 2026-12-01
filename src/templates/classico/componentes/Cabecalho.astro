@@ -1,12 +1,16 @@
 ---
 // Parte do <head> que pertence ao visual: pré-carregamento de imagens e fontes
-import type { ImagePreloadData } from "../../../types/componentes";
+import { getHeroImageSources } from "../hero-image";
+import type { NomePagina } from "../../../types/template";
 
 interface Props {
-  preloadImages?: ImagePreloadData[];
+  pagina: NomePagina;
 }
 
-const { preloadImages = [] } = Astro.props as Props;
+const { pagina } = Astro.props as Props;
+
+// Só a home tem a foto grande do topo para pré-carregar
+const preloadImages = pagina === "inicio" ? (await getHeroImageSources()).preloadImages : [];
 
 const fontStylesheet =
   "https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap";

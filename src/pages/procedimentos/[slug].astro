@@ -1,18 +1,10 @@
 ---
-import HeroServico from "../../templates/classico/componentes/servicos/HeroServico.astro";
-import IntroducaoServico from "../../templates/classico/componentes/servicos/IntroducaoServico.astro";
-import BeneficiosServico from "../../templates/classico/componentes/servicos/BeneficiosServico.astro";
-import MainLayout from "../../templates/classico/Layout.astro";
-import GoogleReviews from "../../templates/classico/componentes/servicos/GoogleReviews.astro";
-import FAQServico from "../../templates/classico/componentes/servicos/FAQServico.astro";
-import CTAAgendamento from "../../templates/classico/componentes/servicos/CTAAgendamento.astro";
-import MapaServico from "../../templates/classico/componentes/servicos/MapaServico.astro";
-import BreadcrumbServico from "../../templates/classico/componentes/servicos/BreadcrumbServico.astro";
-
+import Site from "../../layouts/Site.astro";
 import { config } from "../../data/config";
 import { procedimentos } from "../../data/procedimentos";
 import { schemaFaq, schemaServico, schemaTrilha } from "../../seo/schemas";
 import { trilhaProcedimento } from "../../seo/trilhas";
+import { template } from "../../templates";
 import type { Procedimento } from "../../types/procedimento";
 
 interface Props {
@@ -40,31 +32,20 @@ const imagemHero =
   typeof procedimento.imagemHero === "string"
     ? procedimento.imagemHero
     : procedimento.imagemHero.src;
+
+const { Procedimento: PaginaProcedimento } = template.paginas;
 ---
 
-<MainLayout
-  title={procedimento.tituloSeo}
-  description={procedimento.descricaoSeo}
-  keywords={`${procedimento.nome} Balneário Camboriú, ${procedimento.categoria}, salão de beleza Balneário Camboriú`}
-  image={imagemHero}
-  canonical={canonical}
-  schemas={[schemaServico(procedimento, canonical), schemaTrilha(trilha), schemaFaq(procedimento.faq)]}
+<Site
+  pagina="procedimento"
+  seo={{
+    title: procedimento.tituloSeo,
+    description: procedimento.descricaoSeo,
+    keywords: `${procedimento.nome} Balneário Camboriú, ${procedimento.categoria}, salão de beleza Balneário Camboriú`,
+    image: imagemHero,
+    canonical,
+    schemas: [schemaServico(procedimento, canonical), schemaTrilha(trilha), schemaFaq(procedimento.faq)],
+  }}
 >
-  <main class="bg-black text-white">
-    <HeroServico servico={procedimento} />
-
-    <BreadcrumbServico itens={trilha} />
-
-    <IntroducaoServico servico={procedimento} />
-
-    <BeneficiosServico servico={procedimento} />
-
-    <GoogleReviews />
-
-    <FAQServico servico={procedimento} />
-
-    <CTAAgendamento servico={procedimento} />
-
-    <MapaServico />
-  </main>
-</MainLayout>
+  <PaginaProcedimento procedimento={procedimento} trilha={trilha} />
+</Site>

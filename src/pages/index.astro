@@ -1,35 +1,19 @@
 ---
-import MainLayout from "../templates/classico/Layout.astro";
+import Site from "../layouts/Site.astro";
+import { template } from "../templates";
 
-import Hero from "../templates/classico/componentes/Hero.astro";
-import About from "../templates/classico/componentes/About.astro";
-import Services from "../templates/classico/componentes/Services.astro";
-import WhyChoose from "../templates/classico/componentes/WhyChoose.astro";
-import Team from "../templates/classico/componentes/Team.astro";
-import Location from "../templates/classico/componentes/Location.astro";
-import Gallery from "../templates/classico/componentes/Gallery.astro";
-import Testimonials from "../templates/classico/componentes/Testimonials.astro";
-import CTA from "../templates/classico/componentes/CTA.astro";
-import { getHeroImageSources } from "../templates/classico/hero-image";
-
-const heroImage = await getHeroImageSources();
+const { Inicio } = template.paginas;
 ---
 
-<MainLayout
-  title="Ana's Beauty Shop | Salão de Beleza em Balneário Camboriú"
-  description="Ana's Beauty Shop em Balneário Camboriú. Especialistas em cabelos, depilação, maquiagem, saúde capilar, sobrancelhas e unhas."
-  keywords="salão de beleza Balneário Camboriú, cabeleireiro, manicure, maquiagem, depilação, sobrancelha, saúde capilar"
-  preloadImages={heroImage.preloadImages}
+<Site
+  pagina="inicio"
+  seo={{
+    title: "Ana's Beauty Shop | Salão de Beleza em Balneário Camboriú",
+    description:
+      "Ana's Beauty Shop em Balneário Camboriú. Especialistas em cabelos, depilação, maquiagem, saúde capilar, sobrancelhas e unhas.",
+    keywords:
+      "salão de beleza Balneário Camboriú, cabeleireiro, manicure, maquiagem, depilação, sobrancelha, saúde capilar",
+  }}
 >
-  <main>
-    <Hero />
-    <About />
-    <Services />
-    <WhyChoose />
-    <Team />
-    <Location />
-    <Gallery />
-    <Testimonials />
-    <CTA />
-  </main>
-</MainLayout>
+  <Inicio />
+</Site>
