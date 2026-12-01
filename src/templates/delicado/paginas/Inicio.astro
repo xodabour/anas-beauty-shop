@@ -1,0 +1,27 @@
+---
+// Página inicial no template delicado
+import Topo from "../componentes/inicio/Topo.astro";
+import Sobre from "../componentes/inicio/Sobre.astro";
+import Servicos from "../componentes/inicio/Servicos.astro";
+import Motivos from "../componentes/inicio/Motivos.astro";
+import Equipe from "../componentes/inicio/Equipe.astro";
+import Localizacao from "../componentes/inicio/Localizacao.astro";
+import Galeria from "../componentes/inicio/Galeria.astro";
+import Avaliacoes from "../componentes/Avaliacoes.astro";
+import Chamada from "../componentes/Chamada.astro";
+
+import { config } from "../../../data/config";
+import { mensagensWhatsApp, textosInicio } from "../../../data/textos";
+---
+
+<main>
+  <Topo />
+  <Sobre />
+  <Servicos />
+  <Motivos />
+  <Equipe />
+  <Localizacao />
+  <Galeria />
+  <Avaliacoes {...textosInicio.depoimentos} />
+  <Chamada {...textosInicio.chamada} whatsapp={config.whatsapp(mensagensWhatsApp.padrao)} />
+</main>

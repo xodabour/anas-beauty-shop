@@ -1,0 +1,37 @@
+---
+import Rotulo from "../Rotulo.astro";
+import { ui } from "../../ui";
+import type { ServicoCategoria } from "../../../../types/servico";
+import { textosSecoesServico } from "../../../../data/textos";
+
+interface Props {
+  servico: Pick<ServicoCategoria, "diferenciais">;
+}
+
+const { servico } = Astro.props as Props;
+const t = textosSecoesServico.diferenciais;
+---
+
+<section class={`${ui.fundoAlt} ${ui.section}`}>
+  <div class={ui.containerMedium}>
+    <div class={ui.sectionHeader}>
+      <Rotulo>{t.rotulo}</Rotulo>
+      <h2 class={`${ui.title} mt-3`}>{t.titulo}</h2>
+      <p class={`${ui.paragraph} mx-auto mt-4 max-w-2xl`}>{t.texto}</p>
+    </div>
+
+    <ul class="grid gap-7 md:grid-cols-2 md:gap-x-12 md:gap-y-10">
+      {servico.diferenciais.map((item) => (
+        <li class="grid grid-cols-[2.25rem_1fr] gap-x-3">
+          <span class="mt-1 flex h-8 w-8 items-center justify-center rounded-full border border-(--ouro)/60 text-(--ouro)" aria-hidden="true">
+            <svg viewBox="0 0 24 24" class="h-4 w-4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 13l4 4L19 7" /></svg>
+          </span>
+          <div>
+            <h3 class="text-[1.4rem] leading-tight text-(--cacau)">{item.titulo}</h3>
+            <p class={`${ui.paragraph} mt-2`}>{item.texto}</p>
+          </div>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

@@ -1,0 +1,41 @@
+---
+// Equipe: no celular os cartões correm para o lado (o próximo aparece cortado)
+import { Image } from "astro:assets";
+
+import Rotulo from "../Rotulo.astro";
+import { ui } from "../../ui";
+import { textosInicio } from "../../../../data/textos";
+---
+
+<section id="equipe" class={`${ui.fundo} ${ui.section}`} aria-labelledby="equipe-titulo">
+  <div class={ui.container}>
+    <div class={ui.sectionHeader}>
+      <Rotulo>{textosInicio.equipe.rotulo}</Rotulo>
+      <h2 id="equipe-titulo" class={`${ui.title} mt-3`}>{textosInicio.equipe.titulo}</h2>
+      <p class={`${ui.paragraph} mx-auto mt-4 max-w-xl`}>{textosInicio.equipe.texto}</p>
+    </div>
+
+    <ul class="-mx-6 flex snap-x snap-mandatory gap-5 overflow-x-auto scroll-px-6 px-6 pb-4 md:mx-0 md:grid md:grid-cols-3 md:gap-8 md:overflow-visible md:px-0">
+      {textosInicio.equipe.pessoas.map((pessoa) => (
+        <li class="w-[80%] shrink-0 snap-start md:w-auto">
+          <article>
+            <div class="arco bg-(--nude)">
+              <Image
+                src={pessoa.foto}
+                alt={`${pessoa.nome}, ${pessoa.cargo.toLowerCase()}`}
+                class="aspect-[4/5] w-full object-cover object-top"
+                widths={[320, 480, 640]}
+                sizes="(max-width: 768px) 80vw, 30vw"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <h3 class="mt-5 text-[1.6rem] leading-tight text-(--cacau)">{pessoa.nome}</h3>
+            <p class="mt-1 text-[0.95rem] font-medium text-(--ouro-texto)">{pessoa.cargo}</p>
+            <p class={`${ui.paragraph} mt-3`}>{pessoa.texto}</p>
+          </article>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>

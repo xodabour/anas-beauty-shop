@@ -1,0 +1,31 @@
+---
+// Página de procedimento (/procedimentos/escova/ etc.) no template delicado
+import TopoServico from "../componentes/servicos/TopoServico.astro";
+import Introducao from "../componentes/servicos/Introducao.astro";
+import Beneficios from "../componentes/servicos/Beneficios.astro";
+import Perguntas from "../componentes/servicos/Perguntas.astro";
+import Mapa from "../componentes/servicos/Mapa.astro";
+import Avaliacoes from "../componentes/Avaliacoes.astro";
+import Chamada from "../componentes/Chamada.astro";
+
+import type { BreadcrumbItem } from "../../../types/componentes";
+import type { Procedimento } from "../../../types/procedimento";
+import { acoes, textosSecoesServico } from "../../../data/textos";
+
+interface Props {
+  procedimento: Procedimento;
+  trilha: BreadcrumbItem[];
+}
+
+const { procedimento, trilha } = Astro.props as Props;
+---
+
+<main>
+  <TopoServico servico={procedimento} trilha={trilha} />
+  <Introducao servico={procedimento} mostrarFoto={procedimento.imagemDestaque !== procedimento.imagemHero} />
+  <Beneficios servico={procedimento} />
+  <Avaliacoes {...textosSecoesServico.avaliacoes} />
+  <Perguntas servico={procedimento} />
+  <Chamada {...textosSecoesServico.chamada} whatsapp={procedimento.whatsapp} secundario={{ texto: acoes.verLocalizacao, href: "/#contato" }} />
+  <Mapa />
+</main>

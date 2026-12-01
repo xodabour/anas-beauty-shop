@@ -1,0 +1,68 @@
+---
+// Topo das páginas de categoria e de procedimento: trilha, título, botão e foto em arco
+import { Image } from "astro:assets";
+
+import Trilha from "./Trilha.astro";
+import { textoAlternativo } from "../../../../data/imagens";
+import { caminhoCategoria } from "../../../../data/servicos";
+import type { BreadcrumbItem, HeroServicoData } from "../../../../types/componentes";
+import { ui } from "../../ui";
+import { acoes, textosSecoesServico } from "../../../../data/textos";
+
+interface Props {
+  servico: HeroServicoData;
+  trilha: BreadcrumbItem[];
+}
+
+const { servico, trilha } = Astro.props as Props;
+const categoriaHref = servico.categoria ? caminhoCategoria[servico.categoria] : undefined;
+const classeFoto = "aspect-[4/3] w-full object-cover md:aspect-[4/5]";
+---
+
+<section class="bg-(--porcelana) pt-[4.25rem] md:pt-20">
+  <div class={`${ui.container} px-6`}>
+    <Trilha itens={trilha} />
+
+    <div class="grid items-center gap-9 pt-4 pb-14 md:grid-cols-[1.1fr_0.9fr] md:gap-16 md:pt-8 md:pb-20">
+      <div>
+        {servico.categoria && categoriaHref && (
+          <a href={categoriaHref} class={`${ui.rotulo} min-h-11`}>{servico.categoria}</a>
+        )}
+        {servico.categoria && !categoriaHref && <p class={ui.rotulo}>{servico.categoria}</p>}
+
+        <h1 class={`${ui.titleHero} mt-2`}>{servico.titulo}</h1>
+        <p class={`${ui.paragraph} mt-5 max-w-xl`}>{servico.subtitulo}</p>
+
+        {servico.preco && (
+          <p class="mt-6 flex items-baseline gap-3 border-l-2 border-(--ouro) pl-4">
+            <span class="text-[0.95rem] text-(--taupe)">{textosSecoesServico.rotuloValor}</span>
+            <strong class="fonte-titulo text-2xl font-medium text-(--cacau)">{servico.preco}</strong>
+          </p>
+        )}
+
+        <div class="mt-8">
+          <a href={servico.whatsapp} target="_blank" rel="noopener noreferrer" aria-label="Agendar pelo WhatsApp (abre em nova aba)" class={ui.buttonPrimary}>
+            {acoes.agendar}
+          </a>
+        </div>
+      </div>
+
+      <div class="overflow-hidden rounded-t-[9rem] rounded-b-2xl bg-(--nude) md:rounded-t-full">
+        {typeof servico.imagemHero === "string" ? (
+          <img src={servico.imagemHero} alt={textoAlternativo(servico.imagemHero, servico.titulo)} class={classeFoto} loading="eager" decoding="async" fetchpriority="high" />
+        ) : (
+          <Image
+            src={servico.imagemHero}
+            alt={textoAlternativo(servico.imagemHero, servico.titulo)}
+            class={classeFoto}
+            widths={[400, 640, 900, 1200]}
+            sizes="(min-width: 768px) 40vw, calc(100vw - 3rem)"
+            loading="eager"
+            decoding="async"
+            fetchpriority="high"
+          />
+        )}
+      </div>
+    </div>
+  </div>
+</section>

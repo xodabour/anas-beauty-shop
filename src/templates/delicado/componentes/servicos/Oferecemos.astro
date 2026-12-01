@@ -1,0 +1,57 @@
+---
+// "Tudo o que oferecemos": lista com filetes (celular) e duas colunas (computador)
+import Rotulo from "../Rotulo.astro";
+import { ui } from "../../ui";
+import type { ServicoCategoria } from "../../../../types/servico";
+import { acoes, textosSecoesServico } from "../../../../data/textos";
+
+interface Props {
+  servico: Pick<ServicoCategoria, "servicosOferecidos" | "whatsapp">;
+}
+
+const { servico } = Astro.props as Props;
+const t = textosSecoesServico.oferecemos;
+const classeItem = "group block py-5";
+---
+
+<section class={`${ui.fundoAlt} ${ui.section}`}>
+  <div class={ui.containerMedium}>
+    <div class={ui.sectionHeader}>
+      <Rotulo>{t.rotulo}</Rotulo>
+      <h2 class={`${ui.title} mt-3`}>{t.titulo}</h2>
+      <p class={`${ui.paragraph} mx-auto mt-4 max-w-2xl`}>{t.texto}</p>
+    </div>
+
+    <ul class="border-t border-(--blush) md:grid md:grid-cols-2 md:gap-x-12">
+      {servico.servicosOferecidos.map((item) => {
+        const conteudo = (
+          <>
+            <h3 class="flex items-center justify-between gap-4 text-[1.4rem] leading-tight text-(--cacau)">
+              {item.titulo}
+              {item.procedimentoSlug && (
+                <svg viewBox="0 0 24 24" class="h-5 w-5 shrink-0 text-(--rose) transition-transform group-hover:translate-x-1" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6l6 6-6 6" /></svg>
+              )}
+            </h3>
+            <p class={`${ui.paragraph} mt-2`}>{item.texto}</p>
+          </>
+        );
+
+        return (
+          <li class="border-b border-(--blush)">
+            {item.procedimentoSlug ? (
+              <a href={`/procedimentos/${item.procedimentoSlug}/`} class={`${classeItem} ${ui.foco}`} aria-label={`Conheça ${item.titulo}`}>{conteudo}</a>
+            ) : (
+              <article class={classeItem}>{conteudo}</article>
+            )}
+          </li>
+        );
+      })}
+    </ul>
+
+    <div class="mt-10 text-center">
+      <a href={servico.whatsapp} target="_blank" rel="noopener noreferrer" aria-label="Agendar pelo WhatsApp (abre em nova aba)" class={ui.buttonPrimary}>
+        {acoes.agendar}
+      </a>
+    </div>
+  </div>
+</section>
