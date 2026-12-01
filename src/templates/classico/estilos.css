@@ -1,4 +1,6 @@
-@import "tailwindcss";
+/* O Tailwind lê só a pasta deste template (e não a dos outros), para o CSS do site ter só o que este template usa */
+@import "tailwindcss" source(none);
+@source "./";
 
 html {
   scroll-behavior: smooth;
