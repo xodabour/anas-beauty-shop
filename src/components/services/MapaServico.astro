@@ -2,21 +2,22 @@
 import GoogleMapEmbed from "../GoogleMapEmbed.astro";
 import { config } from "../../data/config";
 import { ui } from "../../data/ui";
+import { textosSecoesServico } from "../../data/textos";
 ---
 
 <section class={`bg-black text-white ${ui.section}`}>
   <div class={ui.container}>
     <div class={ui.sectionHeader}>
       <span class={ui.eyebrow}>
-        Localização
+        {textosSecoesServico.mapa.rotulo}
       </span>
 
       <h2 class={`${ui.title} mt-4`}>
-        Estamos em {config.cidade}
+        {textosSecoesServico.mapa.titulo}
       </h2>
 
       <p class={`${ui.paragraph} mt-6 max-w-3xl mx-auto`}>
-        Atendemos na {config.endereco}.
+        {textosSecoesServico.mapa.texto}
       </p>
     </div>
 

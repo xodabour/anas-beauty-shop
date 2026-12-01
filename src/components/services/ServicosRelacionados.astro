@@ -5,6 +5,7 @@ import { textoAlternativo } from "../../data/imagens";
 import { listaServicos } from "../../data/servicos";
 import { ui } from "../../data/ui";
 import type { ServicoCategoria } from "../../types/servico";
+import { acoes, textosSecoesServico } from "../../data/textos";
 
 interface Props {
   atual: ServicoCategoria["slug"];
@@ -21,15 +22,15 @@ const servicosRelacionados = listaServicos.filter(
   <div class={ui.container}>
     <div class={ui.sectionHeader}>
       <span class={ui.eyebrow}>
-        Continue navegando
+        {textosSecoesServico.relacionados.rotulo}
       </span>
 
       <h2 class={`${ui.title} mt-4`}>
-        Conheça também
+        {textosSecoesServico.relacionados.titulo}
       </h2>
 
       <p class={`${ui.paragraph} mt-6 max-w-3xl mx-auto`}>
-        Outros serviços do Ana's Beauty Shop para completar sua experiência de beleza.
+        {textosSecoesServico.relacionados.texto}
       </p>
     </div>
 
@@ -62,7 +63,7 @@ const servicosRelacionados = listaServicos.filter(
             </p>
 
             <span class="text-yellow-400 font-semibold group-hover:text-yellow-300 transition">
-              Saiba mais →
+              {acoes.saibaMais} →
             </span>
           </div>
         </a>

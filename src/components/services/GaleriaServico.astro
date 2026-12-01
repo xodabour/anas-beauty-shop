@@ -10,6 +10,7 @@ interface Props {
 
 const { servico } = Astro.props as Props;
 import { ui } from "../../data/ui";
+import { textosSecoesServico } from "../../data/textos";
 ---
 
 <section class={`bg-[#080808] text-white ${ui.section}`}>
@@ -17,16 +18,15 @@ import { ui } from "../../data/ui";
 
     <div class={ui.sectionHeader}>
       <span class="text-yellow-500 uppercase tracking-[0.35em] text-sm">
-        Galeria
+        {textosSecoesServico.galeria.rotulo}
       </span>
 
       <h2 class="font-luxury text-4xl md:text-5xl font-semibold mt-4">
-        Inspire-se
+        {textosSecoesServico.galeria.titulo}
       </h2>
 
       <p class="text-gray-300 mt-6 max-w-3xl mx-auto text-lg">
-        Alguns dos trabalhos realizados pela nossa equipe.
-        Em breve esta galeria será atualizada constantemente com novos resultados.
+        {textosSecoesServico.galeria.texto}
       </p>
     </div>
 
@@ -37,7 +37,7 @@ import { ui } from "../../data/ui";
             typeof imagem === "string" ? (
               <img
                 src={imagem}
-                alt={textoAlternativo(imagem, `Resultado de ${servico.nome} no Ana's Beauty Shop`)}
+                alt={textoAlternativo(imagem, textosSecoesServico.galeria.textoAlternativo(servico.nome))}
                 class="w-full h-56 md:h-64 object-cover hover:scale-110 transition duration-700"
                 loading="lazy"
                 decoding="async"
@@ -45,7 +45,7 @@ import { ui } from "../../data/ui";
             ) : (
               <Image
                 src={imagem}
-                alt={textoAlternativo(imagem, `Resultado de ${servico.nome} no Ana's Beauty Shop`)}
+                alt={textoAlternativo(imagem, textosSecoesServico.galeria.textoAlternativo(servico.nome))}
                 class="w-full h-56 md:h-64 object-cover hover:scale-110 transition duration-700"
                 widths={[320, 480, 640, 768]}
                 sizes="(max-width: 1024px) 50vw, 25vw"

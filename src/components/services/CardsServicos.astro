@@ -1,6 +1,7 @@
 ---
 import { ui } from "../../data/ui";
 import type { ServicoCategoria } from "../../types/servico";
+import { acoes, textosSecoesServico } from "../../data/textos";
 
 interface Props {
   servico: Pick<ServicoCategoria, "servicosOferecidos" | "whatsapp">;
@@ -17,16 +18,15 @@ const itemClass =
   <div class={ui.container}>
     <div class={ui.sectionHeader}>
       <span class={ui.eyebrow}>
-        Serviços
+        {textosSecoesServico.oferecemos.rotulo}
       </span>
 
       <h2 class={`${ui.title} mt-4`}>
-        Tudo o que oferecemos
+        {textosSecoesServico.oferecemos.titulo}
       </h2>
 
       <p class={`${ui.paragraph} mx-auto mt-6 max-w-3xl`}>
-        Trabalhamos com técnicas modernas, produtos profissionais e atendimento
-        personalizado para proporcionar resultados que valorizam sua beleza.
+        {textosSecoesServico.oferecemos.texto}
       </p>
     </div>
 
@@ -89,7 +89,7 @@ const itemClass =
         aria-label="Agendar pelo WhatsApp (abre em nova aba)"
         class={ui.buttonPrimary}
       >
-        Agendar pelo WhatsApp
+        {acoes.agendar}
       </a>
     </div>
   </div>

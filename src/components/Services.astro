@@ -4,6 +4,7 @@ import { textoAlternativo } from "../data/imagens";
 
 import { listaServicosDestaque } from "../data/servicos";
 import { ui } from "../data/ui";
+import { acoes, textosInicio } from "../data/textos";
 ---
 
 <section
@@ -13,19 +14,18 @@ import { ui } from "../data/ui";
 >
   <div class={`${ui.container} text-center`}>
     <span class={ui.eyebrow}>
-      Nossos Serviços
+      {textosInicio.servicos.rotulo}
     </span>
 
     <h2
       id="servicos-title"
       class={`${ui.title} mt-4 mb-4 text-yellow-500`}
     >
-      Nossos Serviços
+      {textosInicio.servicos.titulo}
     </h2>
 
     <p class={`${ui.paragraph} mx-auto mb-14 max-w-3xl`}>
-      Do cabelo à depilação, cada detalhe é cuidado com sofisticação, produtos
-      de alta performance e profissionais que entendem o seu estilo.
+      {textosInicio.servicos.texto}
     </p>
 
     <div class="grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
@@ -57,7 +57,7 @@ import { ui } from "../data/ui";
             </p>
 
             <span class="inline-flex items-center gap-2 font-semibold text-yellow-400 transition group-hover:text-yellow-300">
-              Saiba mais
+              {acoes.saibaMais}
               <span
                 class="transition-transform group-hover:translate-x-1"
                 aria-hidden="true"

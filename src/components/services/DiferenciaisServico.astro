@@ -1,6 +1,7 @@
 ---
 import { ui } from "../../data/ui";
 import type { ServicoCategoria } from "../../types/servico";
+import { textosSecoesServico } from "../../data/textos";
 
 interface Props {
   servico: Pick<ServicoCategoria, "diferenciais">;
@@ -13,17 +14,15 @@ const { servico } = Astro.props as Props;
   <div class={ui.container}>
     <div class={ui.sectionHeader}>
       <span class={ui.eyebrow}>
-        Nossos diferenciais
+        {textosSecoesServico.diferenciais.rotulo}
       </span>
 
       <h2 class={`${ui.title} mt-4`}>
-        Por que escolher a Ana's Beauty Shop?
+        {textosSecoesServico.diferenciais.titulo}
       </h2>
 
       <p class={`${ui.paragraph} mx-auto mt-6 max-w-3xl`}>
-        Muito mais do que um salão de beleza. Oferecemos uma experiência completa,
-        unindo atendimento personalizado, ambiente sofisticado e profissionais
-        apaixonadas pelo que fazem.
+        {textosSecoesServico.diferenciais.texto}
       </p>
     </div>
 

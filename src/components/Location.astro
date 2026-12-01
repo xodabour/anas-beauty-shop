@@ -2,6 +2,7 @@
 import GoogleMapEmbed from "./GoogleMapEmbed.astro";
 import { config } from "../data/config";
 import { ui } from "../data/ui";
+import { acoes, mensagensWhatsApp, textosInicio } from "../data/textos";
 ---
 
 <section
@@ -12,19 +13,18 @@ import { ui } from "../data/ui";
   <div class={ui.container}>
     <div class={ui.sectionHeader}>
       <span class={ui.eyebrow}>
-        Nossa Localização
+        {textosInicio.localizacao.rotulo}
       </span>
 
       <h2
         id="location-title"
         class={`${ui.title} mt-4 mb-6 text-yellow-500`}
       >
-        Atendemos em {config.cidade}
+        {textosInicio.localizacao.titulo}
       </h2>
 
       <p class={`${ui.paragraph} mx-auto max-w-3xl`}>
-        Um espaço pensado para proporcionar conforto, sofisticação e momentos
-        de cuidado em uma das cidades mais encantadoras de Santa Catarina.
+        {textosInicio.localizacao.texto}
       </p>
     </div>
 
@@ -40,7 +40,7 @@ import { ui } from "../data/ui";
 
           <div>
             <h3 class="mb-3 text-2xl font-semibold text-white">
-              Visite Nosso Espaço
+              {textosInicio.localizacao.tituloEspaco}
             </h3>
 
             <p class={`${ui.paragraph} text-lg`}>
@@ -48,8 +48,7 @@ import { ui } from "../data/ui";
             </p>
 
             <p class="mt-4 leading-relaxed text-gray-400">
-              Um ambiente pensado para proporcionar conforto,
-              bem-estar e uma experiência de beleza exclusiva.
+              {textosInicio.localizacao.textoEspaco}
             </p>
           </div>
         </div>
@@ -64,7 +63,7 @@ import { ui } from "../data/ui";
 
           <div>
             <h3 class="mb-3 text-2xl font-semibold text-white">
-              Horário de Atendimento
+              {textosInicio.localizacao.tituloHorario}
             </h3>
 
             <p class={`${ui.paragraph} text-lg`}>
@@ -84,21 +83,21 @@ import { ui } from "../data/ui";
 
           <div>
             <h3 class="mb-3 text-2xl font-semibold text-white">
-              Agendamentos
+              {textosInicio.localizacao.tituloAgendamento}
             </h3>
 
             <p class={`${ui.paragraph} mb-6`}>
-              Entre em contato pelo WhatsApp e reserve seu horário com nossa equipe.
+              {textosInicio.localizacao.textoAgendamento}
             </p>
 
             <a
-              href={config.whatsapp("Olá! Gostaria de agendar um horário no Ana's Beauty Shop.")}
+              href={config.whatsapp(mensagensWhatsApp.salao)}
               target="_blank"
               rel="noopener noreferrer"
               aria-label="Agendar pelo WhatsApp (abre em nova aba)"
               class={ui.buttonPrimary}
             >
-              Agendar pelo WhatsApp
+              {acoes.agendar}
             </a>
           </div>
         </div>
@@ -107,7 +106,7 @@ import { ui } from "../data/ui";
       <div class={ui.imageCard}>
         <GoogleMapEmbed
           height={520}
-          title={`Mapa de localizacao do ${config.nome}`}
+          title={textosInicio.localizacao.tituloMapa}
         />
       </div>
     </div>

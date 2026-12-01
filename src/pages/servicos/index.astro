@@ -8,6 +8,7 @@ import { listaServicos } from "../../data/servicos";
 import { ui } from "../../data/ui";
 import { schemaTrilha } from "../../seo/schemas";
 import { trilhaServicos } from "../../seo/trilhas";
+import { acoes, textosPaginaServicos } from "../../data/textos";
 
 const canonical = config.url("/servicos");
 ---
@@ -24,16 +25,15 @@ const canonical = config.url("/servicos");
     <section class="pt-36 pb-20 px-6 bg-[#050505]">
       <div class={`${ui.container} text-center`}>
         <span class={ui.eyebrow}>
-          Ana's Beauty Shop
+          {textosPaginaServicos.rotulo}
         </span>
 
         <h1 class={`${ui.title} mt-6`}>
-          Nossos Serviços
+          {textosPaginaServicos.titulo}
         </h1>
 
         <p class={`${ui.paragraph} text-lg md:text-xl max-w-3xl mx-auto mt-6`}>
-          Conheça nossos principais serviços de beleza em Balneário Camboriú,
-          realizados com cuidado, sofisticação e atendimento personalizado.
+          {textosPaginaServicos.texto}
         </p>
       </div>
     </section>
@@ -60,7 +60,7 @@ const canonical = config.url("/servicos");
 
               <div class="p-8">
                 <span class={ui.eyebrowSmall}>
-                  Serviço
+                  {textosPaginaServicos.rotuloCartao}
                 </span>
 
                 <h2 class="font-luxury text-4xl text-yellow-400 mt-3 mb-5">
@@ -72,7 +72,7 @@ const canonical = config.url("/servicos");
                 </p>
 
                 <span class={ui.buttonPrimary}>
-                  Saiba mais
+                  {acoes.saibaMais}
                 </span>
               </div>
             </a>

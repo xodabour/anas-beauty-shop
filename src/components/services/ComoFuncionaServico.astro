@@ -1,6 +1,7 @@
 ---
 import { ui } from "../../data/ui";
 import type { ServicoCategoria } from "../../types/servico";
+import { textosSecoesServico } from "../../data/textos";
 
 interface Props {
   servico: Pick<ServicoCategoria, "etapas">;
@@ -13,16 +14,15 @@ const { servico } = Astro.props as Props;
   <div class={ui.container}>
     <div class={ui.sectionHeader}>
       <span class={ui.eyebrow}>
-        Como funciona
+        {textosSecoesServico.comoFunciona.rotulo}
       </span>
 
       <h2 class={`${ui.title} mt-4`}>
-        Uma experiência pensada em cada detalhe
+        {textosSecoesServico.comoFunciona.titulo}
       </h2>
 
       <p class={`${ui.paragraph} mx-auto mt-6 max-w-3xl`}>
-        Do primeiro contato até a finalização, cada etapa é conduzida com cuidado,
-        atenção e profissionalismo.
+        {textosSecoesServico.comoFunciona.texto}
       </p>
     </div>
 

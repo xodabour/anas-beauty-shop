@@ -1,5 +1,6 @@
 ---
 import type { ServicoCategoria } from "../../types/servico";
+import { textosSecoesServico } from "../../data/textos";
 
 interface Props {
   servico: Pick<
@@ -22,21 +23,21 @@ const { servico } = Astro.props as Props;
         </div>
 
         <div class="text-3xl md:text-4xl font-bold">
-          4.9
+          {textosSecoesServico.estatisticas.avaliacao}
         </div>
 
         <p class="text-gray-400 text-sm md:text-base mt-2">
-          Avaliação no Google
+          {textosSecoesServico.estatisticas.textoAvaliacao}
         </p>
       </div>
 
       <div class="text-center bg-black rounded-2xl md:rounded-3xl border border-yellow-500/20 p-5 md:p-8">
         <div class="text-yellow-500 text-3xl md:text-5xl font-bold">
-          300+
+          {textosSecoesServico.estatisticas.clientes}
         </div>
 
         <p class="text-gray-400 text-sm md:text-base mt-2">
-          Clientes atendidas
+          {textosSecoesServico.estatisticas.textoClientes}
         </p>
       </div>
 
@@ -52,11 +53,11 @@ const { servico } = Astro.props as Props;
 
       <div class="text-center bg-black rounded-2xl md:rounded-3xl border border-yellow-500/20 p-5 md:p-8">
         <div class="text-yellow-500 text-3xl md:text-5xl font-bold">
-          BC
+          {textosSecoesServico.estatisticas.local}
         </div>
 
         <p class="text-gray-400 text-sm md:text-base mt-2">
-          Centro de Balneário Camboriú
+          {textosSecoesServico.estatisticas.textoLocal}
         </p>
       </div>
 

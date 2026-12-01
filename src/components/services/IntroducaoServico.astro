@@ -4,6 +4,7 @@ import { textoAlternativo } from "../../data/imagens";
 
 import type { IntroducaoServicoData } from "../../types/componentes";
 import { ui } from "../../data/ui";
+import { textosSecoesServico } from "../../data/textos";
 
 interface Props {
   servico: IntroducaoServicoData;
@@ -16,11 +17,11 @@ const { servico } = Astro.props as Props;
   <div class={`${ui.containerMedium} grid items-center gap-12 lg:grid-cols-2`}>
     <div>
       <span class={ui.eyebrowSmall}>
-        Sobre o procedimento
+        {textosSecoesServico.introducao.rotulo}
       </span>
 
       <h2 class={`${ui.title} mt-4 mb-8`}>
-        {servico.nome} no Ana's Beauty Shop
+        {textosSecoesServico.introducao.titulo(servico.nome)}
       </h2>
 
       <div class="space-y-6">

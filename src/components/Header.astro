@@ -4,6 +4,7 @@ import Logo from "./Logo.astro";
 import { config } from "../data/config";
 import { listaServicosDestaque } from "../data/servicos";
 import { ui } from "../data/ui";
+import { acoes, mensagensWhatsApp } from "../data/textos";
 ---
 
 <header
@@ -99,12 +100,12 @@ import { ui } from "../data/ui";
       aria-label="Navegação mobile"
     >
       <a
-        href={config.whatsapp("Olá! Gostaria de agendar um horário no Ana's Beauty Shop.")}
+        href={config.whatsapp(mensagensWhatsApp.salao)}
         target="_blank"
         rel="noopener noreferrer"
         class="flex min-h-12 w-full items-center justify-center rounded-full bg-yellow-500 px-6 font-semibold text-black transition-colors hover:bg-yellow-400 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-yellow-300"
       >
-        Agendar pelo WhatsApp
+        {acoes.agendar}
       </a>
 
       <h2 id="menuServicos" class="mt-8 text-xs uppercase tracking-[0.3em] text-yellow-500">
@@ -122,7 +123,7 @@ import { ui } from "../data/ui";
       </ul>
 
       <a href="/servicos/" class="mobile-link text-base text-yellow-400">
-        Ver todos os serviços
+        {acoes.verTodosServicos}
       </a>
 
       <h2 id="menuSalao" class="mt-8 text-xs uppercase tracking-[0.3em] text-yellow-500">

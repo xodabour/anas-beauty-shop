@@ -1,34 +1,15 @@
 ---
 import { config } from "../data/config";
 import { ui } from "../data/ui";
+import { acoes, mensagensWhatsApp, textosInicio } from "../data/textos";
 
-const reasons = [
-  {
-    icon: "✧",
-    title: "Beleza com Propósito",
-    text: "Sua autoestima é valorizada em cada detalhe, com cuidado, elegância e atenção especial.",
-  },
-  {
-    icon: "❀",
-    title: "Experiência Sensorial",
-    text: "Um ambiente pensado para proporcionar conforto, bem-estar e momentos únicos.",
-  },
-  {
-    icon: "♙",
-    title: "Profissionais de Excelência",
-    text: "Atendimento cuidadoso para realçar sua beleza com sofisticação e qualidade.",
-  },
-  {
-    icon: "▣",
-    title: "Ambiente Sofisticado",
-    text: "Um espaço elegante, acolhedor e preparado para tornar sua experiência especial.",
-  },
-  {
-    icon: "✓",
-    title: "Sempre Com Você",
-    text: "Atendimento próximo, humano e pensado para cada cliente se sentir única.",
-  },
-];
+// Ícones são do visual (template); títulos e textos vêm de src/data/textos
+const icones = ["✧", "❀", "♙", "▣", "✓"];
+const reasons = textosInicio.porQueEscolher.motivos.map((motivo, indice) => ({
+  icon: icones[indice],
+  title: motivo.titulo,
+  text: motivo.texto,
+}));
 ---
 
 <section
@@ -37,18 +18,18 @@ const reasons = [
 >
   <div class={`${ui.container} text-center`}>
     <span class={ui.eyebrow}>
-      Por que escolher
+      {textosInicio.porQueEscolher.rotulo}
     </span>
 
     <h2
       id="why-choose-title"
       class={`${ui.title} mt-4 mb-4 text-white`}
     >
-      {config.nome}
+      {textosInicio.porQueEscolher.titulo}
     </h2>
 
     <p class={`${ui.paragraph} mx-auto mb-16 max-w-2xl`}>
-      Entenda por que somos a escolha de quem busca sofisticação, cuidado e beleza com propósito.
+      {textosInicio.porQueEscolher.texto}
     </p>
 
     <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-5">
@@ -81,13 +62,13 @@ const reasons = [
     </div>
 
     <a
-      href={config.whatsapp("Olá! Gostaria de agendar um horário.")}
+      href={config.whatsapp(mensagensWhatsApp.padrao)}
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Agendar pelo WhatsApp (abre em nova aba)"
       class={`${ui.buttonPrimary} mt-16`}
     >
-      Agende sua experiência exclusiva
+      {acoes.agendeExperienciaExclusiva}
     </a>
   </div>
 </section>

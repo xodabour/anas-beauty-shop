@@ -1,32 +1,16 @@
 ---
 import { Image } from "astro:assets";
 
-import { imagens } from "../data/imagens";
-import { ui } from "../data/ui";
 
-const team = [
-  {
-    name: "Jeise Schroeder",
-    role: "Especialista em Cabelos",
-    image: imagens.jeise,
-    text:
-      "Especialista em cabelos, cortes, escovas, colorações e tratamentos capilares. Seu compromisso é valorizar a beleza de cada cliente com técnica, cuidado e um atendimento personalizado.",
-  },
-  {
-    name: "Adriana Borille",
-    role: "Especialista em Maquiagem",
-    image: imagens.adriana,
-    text:
-      "Especialista em maquiagem social e produções para ocasiões especiais, Adriana transforma cada detalhe em uma experiência de beleza e autoestima. Seu olhar atento, técnica refinada e paixão pelo que faz garantem resultados que valorizam a personalidade e a elegância de cada cliente.",
-  },
-  {
-    name: "Gleice Pessoa",
-    role: "Especialista em Unhas",
-    image: imagens.gleice,
-    text:
-      "Especialista em manicure e cuidados das unhas, Gleice une técnica, delicadeza e atenção aos detalhes para proporcionar unhas impecáveis e elegantes. Seu compromisso é oferecer uma experiência de cuidado e bem-estar, valorizando a beleza e a autoestima de cada cliente.",
-  },
-];
+import { ui } from "../data/ui";
+import { textosInicio } from "../data/textos";
+
+const team = textosInicio.equipe.pessoas.map((pessoa) => ({
+  name: pessoa.nome,
+  role: pessoa.cargo,
+  image: pessoa.foto,
+  text: pessoa.texto,
+}));
 ---
 
 <section
@@ -36,19 +20,18 @@ const team = [
 >
   <div class={`${ui.container} text-center`}>
     <span class={ui.eyebrow}>
-      Nossa Equipe
+      {textosInicio.equipe.rotulo}
     </span>
 
     <h2
       id="team-title"
       class={`${ui.title} mt-4 mb-4 text-white`}
     >
-      Conheça nossas especialistas
+      {textosInicio.equipe.titulo}
     </h2>
 
     <p class={`${ui.paragraph} mx-auto mb-16 max-w-2xl`}>
-      Profissionais que unem técnica, cuidado e paixão por realçar a beleza de
-      cada cliente.
+      {textosInicio.equipe.texto}
     </p>
 
     <div class="grid gap-10 md:grid-cols-3">

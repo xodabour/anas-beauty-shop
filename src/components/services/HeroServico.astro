@@ -5,6 +5,7 @@ import { textoAlternativo } from "../../data/imagens";
 import type { HeroServicoData } from "../../types/componentes";
 import { ui } from "../../data/ui";
 import { caminhoCategoria } from "../../data/servicos";
+import { acoes, textosSecoesServico } from "../../data/textos";
 
 interface Props {
   servico: HeroServicoData;
@@ -74,7 +75,7 @@ const categoriaHref = servico.categoria
         servico.preco && (
           <div class="mb-8 inline-block rounded-2xl border border-yellow-500/20 bg-[#111111] px-6 py-4">
             <span class="mb-1 block text-sm text-gray-400">
-              Valor
+              {textosSecoesServico.rotuloValor}
             </span>
 
             <strong class="text-2xl text-yellow-400">
@@ -92,7 +93,7 @@ const categoriaHref = servico.categoria
           aria-label="Agendar pelo WhatsApp (abre em nova aba)"
           class={ui.buttonPrimary}
         >
-          Agendar pelo WhatsApp
+          {acoes.agendar}
         </a>
       </div>
     </div>

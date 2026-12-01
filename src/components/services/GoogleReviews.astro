@@ -1,21 +1,22 @@
 ---
 import GoogleReviewsWidget from "../GoogleReviewsWidget.astro";
 import { ui } from "../../data/ui";
+import { textosSecoesServico } from "../../data/textos";
 ---
 
 <section class={`bg-[#111111] text-white ${ui.section}`}>
   <div class="max-w-6xl mx-auto text-center">
 
     <span class="text-yellow-500 uppercase tracking-[0.35em] text-sm">
-      Avaliações
+      {textosSecoesServico.avaliacoes.rotulo}
     </span>
 
     <h2 class="font-luxury text-4xl md:text-5xl font-semibold mt-4 mb-6">
-      O que nossas clientes dizem
+      {textosSecoesServico.avaliacoes.titulo}
     </h2>
 
     <p class="text-gray-300 max-w-3xl mx-auto text-lg mb-12">
-      Avaliações reais de clientes no Google.
+      {textosSecoesServico.avaliacoes.texto}
     </p>
 
     <div class="bg-black rounded-3xl border border-yellow-500/20 p-4 md:p-8">

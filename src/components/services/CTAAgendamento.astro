@@ -1,6 +1,7 @@
 ---
 import type { CTAAgendamentoData } from "../../types/componentes";
 import { ui } from "../../data/ui";
+import { acoes, textosSecoesServico } from "../../data/textos";
 
 interface Props {
   servico: CTAAgendamentoData;
@@ -17,18 +18,15 @@ const { servico } = Astro.props as Props;
 
   <div class={`${ui.containerSmall} relative text-center`}>
     <span class="text-sm font-semibold uppercase tracking-[0.35em] text-black/70">
-      Agendamento
+      {textosSecoesServico.chamada.rotulo}
     </span>
 
     <h2 class="mt-5 font-luxury text-4xl font-semibold text-black md:text-6xl">
-      Pronta para transformar sua beleza?
+      {textosSecoesServico.chamada.titulo}
     </h2>
 
     <p class="mx-auto mt-8 max-w-3xl text-lg leading-relaxed text-black/80 md:text-xl">
-      Nossa equipe está pronta para receber você em um ambiente sofisticado,
-      acolhedor e pensado para proporcionar uma experiência única.
-      Agende seu horário e descubra por que tantas clientes escolhem
-      o Ana's Beauty Shop.
+      {textosSecoesServico.chamada.texto}
     </p>
 
     <div class="mt-12 flex flex-col justify-center gap-5 sm:flex-row">
@@ -39,14 +37,14 @@ const { servico } = Astro.props as Props;
         aria-label="Agendar pelo WhatsApp (abre em nova aba)"
         class="rounded-full bg-black px-10 py-5 text-lg font-semibold text-white shadow-2xl transition-all duration-300 hover:scale-105"
       >
-        Agendar pelo WhatsApp
+        {acoes.agendar}
       </a>
 
       <a
         href="/#contato"
         class="rounded-full border-2 border-black px-10 py-5 text-lg font-semibold text-black transition-all duration-300 hover:bg-black hover:text-white"
       >
-        Ver localização
+        {acoes.verLocalizacao}
       </a>
     </div>
   </div>

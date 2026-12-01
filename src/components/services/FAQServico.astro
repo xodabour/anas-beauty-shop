@@ -1,6 +1,7 @@
 ---
 import type { FAQServicoData } from "../../types/componentes";
 import { ui } from "../../data/ui";
+import { textosSecoesServico } from "../../data/textos";
 
 interface Props {
   servico: FAQServicoData;
@@ -14,16 +15,15 @@ const { servico } = Astro.props as Props;
   <div class={ui.containerSmall}>
     <div class={ui.sectionHeader}>
       <span class={ui.eyebrow}>
-        Perguntas Frequentes
+        {textosSecoesServico.perguntas.rotulo}
       </span>
 
       <h2 class={`${ui.title} mt-4`}>
-        Tire suas dúvidas
+        {textosSecoesServico.perguntas.titulo}
       </h2>
 
       <p class={`${ui.paragraph} mx-auto mt-6 max-w-3xl`}>
-        Separamos algumas respostas para as dúvidas mais comuns sobre nossos
-        serviços.
+        {textosSecoesServico.perguntas.texto}
       </p>
     </div>
 

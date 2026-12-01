@@ -3,6 +3,7 @@ import Logo from "./Logo.astro";
 
 import { config } from "../data/config";
 import { ui } from "../data/ui";
+import { acoes, mensagensWhatsApp, rodape } from "../data/textos";
 ---
 
 <footer
@@ -15,14 +16,13 @@ import { ui } from "../data/ui";
         <Logo altura={64} class="mb-6 h-16" />
 
         <p class={ui.paragraph}>
-          Um espaço criado para valorizar sua beleza, autoestima e bem-estar,
-          oferecendo uma experiência acolhedora, sofisticada e pensada em cada detalhe.
+          {rodape.sobre}
         </p>
       </div>
 
       <div>
         <h2 class="text-xl font-bold text-yellow-500 mb-6">
-          Navegação
+          {rodape.tituloNavegacao}
         </h2>
 
         <ul class="text-gray-300 [&_a]:inline-flex [&_a]:min-h-11 [&_a]:min-w-11 [&_a]:items-center">
@@ -35,7 +35,7 @@ import { ui } from "../data/ui";
 
       <div>
         <h2 class="text-xl font-bold text-yellow-500 mb-6">
-          Contato
+          {rodape.tituloContato}
         </h2>
 
         <ul class="space-y-1 text-gray-300 [&_a]:inline-flex [&_a]:min-h-11 [&_a]:min-w-11 [&_a]:items-center [&_a]:gap-3">
@@ -78,30 +78,28 @@ import { ui } from "../data/ui";
 
       <div>
         <h2 class="text-xl font-bold text-yellow-500 mb-6">
-          Horário de Atendimento
+          {rodape.tituloHorario}
         </h2>
 
         <ul class="space-y-3 text-gray-300 mb-8">
           <li>{config.horario.semana}</li>
           <li>{config.horario.sabado}</li>
-          <li>Domingo: Fechado</li>
+          <li>{rodape.domingo}</li>
         </ul>
 
         <a
-          href={config.whatsapp(
-            "Olá! 😊 Encontrei o site da Ana's Beauty Shop e gostaria de agendar um horário."
-          )}
+          href={config.whatsapp(mensagensWhatsApp.siteRodape)}
           target="_blank"
           rel="noopener noreferrer"
           class={ui.buttonPrimary}
         >
-          Agendar pelo WhatsApp
+          {acoes.agendar}
         </a>
       </div>
     </div>
 
     <div class="border-t border-yellow-500/20 mt-14 pt-8 text-center text-gray-400">
-      © 2026 {config.nome} • Todos os direitos reservados
+      {rodape.direitos}
     </div>
   </div>
 </footer>

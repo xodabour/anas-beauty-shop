@@ -3,6 +3,7 @@ import { config } from "../data/config";
 import { imagens, textoAlternativo } from "../data/imagens";
 import { getHeroImageSources } from "../data/hero-image";
 import { ui } from "../data/ui";
+import { acoes, mensagensWhatsApp, textosInicio } from "../data/textos";
 
 const heroImage = await getHeroImageSources();
 ---
@@ -47,29 +48,28 @@ const heroImage = await getHeroImageSources();
           {config.nome}
         </span>
         <span class="text-sm font-normal text-gray-300">
-          Salão de beleza em {config.cidade}
+          {textosInicio.topo.subtitulo}
         </span>
       </h1>
 
       <p
         class="mt-5 mb-6 font-luxury text-4xl font-semibold leading-tight text-white"
       >
-        Sua beleza merece a melhor das experiências
+        {textosInicio.topo.tituloCelular}
       </p>
 
       <p class={`${ui.paragraph} mb-8`}>
-        Cada detalhe é pensado para realçar sua essência com sofisticação,
-        cuidado e elegância.
+        {textosInicio.topo.textoCelular}
       </p>
 
       <a
-        href={config.whatsapp("Olá! Gostaria de agendar um horário.")}
+        href={config.whatsapp(mensagensWhatsApp.padrao)}
         target="_blank"
         rel="noopener noreferrer"
         aria-label="Agendar pelo WhatsApp (abre em nova aba)"
         class="inline-block w-full rounded-full bg-yellow-500 px-8 py-4 font-bold uppercase text-black shadow-xl shadow-yellow-500/25"
       >
-        Agende sua experiência
+        {acoes.agendeExperiencia}
       </a>
     </div>
   </div>
@@ -85,30 +85,29 @@ const heroImage = await getHeroImageSources();
           {config.nome}
         </span>
         <span class="text-base font-normal text-gray-300">
-          Salão de beleza em {config.cidade}
+          {textosInicio.topo.subtitulo}
         </span>
       </h1>
 
       <p
         class="mt-6 max-w-4xl font-luxury text-5xl font-semibold leading-[1.1] text-white md:text-6xl lg:text-7xl"
       >
-        Sua beleza merece uma experiência inesquecível.
+        {textosInicio.topo.tituloComputador}
       </p>
 
       <p class={`${ui.paragraph} mt-8 mb-12 max-w-2xl md:text-xl`}>
-        Sofisticação, elegância e bem-estar em um ambiente pensado para você em
-        {config.cidade}.
+        {textosInicio.topo.textoComputador}
       </p>
 
       <div class="flex flex-col gap-5 sm:flex-row">
         <a
-          href={config.whatsapp("Olá! Gostaria de agendar um horário.")}
+          href={config.whatsapp(mensagensWhatsApp.padrao)}
           target="_blank"
           rel="noopener noreferrer"
           aria-label="Agendar pelo WhatsApp (abre em nova aba)"
           class={ui.buttonPrimary}
         >
-          Agendar pelo WhatsApp
+          {acoes.agendar}
         </a>
 
         <a
@@ -116,7 +115,7 @@ const heroImage = await getHeroImageSources();
           aria-label="Conheça nossos serviços"
           class="rounded-full border border-yellow-500 px-10 py-4 text-center font-semibold text-yellow-400 transition-all duration-300 hover:scale-105 hover:bg-yellow-500 hover:text-black"
         >
-          Conheça nossos serviços
+          {acoes.conhecaServicos}
         </a>
       </div>
     </div>

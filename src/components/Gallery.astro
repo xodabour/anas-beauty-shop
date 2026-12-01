@@ -2,35 +2,11 @@
 import { Image } from "astro:assets";
 
 import { config } from "../data/config";
-import { imagens, textoAlternativo } from "../data/imagens";
+import { textoAlternativo } from "../data/imagens";
 import { ui } from "../data/ui";
+import { textosInicio } from "../data/textos";
 
-const photos = [
-  {
-    src: imagens.gallery01,
-    type: "unhas",
-  },
-  {
-    src: imagens.gallery02,
-    type: "unhas",
-  },
-  {
-    src: imagens.gallery03,
-    type: "unhas",
-  },
-  {
-    src: imagens.gallery04,
-    type: "cabelo",
-  },
-  {
-    src: imagens.gallery05,
-    type: "cabelo",
-  },
-  {
-    src: imagens.gallery06,
-    type: "cabelo",
-  },
-];
+const photos = textosInicio.galeria.fotos.map((item) => ({ src: item.foto, type: item.tipo }));
 ---
 
 <section
@@ -40,14 +16,14 @@ const photos = [
   <div class={ui.container}>
     <div class={ui.sectionHeader}>
       <span class={ui.eyebrowSmall}>
-        Nossa Galeria
+        {textosInicio.galeria.rotulo}
       </span>
 
       <h2
         id="gallery-title"
         class={`${ui.title} mt-4`}
       >
-        Inspire-se com nossos trabalhos
+        {textosInicio.galeria.titulo}
       </h2>
     </div>
 

@@ -1,6 +1,6 @@
 ---
-import { config } from "../data/config";
 import { ui } from "../data/ui";
+import { textosInicio } from "../data/textos";
 ---
 
 <section
@@ -10,20 +10,18 @@ import { ui } from "../data/ui";
 >
   <div class={`${ui.containerSmall} text-center`}>
     <span class={ui.eyebrowSmall}>
-      Sobre o salão
+      {textosInicio.sobre.rotulo}
     </span>
 
     <h2
       id="sobre-title"
       class={`${ui.title} mt-4 mb-6`}
     >
-      Beleza com elegância e cuidado
+      {textosInicio.sobre.titulo}
     </h2>
 
     <p class={`${ui.paragraph} mx-auto max-w-3xl`}>
-      O {config.nome} é um espaço criado para valorizar sua beleza,
-      autoestima e bem-estar, oferecendo um atendimento acolhedor em
-      {config.cidade} - {config.estado}.
+      {textosInicio.sobre.texto}
     </p>
   </div>
 </section>

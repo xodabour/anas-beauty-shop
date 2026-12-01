@@ -1,6 +1,7 @@
 ---
 import type { BeneficiosServicoData } from "../../types/componentes";
 import { ui } from "../../data/ui";
+import { textosSecoesServico } from "../../data/textos";
 
 interface Props {
   servico: BeneficiosServicoData;
@@ -12,11 +13,11 @@ const { servico } = Astro.props as Props;
 <section class={`bg-black ${ui.section}`}>
   <div class={`${ui.container} text-center`}>
     <span class={ui.eyebrow}>
-      Benefícios
+      {textosSecoesServico.beneficios.rotulo}
     </span>
 
     <h2 class={`${ui.title} mt-4 mb-14`}>
-      Por que escolher este procedimento?
+      {textosSecoesServico.beneficios.titulo}
     </h2>
 
     <div class="grid gap-6 sm:grid-cols-2 lg:grid-cols-5">
