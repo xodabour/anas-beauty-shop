@@ -1,0 +1,68 @@
+/*
+  Template "profissional": fundo claro, marrom e dourado em degradê, títulos com serifa e rodapé escuro.
+  Todo o CSS fica preso à classe .tema-profissional (no <body>), para não mexer nos outros templates.
+  As cores ficam aqui como variáveis e são usadas no Tailwind assim: bg-(--creme), text-(--tinta).
+*/
+/* O Tailwind lê só a pasta deste template (e não a dos outros), para o CSS do site ter só o que este template usa */
+@import "tailwindcss" source(none);
+@source "./";
+
+.tema-profissional {
+  --fundo: #ffffff; /* fundo principal */
+  --creme: #f7f3ee; /* seções alternadas e quadros */
+  --linha: #e8ded2; /* bordas e divisórias */
+  --tinta: #1e1e1e; /* títulos */
+  --texto: #4a4540; /* textos */
+  --marrom: #7a4a1c; /* botões e links */
+  --marrom-medio: #8b5a2b; /* textos de destaque e ícones */
+  --marrom-escuro: #5e3812; /* botão ao passar o mouse */
+  --dourado: #b8894f; /* detalhes */
+  --dourado-claro: #e0cfa8; /* títulos no rodapé escuro */
+  --carvao: #1e1e1e; /* rodapé e faixa de promoção */
+
+  background-color: var(--fundo);
+  color: var(--texto);
+  font-family: "Open Sans", system-ui, sans-serif;
+  font-size: 1.0625rem;
+  -webkit-font-smoothing: antialiased;
+}
+
+.tema-profissional h1,
+.tema-profissional h2,
+.tema-profissional h3,
+.tema-profissional .fonte-titulo {
+  font-family: "Lora", Georgia, serif;
+  font-weight: 500;
+  color: var(--tinta);
+}
+
+/* Degradê marrom → dourado → marrom dos botões (o meio foi escurecido para a letra branca ficar legível) */
+.tema-profissional .degrade-ouro {
+  background-image: linear-gradient(100deg, #6f4318 0%, #9a6a36 50%, #6f4318 100%);
+}
+
+/* Degradê das faixas cheias (equipe) */
+.tema-profissional .degrade-faixa {
+  background-image: linear-gradient(165deg, #6f4318 0%, #9a6a36 100%);
+}
+
+/* Palavra grande e clarinha atrás dos títulos de seção (só enfeite) */
+.tema-profissional .marca-dagua {
+  font-family: "Lora", Georgia, serif;
+  font-weight: 600;
+  color: rgb(30 30 30 / 0.045);
+  line-height: 1;
+  white-space: nowrap;
+  pointer-events: none;
+  user-select: none;
+}
+
+.tema-profissional .faixa-escura .marca-dagua {
+  color: rgb(255 255 255 / 0.08);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .tema-profissional {
+    scroll-behavior: smooth;
+  }
+}

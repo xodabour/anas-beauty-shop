@@ -1,0 +1,22 @@
+---
+// Trilha visível. Os dados para o Google da trilha ficam em src/seo (compartilhados).
+import type { BreadcrumbItem } from "../../../../types/componentes";
+
+interface Props {
+  itens: BreadcrumbItem[];
+}
+
+const { itens } = Astro.props as Props;
+const anteriores = itens.slice(0, -1);
+const atual = itens[itens.length - 1];
+---
+
+<nav class="flex flex-wrap items-center justify-center gap-x-1.5 text-sm text-(--texto) md:justify-start" aria-label="Breadcrumb">
+  {anteriores.map((item) => (
+    <>
+      <a href={item.caminho} class="inline-flex min-h-11 items-center transition hover:text-(--marrom)">{item.nome}</a>
+      <span class="text-(--dourado)" aria-hidden="true">·</span>
+    </>
+  ))}
+  <span class="font-semibold text-(--tinta)" aria-current="page">{atual.nome}</span>
+</nav>

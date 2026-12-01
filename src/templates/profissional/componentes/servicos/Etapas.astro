@@ -1,0 +1,32 @@
+---
+// "Como funciona": etapas ligadas por um filete dourado vertical (horizontal no computador)
+import Titulo from "../Titulo.astro";
+import { ui } from "../../ui";
+import type { ServicoCategoria } from "../../../../types/servico";
+import { textosSecoesServico } from "../../../../data/textos";
+
+interface Props {
+  servico: Pick<ServicoCategoria, "etapas">;
+}
+
+const { servico } = Astro.props as Props;
+const t = textosSecoesServico.comoFunciona;
+---
+
+<section class={`${ui.fundo} ${ui.section} overflow-hidden`}>
+  <div class={ui.container}>
+    <Titulo rotulo={t.rotulo} titulo={t.titulo} texto={t.texto} />
+
+    <ol class="relative ml-5 border-l border-(--dourado)/40 md:ml-0 md:grid md:grid-cols-4 md:gap-8 md:border-t md:border-l-0">
+      {servico.etapas.map((item) => (
+        <li class="relative pb-9 pl-8 last:pb-0 md:pt-8 md:pb-0 md:pl-0">
+          <span class="fonte-titulo absolute top-0 -left-5 flex h-10 w-10 items-center justify-center rounded-full degrade-ouro text-lg !text-white md:-top-5 md:left-0">
+            {item.numero}
+          </span>
+          <h3 class="pt-1.5 text-[1.4rem] leading-tight text-(--tinta) md:pt-4">{item.titulo}</h3>
+          <p class={`${ui.paragraph} mt-2`}>{item.texto}</p>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>

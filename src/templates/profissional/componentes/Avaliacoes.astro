@@ -1,0 +1,23 @@
+---
+// Avaliações do Google (home e páginas de serviço)
+import AvaliacoesGoogle from "./AvaliacoesGoogle.astro";
+import Titulo from "./Titulo.astro";
+import { ui } from "../ui";
+
+interface Props {
+  rotulo: string;
+  titulo: string;
+  texto: string;
+}
+
+const { rotulo, titulo, texto } = Astro.props as Props;
+---
+
+<section class={`${ui.fundo} ${ui.section} overflow-hidden`}>
+  <div class={ui.containerMedium}>
+    <Titulo rotulo={rotulo} titulo={titulo} texto={texto} />
+    <div class={`${ui.card} p-3 md:p-6`}>
+      <AvaliacoesGoogle />
+    </div>
+  </div>
+</section>

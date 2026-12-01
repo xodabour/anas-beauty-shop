@@ -1,0 +1,22 @@
+---
+// Ícones de traço usados nos cartões "por que nos escolher" e "diferenciais"
+interface Props {
+  nome: "brilho" | "flor" | "pessoa" | "poltrona" | "relogio" | "check";
+  class?: string;
+}
+
+const { nome, class: classe = "h-12 w-12" } = Astro.props as Props;
+
+const desenhos: Record<Props["nome"], string> = {
+  brilho: "M12 3c.6 4.4 2.6 6.4 7 7-4.4.6-6.4 2.6-7 7-.6-4.4-2.6-6.4-7-7 4.4-.6 6.4-2.6 7-7Z M19 2v4 M17 4h4",
+  flor: "M12 9.5a2.5 2.5 0 1 1 0 5 2.5 2.5 0 0 1 0-5Z M12 9.5C10 6 10.5 3.5 12 3.5s2 2.5 0 6Z M14.5 12c3.5-2 6-1.5 6 0s-2.5 2-6 0Z M12 14.5c2 3.5 1.5 6 0 6s-2-2.5 0-6Z M9.5 12c-3.5 2-6 1.5-6 0s2.5-2 6 0Z",
+  pessoa: "M10 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8Z M3 21a7 7 0 0 1 11-5.7 M15.5 18.5l2 2 4-4",
+  poltrona: "M6 11V8a3 3 0 0 1 3-3h6a3 3 0 0 1 3 3v3 M4 11a2 2 0 0 1 2 2v2h12v-2a2 2 0 1 1 2 2v3H4v-3a2 2 0 0 1 0-4Z M6 18v2 M18 18v2",
+  relogio: "M12 21a8 8 0 1 0 0-16 8 8 0 0 0 0 16Z M9 13l2 2 4-4 M5 3 2 6 M19 3l3 3",
+  check: "M5 12.5l4.5 4.5L19 7.5",
+};
+---
+
+<svg viewBox="0 0 24 24" class={`text-(--marrom-medio) ${classe}`} fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  <path d={desenhos[nome]} />
+</svg>

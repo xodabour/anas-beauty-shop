@@ -1,0 +1,46 @@
+---
+// Página /servicos/ no template profissional: título e cartões com foto de todos os serviços
+import { Image } from "astro:assets";
+
+import Titulo from "../componentes/Titulo.astro";
+import { textoAlternativo } from "../../../data/imagens";
+import { listaServicos } from "../../../data/servicos";
+import { acoes, textosPaginaServicos } from "../../../data/textos";
+import { ui } from "../ui";
+---
+
+<main>
+  <section class="overflow-hidden bg-(--creme) px-6 pt-10 pb-12 md:pt-16 md:pb-16">
+    <div class={ui.containerSmall}>
+      <Titulo nivel="h1" rotulo={textosPaginaServicos.titulo} titulo={textosPaginaServicos.titulo} texto={textosPaginaServicos.texto} class="!mb-0 pt-6" />
+    </div>
+  </section>
+
+  <section class={`${ui.fundo} ${ui.section}`}>
+    <ul class={`${ui.container} grid gap-10 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8`}>
+      {listaServicos.map((servico) => (
+        <li>
+          <a href={`/servicos/${servico.slug}/`} class={`group block rounded-2xl text-center ${ui.foco}`}>
+            <div class="overflow-hidden rounded-2xl">
+              <Image
+                src={servico.imagemDestaque}
+                alt={textoAlternativo(servico.imagemDestaque, servico.nome)}
+                class="aspect-square w-full object-cover transition duration-700 group-hover:scale-105"
+                widths={[360, 540, 720]}
+                sizes="(max-width: 640px) calc(100vw - 3rem), (max-width: 1024px) 45vw, 30vw"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <h2 class="mt-4 text-[1.7rem]">{servico.nome}</h2>
+            <p class={`${ui.paragraph} mx-auto mt-1 max-w-sm`}>{servico.subtitulo}</p>
+            <span class="mt-2 inline-flex min-h-11 items-center gap-1.5 font-semibold text-(--marrom)">
+              {acoes.saibaMais}
+              <span class="transition-transform group-hover:translate-x-1" aria-hidden="true">→</span>
+            </span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+</main>

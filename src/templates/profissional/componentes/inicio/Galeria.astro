@@ -1,0 +1,32 @@
+---
+// Galeria: grade de fotos com cantos arredondados
+import { Image } from "astro:assets";
+
+import Titulo from "../Titulo.astro";
+import { config } from "../../../../data/config";
+import { textoAlternativo } from "../../../../data/imagens";
+import { ui } from "../../ui";
+import { textosInicio } from "../../../../data/textos";
+---
+
+<section class={`${ui.fundoAlt} ${ui.section} overflow-hidden`} aria-labelledby="galeria-titulo">
+  <div class={ui.container}>
+    <Titulo id="galeria-titulo" rotulo={textosInicio.galeria.rotulo} titulo={textosInicio.galeria.titulo} />
+
+    <div class="grid grid-cols-2 gap-3 md:grid-cols-3 md:gap-5">
+      {textosInicio.galeria.fotos.map((item) => (
+        <figure class="overflow-hidden rounded-2xl bg-(--linha)">
+          <Image
+            src={item.foto}
+            alt={textoAlternativo(item.foto, `Trabalho realizado no ${config.nome}`)}
+            class={`aspect-[4/5] w-full object-cover ${item.tipo === "cabelo" ? "object-top" : ""}`}
+            widths={[240, 360, 480, 640]}
+            sizes="(max-width: 768px) 46vw, 30vw"
+            loading="lazy"
+            decoding="async"
+          />
+        </figure>
+      ))}
+    </div>
+  </div>
+</section>

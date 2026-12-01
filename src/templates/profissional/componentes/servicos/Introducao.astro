@@ -1,0 +1,48 @@
+---
+// Sobre o procedimento: título, parágrafos e foto (escondida quando é a mesma do topo)
+import { Image } from "astro:assets";
+
+import Titulo from "../Titulo.astro";
+import { textoAlternativo } from "../../../../data/imagens";
+import type { IntroducaoServicoData } from "../../../../types/componentes";
+import { ui } from "../../ui";
+import { textosSecoesServico } from "../../../../data/textos";
+
+interface Props {
+  servico: IntroducaoServicoData;
+  // Esconde a foto quando ela é a mesma do topo da página
+  mostrarFoto?: boolean;
+}
+
+const { servico, mostrarFoto = true } = Astro.props as Props;
+const classeFoto = "aspect-[4/5] w-full object-cover";
+---
+
+<section class={`${ui.fundo} ${ui.section} overflow-hidden`}>
+  <div class={`${ui.containerMedium} grid items-center gap-10 md:gap-16 ${mostrarFoto ? "md:grid-cols-[1fr_0.8fr]" : ""}`}>
+    <div>
+      <Titulo rotulo={textosSecoesServico.introducao.rotulo} titulo={textosSecoesServico.introducao.titulo(servico.nome)} class="!mb-6" />
+      <div class="mx-auto max-w-2xl space-y-5">
+        {servico.introducao.map((paragrafo) => <p class={ui.paragraph}>{paragrafo}</p>)}
+      </div>
+    </div>
+
+    {mostrarFoto && (
+      <div class="overflow-hidden rounded-2xl">
+        {typeof servico.imagemDestaque === "string" ? (
+          <img src={servico.imagemDestaque} alt={textoAlternativo(servico.imagemDestaque, servico.nome)} class={classeFoto} loading="lazy" decoding="async" />
+        ) : (
+          <Image
+            src={servico.imagemDestaque}
+            alt={textoAlternativo(servico.imagemDestaque, servico.nome)}
+            class={classeFoto}
+            widths={[360, 540, 720, 900]}
+            sizes="(min-width: 768px) 35vw, calc(100vw - 3rem)"
+            loading="lazy"
+            decoding="async"
+          />
+        )}
+      </div>
+    )}
+  </div>
+</section>

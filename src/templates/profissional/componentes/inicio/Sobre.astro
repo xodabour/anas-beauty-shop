@@ -1,0 +1,14 @@
+---
+// Sobre o salão: texto curto centralizado, logo depois do topo
+import Titulo from "../Titulo.astro";
+import { ui } from "../../ui";
+import { textosInicio } from "../../../../data/textos";
+
+const t = textosInicio.sobre;
+---
+
+<section id="sobre" class={`${ui.fundo} px-6 pt-16 pb-4 md:pt-24 overflow-hidden`} aria-labelledby="sobre-titulo">
+  <div class={ui.containerSmall}>
+    <Titulo id="sobre-titulo" rotulo={t.rotulo} titulo={t.titulo} texto={t.texto} class="!mb-0" />
+  </div>
+</section>

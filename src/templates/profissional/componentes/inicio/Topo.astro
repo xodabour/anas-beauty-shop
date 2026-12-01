@@ -1,0 +1,64 @@
+---
+// Topo da home: foto grande da equipe (largura toda no celular) que se dissolve no fundo creme,
+// e logo abaixo o título, o texto e o botão de agendar
+import { getImage } from "astro:assets";
+
+import { config } from "../../../../data/config";
+import { imagens, textoAlternativo } from "../../../../data/imagens";
+import { ui } from "../../ui";
+import { acoes, mensagensWhatsApp, textosInicio } from "../../../../data/textos";
+import { larguraFotoTopo, tamanhosFotoTopo } from "../../foto-topo";
+
+const fotos = await Promise.all(larguraFotoTopo.map((width) => getImage({ src: imagens.hero, width, format: "webp" })));
+const srcset = fotos.map((foto, i) => `${foto.src} ${larguraFotoTopo[i]}w`).join(", ");
+---
+
+<section id="inicio" class="relative -mt-20 bg-(--creme) md:-mt-24">
+  <div class="md:grid md:min-h-[44rem] md:grid-cols-2">
+    <div class="relative md:order-2">
+      <img
+        src={fotos[fotos.length - 1].src}
+        srcset={srcset}
+        sizes={tamanhosFotoTopo}
+        alt={textoAlternativo(imagens.hero, `Equipe ${config.nome}`)}
+        width={imagens.hero.width}
+        height={imagens.hero.height}
+        class="h-[30rem] w-full object-cover object-[50%_22%] md:absolute md:inset-0 md:h-full"
+        loading="eager"
+        decoding="async"
+        fetchpriority="high"
+      />
+      <!-- A foto se dissolve no creme embaixo (celular) ou à esquerda (computador) -->
+      <div class="absolute inset-x-0 bottom-0 h-40 bg-gradient-to-t from-(--creme) via-(--creme)/70 to-transparent md:inset-y-0 md:right-auto md:h-auto md:w-40 md:bg-gradient-to-r"></div>
+    </div>
+
+    <div class={`relative -mt-14 px-6 pb-14 text-center md:mt-0 md:flex md:flex-col md:justify-center md:px-12 md:pt-32 md:text-left lg:px-20`}>
+      <h1 class="flex flex-col gap-1 !font-[inherit]">
+        <span class="text-sm font-bold tracking-[0.18em] text-(--marrom-medio) uppercase">{config.nome}</span>
+        <span class="text-[0.95rem] font-normal text-(--texto)">{textosInicio.topo.subtitulo}</span>
+      </h1>
+
+      <p class={`fonte-titulo ${ui.titleHero} mt-4`}>
+        <span class="md:hidden">{textosInicio.topo.tituloCelular}</span>
+        <span class="hidden md:inline">{textosInicio.topo.tituloComputador}</span>
+      </p>
+
+      <p class={`${ui.paragraph} mx-auto mt-4 max-w-md md:mx-0 md:max-w-lg`}>
+        <span class="md:hidden">{textosInicio.topo.textoCelular}</span>
+        <span class="hidden md:inline">{textosInicio.topo.textoComputador}</span>
+      </p>
+
+      <div class="mt-8">
+        <a
+          href={config.whatsapp(mensagensWhatsApp.padrao)}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Agendar pelo WhatsApp (abre em nova aba)"
+          class={ui.buttonPrimary}
+        >
+          {acoes.agendeExperiencia}
+        </a>
+      </div>
+    </div>
+  </div>
+</section>

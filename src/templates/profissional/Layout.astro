@@ -1,0 +1,10 @@
+---
+// Moldura de todas as páginas no template profissional: faixa de promoção, topo, conteúdo, rodapé e barra de agendamento
+import "./estilos.css";
+
+import Promocao from "./componentes/Promocao.astro";
+import Header from "./componentes/Header.astro";
+import Footer from "./componentes/Footer.astro";
+import BarraAgendar from "./componentes/BarraAgendar.astro";
+---
+<Promocao /> <Header /> <slot /> <Footer /> <BarraAgendar />

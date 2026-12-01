@@ -1,0 +1,42 @@
+---
+// Serviços da home: cartões com foto grande, nome e descrição curta (uma coluna no celular)
+import { Image } from "astro:assets";
+
+import Titulo from "../Titulo.astro";
+import { textoAlternativo } from "../../../../data/imagens";
+import { listaServicosDestaque } from "../../../../data/servicos";
+import { ui } from "../../ui";
+import { acoes, textosInicio } from "../../../../data/textos";
+---
+
+<section id="servicos" class={`${ui.fundo} ${ui.section} overflow-hidden`} aria-labelledby="servicos-titulo">
+  <div class={ui.container}>
+    <Titulo id="servicos-titulo" rotulo={textosInicio.servicos.rotulo} titulo={textosInicio.servicos.titulo} texto={textosInicio.servicos.texto} />
+
+    <ul class="grid gap-10 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8">
+      {listaServicosDestaque.map((servico) => (
+        <li>
+          <a href={`/servicos/${servico.slug}/`} class={`group block text-center ${ui.foco} rounded-2xl`} aria-label={`Conheça o serviço de ${servico.nome}`}>
+            <div class="overflow-hidden rounded-2xl">
+              <Image
+                src={servico.imagemHome}
+                alt={textoAlternativo(servico.imagemHome, servico.nome)}
+                class="aspect-square w-full object-cover transition duration-700 group-hover:scale-105"
+                widths={[360, 540, 720]}
+                sizes="(max-width: 640px) calc(100vw - 3rem), (max-width: 1024px) 45vw, 30vw"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <h3 class="mt-4 text-[1.6rem]">{servico.nome}</h3>
+            <p class={`${ui.paragraph} mx-auto mt-1 max-w-sm`}>{servico.resumoHome}</p>
+            <span class="mt-2 inline-flex min-h-11 items-center gap-1.5 font-semibold text-(--marrom)">
+              {acoes.saibaMais}
+              <span class="transition-transform group-hover:translate-x-1" aria-hidden="true">→</span>
+            </span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</section>
