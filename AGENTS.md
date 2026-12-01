@@ -104,7 +104,7 @@ src/
 
 - **Trocar o template:** mudar o nome da pasta no import de `src/templates/ativo.ts`. Só o template ativo entra no site (CSS, fontes e imagens dos outros não são carregados).
 - **Criar um template:** criar `src/templates/<nome>/` com um `index.ts` (tipado como `Template`) que cumpra o contrato de `src/types/template.ts` (Cabecalho, Layout, as 5 páginas, ícones e cor do navegador) e acrescentar o nome na lista de `src/templates/index.ts`. O `npm run check` acusa peças faltando ou com dados errados.
-- **Ícones:** cada template diz quais arquivos de favicon usa (o clássico usa os de `public/`, o delicado os de `public/delicado/`).
+- **Ícones:** cada template diz quais arquivos de favicon usa (o clássico usa os de `public/`, o delicado os de `public/delicado/`, o profissional os de `public/profissional/`).
 - **CSS do template:** o do delicado fica preso à classe `.tema-delicado` do `<body>` (o do profissional, à `.tema-profissional`); as cores são variáveis (`bg-(--porcelana)`, `text-(--cacau)`).
 - **Tailwind por template:** cada `estilos.css` começa com `@import "tailwindcss" source(none);` e `@source "./";`, para o Tailwind ler só a pasta do próprio template. Sem isso, as classes dos outros templates entram no CSS do site.
 - **Faixa de promoção** (só no profissional): texto e liga/desliga em `src/data/promocao.ts`.

@@ -11,13 +11,14 @@ import NaoEncontrada from "./paginas/NaoEncontrada.astro";
 
 const profissional: Template = {
   classeCorpo: "tema-profissional",
-  // Por enquanto os mesmos ícones do clássico
+  // "A" cursivo da logo nova, dourado sobre fundo escuro (public/profissional):
+  // traço reforçado na aba (16/32/48), traço original no iPhone e Android
   icones: {
-    ico: "/favicon.ico",
-    svg: "/favicon.svg",
-    apple: "/apple-touch-icon.png",
-    android192: "/icon-192.png",
-    android512: "/icon-512.png",
+    ico: "/profissional/favicon.ico",
+    svg: "/profissional/favicon.svg",
+    apple: "/profissional/apple-touch-icon.png",
+    android192: "/profissional/icon-192.png",
+    android512: "/profissional/icon-512.png",
   },
   corTema: "#1E1E1E",
   Cabecalho,
