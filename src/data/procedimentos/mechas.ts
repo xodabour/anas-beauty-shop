@@ -64,7 +64,7 @@ export const mechas: Procedimento = {
     {
       pergunta: "Preciso fazer tratamento depois das mechas?",
       resposta:
-        "Sim. Hidratação, reconstrução ou cronograma capilar ajudam a manter brilho, força e saúde dos fios após o procedimento."
+        "Sim. A hidratação ajuda a manter brilho, força e saúde dos fios após o procedimento."
     },
     {
       pergunta: "Onde fica o salão?",

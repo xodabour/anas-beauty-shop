@@ -10,7 +10,7 @@ export const cabelo = {
   tituloSeo: "Cabeleireiro em Balneário Camboriú | Ana's Beauty Shop",
 
   descricaoSeo:
-    "Cabeleireiro em Balneário Camboriú. Cortes femininos, escova, coloração, luzes, mechas, morena iluminada, hidratação, reconstrução e tratamentos capilares.",
+    "Cabeleireiro em Balneário Camboriú. Cortes femininos, escova, coloração, luzes, mechas, morena iluminada, hidratação, progressiva e penteados.",
 
   titulo: "Cabeleireiro em Balneário Camboriú",
 
@@ -42,7 +42,7 @@ export const cabelo = {
 
   introducao: [
     "No Ana's Beauty Shop, cada cabelo é tratado de forma única. Nosso atendimento começa com uma escuta cuidadosa para entender seu estilo, sua rotina, o histórico dos fios e o resultado que você deseja alcançar.",
-    "Oferecemos serviços completos para cabelos, incluindo corte feminino, escova, escova modelada, coloração, retoque de raiz, luzes, mechas, morena iluminada, hidratação, reconstrução, cauterização, botox capilar, progressiva, selagem, cronograma capilar, penteados e tratamentos para queda.",
+    "Oferecemos serviços completos para cabelos, incluindo corte feminino, escova, escova modelada, coloração, retoque de raiz, luzes, mechas, morena iluminada, hidratação, progressiva, selagem e penteados.",
     "Tudo é realizado em um ambiente sofisticado e acolhedor, no Centro de Balneário Camboriú, com atenção aos detalhes e foco na beleza saudável dos fios."
   ],
 
@@ -85,34 +85,14 @@ export const cabelo = {
       procedimentoSlug: "hidratacao"
     },
     {
-      titulo: "Reconstrução Capilar",
-      texto: "Reposição de massa e fortalecimento dos fios fragilizados por química, calor ou agressões externas."
-    },
-    {
-      titulo: "Cauterização",
-      texto: "Tratamento para alinhar, fortalecer e melhorar a textura dos fios danificados."
-    },
-    {
-      titulo: "Botox Capilar",
-      texto: "Procedimento para reduzir o frizz, alinhar os fios e proporcionar brilho e maciez."
-    },
-    {
       titulo: "Progressiva e Selagem",
       texto: "Alinhamento dos fios com acabamento elegante, redução de volume e mais praticidade na rotina.",
       procedimentoSlug: "progressiva"
     },
     {
-      titulo: "Cronograma Capilar",
-      texto: "Plano de cuidados personalizado com hidratação, nutrição e reconstrução conforme a necessidade dos fios."
-    },
-    {
       titulo: "Penteados",
       texto: "Produções elegantes para eventos, festas, casamentos e ocasiões especiais.",
       procedimentoSlug: "penteados"
-    },
-    {
-      titulo: "Tratamentos para Queda",
-      texto: "Cuidados voltados ao fortalecimento dos fios e melhora da saúde do couro cabeludo."
     }
   ],
 
@@ -177,7 +157,7 @@ export const cabelo = {
     },
     {
       pergunta: "Como saber qual tratamento meu cabelo precisa?",
-      resposta: "Durante o atendimento, a profissional avalia os fios e indica o procedimento mais adequado, como hidratação, reconstrução, cauterização ou cronograma capilar."
+      resposta: "Durante o atendimento, a profissional avalia os fios e indica o procedimento mais adequado, como a hidratação."
     },
     {
       pergunta: "Vocês fazem penteados para eventos?",
