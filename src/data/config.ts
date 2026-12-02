@@ -2,7 +2,7 @@ export const config = {
   nome: "Ana's Beauty Shop",
 
   descricao:
-    "Ana's Beauty Shop em Balneário Camboriú. Especialistas em cabelos, depilação, maquiagem, saúde capilar, sobrancelhas e unhas.",
+    "Ana's Beauty Shop em Balneário Camboriú. Especialistas em cabelos, depilação, maquiagem, sobrancelhas e unhas.",
 
   cidade: "Balneário Camboriú",
   estado: "SC",

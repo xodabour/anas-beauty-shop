@@ -3,7 +3,6 @@ import { depilacao } from "./depilacao";
 import { unhas } from "./unhas";
 import { maquiagem } from "./maquiagem";
 import { sobrancelhas } from "./sobrancelhas";
-import { saudeCapilar } from "./saude-capilar";
 
 export const servicos = {
   cabelo,
@@ -11,7 +10,6 @@ export const servicos = {
   unhas,
   maquiagem,
   sobrancelhas,
-  saudeCapilar,
 };
 
 export const listaServicos = [
@@ -20,7 +18,6 @@ export const listaServicos = [
   unhas,
   maquiagem,
   sobrancelhas,
-  saudeCapilar,
 ] as const;
 
 // Nome da categoria → caminho da página dela (ex.: "Cabelo" → "/servicos/cabelo/")
@@ -32,7 +29,6 @@ export const listaServicosDestaque = [
   cabelo,
   depilacao,
   maquiagem,
-  saudeCapilar,
   sobrancelhas,
   unhas,
 ] as const;

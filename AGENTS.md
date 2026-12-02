@@ -309,8 +309,6 @@ maquiagem.ts
 sobrancelhas.ts
 
 unhas.ts
-
-saude-capilar.ts
 ```
 
 ---

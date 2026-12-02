@@ -8,7 +8,6 @@ import depilacao from "../assets/images/services/depilacao.jpg";
 import maquiagem from "../assets/images/services/maquiagem.jpg";
 import sobrancelhas from "../assets/images/services/sobrancelhas.jpg";
 import unhas from "../assets/images/services/unhas.jpg";
-import saudeCapilar from "../assets/images/services/saude-capilar.jpg";
 
 import jeise from "../assets/images/team/01.png";
 import adriana from "../assets/images/team/02.png";
@@ -30,7 +29,6 @@ export const imagens = {
   maquiagem,
   sobrancelhas,
   unhas,
-  saudeCapilar,
   
   jeise,
   adriana,
@@ -51,7 +49,6 @@ const textosAlternativos = new Map<ImageMetadata, string>([
   [cabelo, "Profissional secando com escova um cabelo longo e ondulado com mechas"],
   [depilacao, "Profissional de luvas aplicando cera na perna da cliente"],
   [maquiagem, "Maquiadora passando pincel no rosto de uma cliente de cabelo preso"],
-  [saudeCapilar, "Profissional de luvas aplicando tratamento no couro cabeludo da cliente, no lavatório"],
   [sobrancelhas, "Profissional de luvas fazendo o design da sobrancelha com pincel"],
   [unhas, "Manicure de luvas aplicando esmalte nude nas unhas da cliente"],
 
