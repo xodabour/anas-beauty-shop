@@ -33,4 +33,10 @@ export const ui = {
   link: "font-medium text-(--rose) underline decoration-(--ouro)/50 underline-offset-4 transition hover:decoration-(--rose)",
 
   foco: "focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-(--ouro)",
+
+  // Cartões de serviço: 1, 2 ou 3 por linha; a última linha incompleta fica centralizada
+  gradeServicos: "flex flex-wrap justify-center gap-x-4 gap-y-9 md:gap-x-8 md:gap-y-14",
+  itemServico: "w-[calc(50%-0.5rem)] md:w-[calc((100%-4rem)/3)]",
+  gradeRelacionados: "sm:flex-wrap sm:justify-center sm:gap-8",
+  itemRelacionado: "w-[62%] shrink-0 snap-start sm:w-[calc(50%-1rem)] lg:w-[calc((100%-4rem)/3)]",
 } as const;

@@ -22,9 +22,9 @@ const t = textosSecoesServico.relacionados;
   <div class={ui.container}>
     <Titulo rotulo={t.rotulo} titulo={t.titulo} texto={t.texto} />
 
-    <ul class="-mx-6 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-px-6 px-6 pb-4 sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-8 sm:overflow-visible sm:px-0 lg:grid-cols-3">
+    <ul class={`${ui.gradeRelacionados} -mx-6 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-px-6 px-6 pb-4 sm:mx-0 sm:overflow-visible sm:px-0`}>
       {outros.map((servico) => (
-        <li class="w-[62%] shrink-0 snap-start sm:w-auto">
+        <li class={ui.itemRelacionado}>
           <a href={`/servicos/${servico.slug}/`} class={`group block rounded-2xl ${ui.foco}`}>
             <div class="overflow-hidden rounded-2xl bg-(--linha)">
               <Image

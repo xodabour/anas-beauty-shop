@@ -35,11 +35,11 @@ const servicosRelacionados = listaServicos.filter(
     </div>
 
     <!-- Celular: os cartões correm para o lado (o próximo aparece cortado, indicando que dá para deslizar) -->
-    <div class="-mx-6 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-px-6 px-6 pb-4 sm:mx-0 sm:grid sm:grid-cols-2 sm:gap-8 sm:overflow-visible sm:px-0 sm:pb-0 lg:grid-cols-3">
+    <div class={`${ui.gradeRelacionados} -mx-6 flex snap-x snap-mandatory gap-4 overflow-x-auto scroll-px-6 px-6 pb-4 sm:mx-0 sm:overflow-visible sm:px-0 sm:pb-0`}>
       {servicosRelacionados.map((servico) => (
         <a
           href={`/servicos/${servico.slug}/`}
-          class={`${ui.card} group block w-[78%] shrink-0 snap-start overflow-hidden hover:border-yellow-500 transition-all duration-500 sm:w-auto sm:hover:-translate-y-2`}
+          class={`${ui.card} ${ui.itemRelacionado} group block overflow-hidden hover:border-yellow-500 transition-all duration-500 sm:hover:-translate-y-2`}
         >
           <div class="overflow-hidden">
             <Image

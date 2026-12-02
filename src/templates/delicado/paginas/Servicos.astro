@@ -20,9 +20,9 @@ import { ui } from "../ui";
   </section>
 
   <section class={`${ui.fundoAlt} ${ui.section}`}>
-    <ul class={`${ui.containerMedium} grid gap-12 md:grid-cols-2 md:gap-x-12 md:gap-y-16`}>
+    <ul class={`${ui.containerMedium} flex flex-wrap justify-center gap-12 md:gap-x-12 md:gap-y-16`}>
       {listaServicos.map((servico) => (
-        <li>
+        <li class="w-full md:w-[calc(50%-1.5rem)]">
           <a href={`/servicos/${servico.slug}/`} class={`group grid grid-cols-[42%_1fr] items-center gap-5 rounded-2xl md:grid-cols-[45%_1fr] md:gap-7 ${ui.foco}`}>
             <div class="arco bg-(--blush)">
               <Image

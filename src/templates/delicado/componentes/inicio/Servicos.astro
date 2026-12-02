@@ -17,9 +17,9 @@ import { acoes, textosInicio } from "../../../../data/textos";
       <p class={`${ui.paragraph} mx-auto mt-4 max-w-2xl`}>{textosInicio.servicos.texto}</p>
     </div>
 
-    <ul class="grid grid-cols-2 gap-x-4 gap-y-9 md:grid-cols-3 md:gap-x-8 md:gap-y-14">
+    <ul class={ui.gradeServicos}>
       {listaServicosDestaque.map((servico) => (
-        <li>
+        <li class={ui.itemServico}>
           <a href={`/servicos/${servico.slug}/`} class={`group block rounded-2xl ${ui.foco}`} aria-label={`Conheça o serviço de ${servico.nome}`}>
             <div class="arco bg-(--nude)">
               <Image

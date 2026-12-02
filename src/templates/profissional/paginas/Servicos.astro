@@ -17,9 +17,9 @@ import { ui } from "../ui";
   </section>
 
   <section class={`${ui.fundo} ${ui.section}`}>
-    <ul class={`${ui.container} grid gap-10 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8`}>
+    <ul class={`${ui.container} ${ui.gradeServicos}`}>
       {listaServicos.map((servico) => (
-        <li>
+        <li class={ui.itemServico}>
           <a href={`/servicos/${servico.slug}/`} class={`group block rounded-2xl text-center ${ui.foco}`}>
             <div class="overflow-hidden rounded-2xl">
               <Image

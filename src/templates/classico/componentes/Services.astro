@@ -28,11 +28,11 @@ import { acoes, textosInicio } from "../../../data/textos";
       {textosInicio.servicos.texto}
     </p>
 
-    <div class="grid gap-10 sm:grid-cols-2 lg:grid-cols-3">
+    <div class={ui.gradeServicos}>
       {listaServicosDestaque.map((service) => (
         <a
           href={`/servicos/${service.slug}/`}
-          class="group block text-left"
+          class={`${ui.itemServico} group block text-left`}
           aria-label={`Conheça o serviço de ${service.nome}`}
         >
           <article class="h-full">

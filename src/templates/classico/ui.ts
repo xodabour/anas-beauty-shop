@@ -35,4 +35,10 @@ export const ui = {
 
   buttonPrimary:
     "inline-block w-full sm:w-auto bg-yellow-500 text-black px-8 md:px-10 py-4 rounded-full font-semibold text-center hover:bg-yellow-400 hover:scale-105 transition-all duration-300",
+
+  // Cartões de serviço: 1, 2 ou 3 por linha; a última linha incompleta fica centralizada
+  gradeServicos: "flex flex-wrap justify-center gap-10",
+  itemServico: "w-full sm:w-[calc(50%-1.25rem)] lg:w-[calc((100%-5rem)/3)]",
+  gradeRelacionados: "sm:flex-wrap sm:justify-center sm:gap-8",
+  itemRelacionado: "w-[78%] shrink-0 snap-start sm:w-[calc(50%-1rem)] lg:w-[calc((100%-4rem)/3)]",
 } as const;
