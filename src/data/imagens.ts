@@ -46,9 +46,9 @@ export const imagens = {
 const textosAlternativos = new Map<ImageMetadata, string>([
   [hero, "As três profissionais do Ana's Beauty Shop, de uniforme preto, no salão"],
 
-  [cabelo, "Profissional secando com escova um cabelo longo e ondulado com mechas"],
+  [cabelo, "Cabelo castanho longo com mechas douradas e ondas, visto de costas"],
   [depilacao, "Profissional de luvas aplicando cera na perna da cliente"],
-  [maquiagem, "Maquiadora passando pincel no rosto de uma cliente de cabelo preso"],
+  [maquiagem, "Mulher de olhos fechados com maquiagem de sombra clara e batom rosado"],
   [sobrancelhas, "Profissional de luvas fazendo o design da sobrancelha com pincel"],
   [unhas, "Manicure de luvas aplicando esmalte nude nas unhas da cliente"],
 
@@ -65,4 +65,17 @@ export function textoAlternativo(
   padrao: string
 ): string {
   return (typeof imagem === "string" ? undefined : textosAlternativos.get(imagem)) ?? padrao;
+}
+
+// Parte da foto que deve aparecer quando ela é cortada (fotos em pé em espaços quadrados ou largos).
+// Sem valor aqui, o corte fica no centro.
+const enquadramentos = new Map<ImageMetadata, string>([
+  [cabelo, "50% 20%"],
+  [maquiagem, "50% 0%"],
+]);
+
+export function enquadramento(imagem: ImageMetadata | string): string | undefined {
+  const posicao = typeof imagem === "string" ? undefined : enquadramentos.get(imagem);
+
+  return posicao && `object-position: ${posicao}`;
 }

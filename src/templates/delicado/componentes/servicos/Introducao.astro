@@ -2,7 +2,7 @@
 import { Image } from "astro:assets";
 
 import Rotulo from "../Rotulo.astro";
-import { textoAlternativo } from "../../../../data/imagens";
+import { enquadramento, textoAlternativo } from "../../../../data/imagens";
 import type { IntroducaoServicoData } from "../../../../types/componentes";
 import { ui } from "../../ui";
 import { textosSecoesServico } from "../../../../data/textos";
@@ -35,6 +35,7 @@ const classeFoto = "aspect-[4/5] w-full object-cover";
         <Image
           src={servico.imagemDestaque}
           alt={textoAlternativo(servico.imagemDestaque, servico.nome)}
+          style={enquadramento(servico.imagemDestaque)}
           class={classeFoto}
           widths={[320, 480, 640, 800]}
           sizes="(min-width: 768px) 35vw, 80vw"

@@ -3,7 +3,7 @@
 import { Image } from "astro:assets";
 
 import Titulo from "../Titulo.astro";
-import { textoAlternativo } from "../../../../data/imagens";
+import { enquadramento, textoAlternativo } from "../../../../data/imagens";
 import { listaServicos } from "../../../../data/servicos";
 import type { ServicoCategoria } from "../../../../types/servico";
 import { ui } from "../../ui";
@@ -30,6 +30,7 @@ const t = textosSecoesServico.relacionados;
               <Image
                 src={servico.imagemDestaque}
                 alt={textoAlternativo(servico.imagemDestaque, servico.nome)}
+                style={enquadramento(servico.imagemDestaque)}
                 class="aspect-[3/4] w-full object-cover transition duration-700 group-hover:scale-105"
                 widths={[240, 360, 480, 640]}
                 sizes="(max-width: 640px) 62vw, (max-width: 1024px) 45vw, 30vw"

@@ -3,7 +3,7 @@
 import { Image } from "astro:assets";
 
 import Trilha from "./Trilha.astro";
-import { textoAlternativo } from "../../../../data/imagens";
+import { enquadramento, textoAlternativo } from "../../../../data/imagens";
 import { caminhoCategoria } from "../../../../data/servicos";
 import type { BreadcrumbItem, HeroServicoData } from "../../../../types/componentes";
 import { ui } from "../../ui";
@@ -54,6 +54,7 @@ const classeFoto = "aspect-[4/3] w-full object-cover md:aspect-[4/5]";
           <Image
             src={servico.imagemHero}
             alt={textoAlternativo(servico.imagemHero, servico.titulo)}
+            style={enquadramento(servico.imagemHero)}
             class={classeFoto}
             widths={[400, 640, 900, 1200]}
             sizes="(min-width: 768px) 40vw, calc(100vw - 3rem)"

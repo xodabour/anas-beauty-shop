@@ -1,6 +1,6 @@
 ---
 import { Image } from "astro:assets";
-import { textoAlternativo } from "../../../../data/imagens";
+import { enquadramento, textoAlternativo } from "../../../../data/imagens";
 
 import type { ServicoCategoria } from "../../../../types/servico";
 
@@ -46,6 +46,7 @@ import { textosSecoesServico } from "../../../../data/textos";
               <Image
                 src={imagem}
                 alt={textoAlternativo(imagem, textosSecoesServico.galeria.textoAlternativo(servico.nome))}
+                style={enquadramento(imagem)}
                 class="w-full h-56 md:h-64 object-cover hover:scale-110 transition duration-700"
                 widths={[320, 480, 640, 768]}
                 sizes="(max-width: 1024px) 50vw, 25vw"

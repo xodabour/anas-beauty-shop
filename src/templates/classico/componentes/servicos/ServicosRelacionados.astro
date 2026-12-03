@@ -1,6 +1,6 @@
 ---
 import { Image } from "astro:assets";
-import { textoAlternativo } from "../../../../data/imagens";
+import { enquadramento, textoAlternativo } from "../../../../data/imagens";
 
 import { listaServicos } from "../../../../data/servicos";
 import { ui } from "../../ui";
@@ -45,6 +45,7 @@ const servicosRelacionados = listaServicos.filter(
             <Image
               src={servico.imagemDestaque}
               alt={textoAlternativo(servico.imagemDestaque, servico.nome)}
+              style={enquadramento(servico.imagemDestaque)}
               class="w-full h-44 object-cover group-hover:scale-110 transition duration-700 sm:h-56"
               widths={[320, 480, 640, 768]}
               sizes="(max-width: 640px) 78vw, (max-width: 1024px) 50vw, 33vw"

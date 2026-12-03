@@ -1,6 +1,6 @@
 ---
 import { Image } from "astro:assets";
-import { textoAlternativo } from "../../../../data/imagens";
+import { enquadramento, textoAlternativo } from "../../../../data/imagens";
 
 import type { HeroServicoData } from "../../../../types/componentes";
 import { ui } from "../../ui";
@@ -29,6 +29,7 @@ const categoriaHref = servico.categoria
       <Image
         src={servico.imagemHero}
         alt={textoAlternativo(servico.imagemHero, servico.titulo)}
+        style={enquadramento(servico.imagemHero)}
         class="absolute inset-0 h-full w-full object-cover"
         widths={[640, 1024, 1600, 1920]}
         sizes="100vw"

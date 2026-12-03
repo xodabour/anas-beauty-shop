@@ -3,7 +3,7 @@
 import { Image } from "astro:assets";
 
 import Ornamento from "../componentes/Ornamento.astro";
-import { textoAlternativo } from "../../../data/imagens";
+import { enquadramento, textoAlternativo } from "../../../data/imagens";
 import { listaServicos } from "../../../data/servicos";
 import { acoes, textosPaginaServicos } from "../../../data/textos";
 import { ui } from "../ui";
@@ -28,6 +28,7 @@ import { ui } from "../ui";
               <Image
                 src={servico.imagemDestaque}
                 alt={textoAlternativo(servico.imagemDestaque, servico.nome)}
+                style={enquadramento(servico.imagemDestaque)}
                 class="aspect-[3/4] w-full object-cover transition duration-700 group-hover:scale-105"
                 widths={[240, 360, 480, 640]}
                 sizes="(max-width: 768px) 40vw, 22vw"
