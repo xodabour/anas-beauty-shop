@@ -17,18 +17,14 @@ function barraNoFim() {
     hooks: {
       "astro:build:done": async ({ dir, pages }) => {
         const regras = pages
-          .map(({ pathname }) => pathname.replace(/^/|/$/g, ""))
+          .map(({ pathname }) => pathname.replace(/^\/|\/$/g, ""))
           .filter((caminho) => caminho !== "" && caminho !== "404")
           .sort()
           .map((caminho) => `/${caminho} /${caminho}/ 301`);
 
         await appendFile(
           new URL("_redirects", dir),
-          `
-# Sem barra no fim → com barra (gerado no build)
-${regras.join("
-")}
-`
+          ["", "# Sem barra no fim → com barra (gerado no build)", ...regras, ""].join("\n")
         );
       },
     },
