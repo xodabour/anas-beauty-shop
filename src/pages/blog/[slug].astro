@@ -38,7 +38,8 @@ const { Content } = await render(post);
 
 const canonical = config.url(caminhoPost(post));
 const trilha = trilhaPost(post);
-const servico = servicos[post.data.servico];
+const servico = post.data.servico ? servicos[post.data.servico] : undefined;
+const assunto = servico ? servico.nome.toLowerCase() : "beleza";
 
 // Foto de compartilhamento em JPG de 1200 px (WhatsApp, Facebook e Google)
 const imagemSocial = await getImage({ src: post.data.imagem, width: 1200, format: "jpg" });
@@ -51,7 +52,7 @@ const { Post } = template.paginas;
   seo={{
     title: `${post.data.titulo} | ${config.nome}`,
     description: post.data.descricao,
-    keywords: `${servico.nome.toLowerCase()} ${config.cidade}, dicas de ${servico.nome.toLowerCase()}, salão de beleza ${config.cidade}`,
+    keywords: `${assunto} ${config.cidade}, dicas de ${assunto}, salão de beleza ${config.cidade}`,
     image: imagemSocial.src,
     canonical,
     artigo: {

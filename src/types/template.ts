@@ -53,8 +53,8 @@ export interface Template {
     Post: Componente<{
       post: PostBlog;
       trilha: BreadcrumbItem[];
-      // Serviço ligado ao post (link "Conheça o serviço")
-      servico: ServicoCategoria;
+      // Serviço ligado ao post (link "Conheça o serviço"); sem ele, o post fala de vários serviços
+      servico?: ServicoCategoria;
       // Link do WhatsApp com a mensagem que cita o post
       whatsapp: string;
       // Outros posts para "Leia também"

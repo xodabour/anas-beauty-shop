@@ -13,6 +13,9 @@ export const textosBlog = {
   atualizadoEm: "Atualizado em",
   lerPost: "Ler o post",
   servicoLigado: "Conheça o serviço",
+  // Posts sem serviço ligado (sobre vários serviços)
+  rotuloGeral: "Dicas do salão",
+  todosServicos: "Conheça todos os nossos serviços",
   leiaTambem: "Leia também",
   voltarBlog: "Voltar para o blog",
   chamada: {

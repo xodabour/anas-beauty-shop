@@ -71,6 +71,7 @@ export function textoAlternativo(
 const enquadramentos = new Map<string, string>([
   [cabelo.src, "50% 20%"],
   [maquiagem.src, "50% 0%"],
+  [hero.src, "50% 22%"],
 ]);
 
 export function enquadramento(imagem: ImageMetadata | string): string | undefined {

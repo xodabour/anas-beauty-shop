@@ -30,7 +30,7 @@ const Titulo = nivelTitulo;
   />
   <div class="flex flex-1 flex-col p-6 md:p-7">
     <p class="text-sm text-(--texto)">
-      <span class="font-bold tracking-[0.12em] text-(--marrom-medio) uppercase">{servicos[post.data.servico].nome}</span>
+      <span class="font-bold tracking-[0.12em] text-(--marrom-medio) uppercase">{post.data.servico ? servicos[post.data.servico].nome : textosBlog.rotuloGeral}</span>
       <span aria-hidden="true"> · </span>
       <time datetime={dataIso(post.data.data)}>{formatarData(post.data.data)}</time>
     </p>

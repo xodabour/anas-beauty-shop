@@ -24,8 +24,9 @@ const blog = defineCollection({
       // Foto do post, com o caminho a partir do arquivo .md (ex.: ../../assets/images/services/cabelo.jpg)
       imagem: image(),
       textoAlternativo: z.string(),
-      // Serviço ligado ao post (cabelo, depilacao, unhas, maquiagem ou sobrancelhas)
-      servico: z.enum(slugsServicos),
+      // Serviço ligado ao post (cabelo, depilacao, unhas, maquiagem ou sobrancelhas).
+      // Deixe sem para um post sobre vários serviços: ele aponta para a página de todos os serviços.
+      servico: z.enum(slugsServicos).optional(),
       // true = não aparece no site nem no sitemap
       rascunho: z.boolean().default(false),
     }),
