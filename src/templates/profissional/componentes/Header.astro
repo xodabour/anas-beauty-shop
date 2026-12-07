@@ -13,6 +13,7 @@ const linksSalao = [
   { nome: "Serviços", href: "/servicos/" },
   { nome: "Nossa Equipe", href: "/#equipe" },
   { nome: "Sobre Nós", href: "/#sobre" },
+  { nome: "Blog", href: "/blog/" },
   { nome: "Contato", href: "/#contato" },
 ];
 ---
@@ -25,7 +26,7 @@ const linksSalao = [
       <Logo altura={40} cor="dourada" alt="" class="absolute inset-1 h-10 opacity-0 transition-opacity duration-500 group-data-[rolado]:opacity-100 motion-reduce:transition-none md:h-11" carregarJunto />
     </a>
 
-    <nav class="hidden items-center gap-7 text-[0.95rem] font-semibold text-white transition-colors duration-500 group-data-[rolado]:text-(--tinta) md:flex" aria-label="Navegação principal">
+    <nav class="hidden items-center gap-4 whitespace-nowrap lg:gap-7 text-[0.95rem] font-semibold text-white transition-colors duration-500 group-data-[rolado]:text-(--tinta) md:flex" aria-label="Navegação principal">
       {linksSalao.slice(1).map((link) => (
         <a href={link.href} class="transition hover:text-(--dourado)">{link.nome}</a>
       ))}
