@@ -1,0 +1,92 @@
+---
+// Um post do blog (/blog/<post>/) no template profissional. O texto do post chega pelo slot.
+import { Image } from "astro:assets";
+
+import Chamada from "../componentes/Chamada.astro";
+import Titulo from "../componentes/Titulo.astro";
+import Trilha from "../componentes/servicos/Trilha.astro";
+import CartaoPost from "../componentes/blog/CartaoPost.astro";
+
+import { dataIso, formatarData } from "../../../data/blog";
+import { enquadramento } from "../../../data/imagens";
+import { textosBlog } from "../../../data/textos";
+import type { PostBlog } from "../../../types/blog";
+import type { BreadcrumbItem } from "../../../types/componentes";
+import type { ServicoCategoria } from "../../../types/servico";
+import { ui } from "../ui";
+
+interface Props {
+  post: PostBlog;
+  trilha: BreadcrumbItem[];
+  servico: ServicoCategoria;
+  whatsapp: string;
+  relacionados: PostBlog[];
+}
+
+const { post, trilha, servico, whatsapp, relacionados } = Astro.props as Props;
+const { titulo, data, atualizado, imagem, textoAlternativo } = post.data;
+---
+
+<main>
+  <article class={ui.fundo}>
+    <header class="px-6 pt-8 pb-10 md:pt-12">
+      <div class={`${ui.containerSmall} text-center md:text-left`}>
+        <Trilha itens={trilha} />
+        <a href={`/servicos/${servico.slug}/`} class="mt-6 inline-flex min-h-11 items-center text-sm font-bold tracking-[0.18em] text-(--marrom-medio) uppercase transition hover:text-(--marrom)">{servico.nome}</a>
+        <h1 class={`${ui.titleHero} mt-1`}>{titulo}</h1>
+        <p class="mt-5 text-(--texto)">
+          {textosBlog.publicadoEm} <time datetime={dataIso(data)}>{formatarData(data)}</time>
+          {atualizado && (
+            <>
+              <span aria-hidden="true"> · </span>
+              {textosBlog.atualizadoEm} <time datetime={dataIso(atualizado)}>{formatarData(atualizado)}</time>
+            </>
+          )}
+        </p>
+      </div>
+    </header>
+
+    <div class="px-6">
+      <div class={`${ui.containerMedium} overflow-hidden rounded-3xl shadow-[0_8px_30px_rgba(30,30,30,0.1)]`}>
+        <Image
+          src={imagem}
+          alt={textoAlternativo}
+          widths={[640, 960, 1280]}
+          sizes="(min-width: 1024px) 1024px, 100vw"
+          class="aspect-[16/9] w-full object-cover"
+          style={enquadramento(imagem)}
+          loading="eager"
+          fetchpriority="high"
+        />
+      </div>
+    </div>
+
+    <div class="px-6 py-12 md:py-16">
+      <div class={`${ui.containerSmall} ${ui.prosa}`}>
+        <slot />
+      </div>
+
+      <p class={`${ui.containerSmall} ${ui.paragraph} mt-12 border-t border-(--linha) pt-8`}>
+        {textosBlog.servicoLigado}:
+        <a href={`/servicos/${servico.slug}/`} class={ui.link}>{servico.nome}</a>
+      </p>
+    </div>
+  </article>
+
+  <Chamada {...textosBlog.chamada} whatsapp={whatsapp} secundario={{ texto: textosBlog.voltarBlog, href: "/blog/" }} />
+
+  {relacionados.length > 0 && (
+    <section class={`${ui.fundoAlt} ${ui.section}`} aria-labelledby="leia-tambem">
+      <div class={ui.container}>
+        <Titulo id="leia-tambem" titulo={textosBlog.leiaTambem} class="mt-6" />
+        <ul class={ui.gradeServicos}>
+          {relacionados.map((outro) => (
+            <li class={ui.itemServico}>
+              <CartaoPost post={outro} nivelTitulo="h3" />
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+  )}
+</main>

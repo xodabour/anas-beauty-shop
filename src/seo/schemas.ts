@@ -4,6 +4,7 @@ import { config } from "../data/config";
 import type { FAQItem } from "../types/procedimento";
 import type { ServiceSchemaData } from "../types/servico";
 import type { BreadcrumbItem } from "../types/componentes";
+import type { PostBlog } from "../types/blog";
 
 export type Schema = Record<string, unknown>;
 
@@ -109,6 +110,44 @@ export function schemaTrilha(itens: BreadcrumbItem[]): Schema {
       position: indice + 1,
       name: item.nome,
       item: config.url(item.caminho),
+    })),
+  };
+}
+
+// Um post do blog. `imagem` é o endereço da foto já publicada (ex.: /_astro/cabelo.jpg)
+export function schemaPost(post: PostBlog, canonical: string, imagem: string): Schema {
+  return {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: post.data.titulo,
+    description: post.data.descricao,
+    image: imagem.startsWith("http") ? imagem : `${config.site}${imagem}`,
+    datePublished: post.data.data.toISOString().slice(0, 10),
+    dateModified: (post.data.atualizado ?? post.data.data).toISOString().slice(0, 10),
+    inLanguage: "pt-BR",
+    url: canonical,
+    mainEntityOfPage: canonical,
+    author: { "@id": config.schemaId, name: config.nome, url: config.url() },
+    publisher: { "@id": config.schemaId },
+    isPartOf: { "@id": `${config.url("/blog/")}#blog` },
+  };
+}
+
+// A página /blog/ com a lista de posts
+export function schemaBlog(posts: { titulo: string; caminho: string }[], descricao: string): Schema {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Blog",
+    "@id": `${config.url("/blog/")}#blog`,
+    name: `Blog do ${config.nome}`,
+    description: descricao,
+    url: config.url("/blog/"),
+    inLanguage: "pt-BR",
+    publisher: { "@id": config.schemaId },
+    blogPost: posts.map((post) => ({
+      "@type": "BlogPosting",
+      headline: post.titulo,
+      url: config.url(post.caminho),
     })),
   };
 }

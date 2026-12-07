@@ -374,6 +374,19 @@ Sempre preservar a estratégia existente.
 
 ---
 
+# Blog
+
+- Cada post é um arquivo Markdown em `src/content/blog/`; o nome do arquivo vira o endereço (`/blog/<nome>/`).
+- O topo do arquivo (`titulo`, `descricao`, `data`, `atualizado`, `imagem`, `textoAlternativo`, `servico`, `rascunho`) é conferido por `src/content.config.ts`; o `npm run check` acusa campo faltando ou errado. `rascunho: true` tira o post do site e do sitemap.
+- A foto vem de `src/assets/images` (caminho a partir do .md, ex.: `../../assets/images/services/cabelo.jpg`).
+- Leitura dos posts e datas em `src/data/blog.ts`; textos fixos em `src/data/textos/blog.ts`.
+- Páginas: `src/pages/blog/index.astro` (lista) e `src/pages/blog/[slug].astro` (post), que usam `paginas.Blog` e `paginas.Post` do template.
+- SEO: `schemaBlog` e `schemaPost` (BlogPosting) em `src/seo/schemas.ts`, trilhas em `src/seo/trilhas.ts`, `og:type` article; posts entram no sitemap e no `llms.txt`.
+- No fim de cada post, botão de agendar pelo WhatsApp com mensagem que cita o post.
+- Nunca inventar dados do salão nos posts (preços, prazos, produtos, promessas): usar só o que está em `src/data`.
+
+---
+
 # Performance
 
 Prioridades:

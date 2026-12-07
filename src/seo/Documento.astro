@@ -28,6 +28,7 @@ const {
   canonical = config.url(),
   noindex = false,
   schemas = [],
+  artigo,
 } = seo;
 
 const imageUrl = image.startsWith("http") ? image : `${config.site}${image}`;
@@ -60,7 +61,9 @@ const dadosParaOGoogle = [schemaSalao(), ...schemas];
     {/* Espaço do template: fontes e pré-carregamento de imagens */}
     <slot name="cabecalho" />
 
-    <meta property="og:type" content="website" />
+    <meta property="og:type" content={artigo ? "article" : "website"} />
+    {artigo && <meta property="article:published_time" content={artigo.publicado} />}
+    {artigo?.atualizado && <meta property="article:modified_time" content={artigo.atualizado} />}
     <meta property="og:locale" content="pt_BR" />
     <meta property="og:site_name" content={config.nome} />
     <meta property="og:title" content={title} />

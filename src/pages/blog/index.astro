@@ -1,0 +1,33 @@
+---
+import Site from "../../layouts/Site.astro";
+import { caminhoPost, postsPublicados } from "../../data/blog";
+import { config } from "../../data/config";
+import { textosBlog } from "../../data/textos";
+import { schemaBlog, schemaTrilha } from "../../seo/schemas";
+import { trilhaBlog } from "../../seo/trilhas";
+import { template } from "../../templates";
+
+const posts = await postsPublicados();
+const trilha = trilhaBlog();
+
+const { Blog } = template.paginas;
+---
+
+<Site
+  pagina="blog"
+  seo={{
+    title: textosBlog.tituloSeo,
+    description: textosBlog.descricaoSeo,
+    keywords: `blog salão de beleza, dicas de beleza ${config.cidade}, cuidados com cabelo, unhas, sobrancelhas`,
+    canonical: config.url("/blog/"),
+    schemas: [
+      schemaBlog(
+        posts.map((post) => ({ titulo: post.data.titulo, caminho: caminhoPost(post) })),
+        textosBlog.descricaoSeo
+      ),
+      schemaTrilha(trilha),
+    ],
+  }}
+>
+  <Blog posts={posts} trilha={trilha} />
+</Site>

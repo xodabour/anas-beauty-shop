@@ -66,14 +66,15 @@ export function textoAlternativo(
 }
 
 // Parte da foto que deve aparecer quando ela é cortada (fotos em pé em espaços quadrados ou largos).
-// Sem valor aqui, o corte fica no centro.
-const enquadramentos = new Map<ImageMetadata, string>([
-  [cabelo, "50% 20%"],
-  [maquiagem, "50% 0%"],
+// Sem valor aqui, o corte fica no centro. A busca é pelo arquivo (src), para valer também
+// para as fotos dos posts do blog, que chegam por outro caminho.
+const enquadramentos = new Map<string, string>([
+  [cabelo.src, "50% 20%"],
+  [maquiagem.src, "50% 0%"],
 ]);
 
 export function enquadramento(imagem: ImageMetadata | string): string | undefined {
-  const posicao = typeof imagem === "string" ? undefined : enquadramentos.get(imagem);
+  const posicao = typeof imagem === "string" ? undefined : enquadramentos.get(imagem.src);
 
   return posicao && `object-position: ${posicao}`;
 }

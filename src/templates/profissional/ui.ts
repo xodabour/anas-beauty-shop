@@ -35,4 +35,8 @@ export const ui = {
   itemServico: "w-full sm:w-[calc(50%-1.25rem)] lg:w-[calc((100%-4rem)/3)]",
   gradeRelacionados: "sm:flex-wrap sm:justify-center sm:gap-8",
   itemRelacionado: "w-[62%] shrink-0 snap-start sm:w-[calc(50%-1rem)] lg:w-[calc((100%-4rem)/3)]",
+
+  // Texto corrido dos posts do blog (Markdown): subtítulos, listas, links e destaques
+  prosa:
+    "text-[1.0625rem] leading-relaxed text-(--texto) md:text-lg [&>:first-child]:mt-0 [&_p]:mt-5 [&_h2]:mt-12 [&_h2]:text-[1.6rem] [&_h2]:leading-snug md:[&_h2]:text-3xl [&_h3]:mt-8 [&_h3]:text-[1.3rem] [&_ul]:mt-5 [&_ul]:list-disc [&_ul]:space-y-2 [&_ul]:pl-6 [&_ol]:mt-5 [&_ol]:list-decimal [&_ol]:space-y-2 [&_ol]:pl-6 [&_li]:marker:text-(--marrom-medio) [&_strong]:font-semibold [&_strong]:text-(--tinta) [&_a]:font-semibold [&_a]:text-(--marrom) [&_a]:underline [&_a]:decoration-(--dourado)/60 [&_a]:underline-offset-4 [&_blockquote]:mt-6 [&_blockquote]:border-l-2 [&_blockquote]:border-(--dourado) [&_blockquote]:pl-5 [&_blockquote]:italic",
 } as const;

@@ -1,0 +1,67 @@
+---
+import { getImage } from "astro:assets";
+import { render } from "astro:content";
+
+import Site from "../../layouts/Site.astro";
+import { caminhoPost, dataIso, postsPublicados } from "../../data/blog";
+import { config } from "../../data/config";
+import { servicos } from "../../data/servicos";
+import { mensagemWhatsAppPost } from "../../data/textos";
+import { schemaPost, schemaTrilha } from "../../seo/schemas";
+import { trilhaPost } from "../../seo/trilhas";
+import { template } from "../../templates";
+import type { PostBlog } from "../../types/blog";
+
+interface Props {
+  post: PostBlog;
+  relacionados: PostBlog[];
+}
+
+export async function getStaticPaths() {
+  const posts = await postsPublicados();
+
+  return posts.map((post) => ({
+    params: { slug: post.id },
+    props: {
+      post,
+      // "Leia também": até 2 outros posts, primeiro os do mesmo serviço
+      relacionados: posts
+        .filter((outro) => outro.id !== post.id)
+        .sort((a, b) => Number(b.data.servico === post.data.servico) - Number(a.data.servico === post.data.servico))
+        .slice(0, 2),
+    },
+  }));
+}
+
+const { post, relacionados } = Astro.props as Props;
+const { Content } = await render(post);
+
+const canonical = config.url(caminhoPost(post));
+const trilha = trilhaPost(post);
+const servico = servicos[post.data.servico];
+
+// Foto de compartilhamento em JPG de 1200 px (WhatsApp, Facebook e Google)
+const imagemSocial = await getImage({ src: post.data.imagem, width: 1200, format: "jpg" });
+
+const { Post } = template.paginas;
+---
+
+<Site
+  pagina="post"
+  seo={{
+    title: `${post.data.titulo} | ${config.nome}`,
+    description: post.data.descricao,
+    keywords: `${servico.nome.toLowerCase()} ${config.cidade}, dicas de ${servico.nome.toLowerCase()}, salão de beleza ${config.cidade}`,
+    image: imagemSocial.src,
+    canonical,
+    artigo: {
+      publicado: dataIso(post.data.data),
+      atualizado: post.data.atualizado ? dataIso(post.data.atualizado) : undefined,
+    },
+    schemas: [schemaPost(post, canonical, imagemSocial.src), schemaTrilha(trilha)],
+  }}
+>
+  <Post post={post} trilha={trilha} servico={servico} whatsapp={config.whatsapp(mensagemWhatsAppPost(post.data.titulo))} relacionados={relacionados}>
+    <Content />
+  </Post>
+</Site>

@@ -1,0 +1,39 @@
+---
+// Lista de posts do blog (/blog/) no template profissional
+import Titulo from "../componentes/Titulo.astro";
+import Trilha from "../componentes/servicos/Trilha.astro";
+import CartaoPost from "../componentes/blog/CartaoPost.astro";
+
+import { textosBlog } from "../../../data/textos";
+import type { PostBlog } from "../../../types/blog";
+import type { BreadcrumbItem } from "../../../types/componentes";
+import { ui } from "../ui";
+
+interface Props {
+  posts: PostBlog[];
+  trilha: BreadcrumbItem[];
+}
+
+const { posts, trilha } = Astro.props as Props;
+---
+
+<main>
+  <section class={`${ui.fundo} px-6 pt-8 pb-16 md:pt-12 md:pb-24`}>
+    <div class={ui.container}>
+      <Trilha itens={trilha} />
+      <Titulo nivel="h1" rotulo={textosBlog.rotulo} titulo={textosBlog.titulo} texto={textosBlog.texto} class="mt-14 md:mt-16" />
+
+      {posts.length > 0 ? (
+        <ul class={ui.gradeServicos}>
+          {posts.map((post) => (
+            <li class={ui.itemServico}>
+              <CartaoPost post={post} />
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p class={`${ui.paragraph} text-center`}>{textosBlog.semPosts}</p>
+      )}
+    </div>
+  </section>
+</main>

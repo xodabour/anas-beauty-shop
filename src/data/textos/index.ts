@@ -3,3 +3,4 @@ export * from "./geral";
 export * from "./inicio";
 export * from "./servicos";
 export * from "./privacidade";
+export * from "./blog";

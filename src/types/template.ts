@@ -1,5 +1,6 @@
 // Contrato que todo template precisa cumprir. O `npm run check` acusa se faltar alguma peça
 // ou se uma peça esperar dados diferentes dos que as páginas entregam.
+import type { PostBlog } from "./blog";
 import type { BreadcrumbItem } from "./componentes";
 import type { Procedimento } from "./procedimento";
 import type { ServicoCategoria } from "./servico";
@@ -10,7 +11,7 @@ import type { PaginaTexto } from "./texto";
 type Componente<P> = (props: P) => any;
 
 // Qual página está sendo montada (o template usa, por exemplo, para pré-carregar a imagem da home)
-export type NomePagina = "inicio" | "servicos" | "categoria" | "procedimento" | "nao-encontrada" | "texto";
+export type NomePagina = "inicio" | "servicos" | "categoria" | "procedimento" | "nao-encontrada" | "texto" | "blog" | "post";
 
 // Ícones do site (aba do navegador, iPhone e Android), arquivos em public/
 export interface Icones {
@@ -46,5 +47,19 @@ export interface Template {
     NaoEncontrada: Componente<Record<string, never>>;
     // Página de texto corrido (política de privacidade)
     Texto: Componente<{ pagina: PaginaTexto }>;
+    // Lista de posts do blog (/blog/)
+    Blog: Componente<{ posts: PostBlog[]; trilha: BreadcrumbItem[] }>;
+    // Um post do blog. O texto do post (Markdown já convertido) entra no slot.
+    Post: Componente<{
+      post: PostBlog;
+      trilha: BreadcrumbItem[];
+      // Serviço ligado ao post (link "Conheça o serviço")
+      servico: ServicoCategoria;
+      // Link do WhatsApp com a mensagem que cita o post
+      whatsapp: string;
+      // Outros posts para "Leia também"
+      relacionados: PostBlog[];
+      children?: unknown;
+    }>;
   };
 }

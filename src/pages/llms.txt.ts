@@ -3,9 +3,10 @@ import type { APIRoute } from "astro";
 import { config } from "../data/config";
 import { listaServicos } from "../data/servicos";
 import { procedimentos } from "../data/procedimentos";
+import { caminhoPost, postsPublicados } from "../data/blog";
 
 // Resumo do site para ferramentas de IA (padrão llms.txt), montado a partir dos dados do site
-export const GET: APIRoute = () => {
+export const GET: APIRoute = async () => {
   const servicos = listaServicos
     .map(
       (servico) =>
@@ -18,6 +19,10 @@ export const GET: APIRoute = () => {
       (procedimento) =>
         `- [${procedimento.nome}](${config.url(`/procedimentos/${procedimento.slug}`)}): ${procedimento.categoria}`
     )
+    .join("\n");
+
+  const posts = (await postsPublicados())
+    .map((post) => `- [${post.data.titulo}](${config.url(caminhoPost(post))}): ${post.data.descricao}`)
     .join("\n");
 
   const texto = `# ${config.nome}
@@ -46,6 +51,11 @@ ${listaProcedimentos}
 
 - [Início](${config.url()}): apresentação do salão, equipe e localização
 - [Todos os serviços](${config.url("/servicos")}): lista das categorias de serviço
+- [Blog](${config.url("/blog")}): dicas de beleza e cuidados
+
+## Blog
+
+${posts}
 `;
 
   return new Response(texto, {
