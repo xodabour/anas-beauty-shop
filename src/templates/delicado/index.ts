@@ -8,6 +8,7 @@ import Servicos from "./paginas/Servicos.astro";
 import Categoria from "./paginas/Categoria.astro";
 import Procedimento from "./paginas/Procedimento.astro";
 import NaoEncontrada from "./paginas/NaoEncontrada.astro";
+import Texto from "./paginas/Texto.astro";
 
 const delicado: Template = {
   classeCorpo: "tema-delicado",
@@ -22,7 +23,7 @@ const delicado: Template = {
   corTema: "#F4E9E3",
   Cabecalho,
   Layout,
-  paginas: { Inicio, Servicos, Categoria, Procedimento, NaoEncontrada },
+  paginas: { Inicio, Servicos, Categoria, Procedimento, NaoEncontrada, Texto },
 };
 
 export default delicado;

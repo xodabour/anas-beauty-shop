@@ -371,6 +371,8 @@ Tudo isso fica em `src/seo` e é montado pelas páginas (`src/pages`), nunca pel
 
 Não remover nem duplicar informações de SEO.
 
+**Google Analytics e cookies (LGPD):** `src/privacidade/AvisoCookies.astro` entra no fim do `<body>` pelo `Documento.astro`, igual em todos os templates (estilo próprio, sem classes do template). O Analytics (`src/data/analytics.ts`) só carrega depois do "Aceitar" e só no domínio oficial; cada clique em link `wa.me` vira o evento `clique_whatsapp`. Textos do aviso e da política em `src/data/textos/privacidade.ts`; a página `/politica-de-privacidade/` usa `paginas.Texto` de cada template; o rodapé de cada template tem os links "Política de privacidade" e "Preferências de cookies" (`data-preferencias-cookies`).
+
 Sempre preservar a estratégia existente.
 
 ---

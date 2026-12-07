@@ -8,6 +8,7 @@ import Servicos from "./paginas/Servicos.astro";
 import Categoria from "./paginas/Categoria.astro";
 import Procedimento from "./paginas/Procedimento.astro";
 import NaoEncontrada from "./paginas/NaoEncontrada.astro";
+import Texto from "./paginas/Texto.astro";
 
 const classico: Template = {
   classeCorpo: "bg-black text-white",
@@ -21,7 +22,7 @@ const classico: Template = {
   corTema: "#000000",
   Cabecalho,
   Layout,
-  paginas: { Inicio, Servicos, Categoria, Procedimento, NaoEncontrada },
+  paginas: { Inicio, Servicos, Categoria, Procedimento, NaoEncontrada, Texto },
 };
 
 export default classico;

@@ -3,7 +3,7 @@ import Logo from "./Logo.astro";
 
 import { config } from "../../../data/config";
 import { ui } from "../ui";
-import { acoes, mensagensWhatsApp, rodape } from "../../../data/textos";
+import { acoes, linksPrivacidade, mensagensWhatsApp, rodape } from "../../../data/textos";
 ---
 
 <footer
@@ -100,6 +100,10 @@ import { acoes, mensagensWhatsApp, rodape } from "../../../data/textos";
 
     <div class="border-t border-yellow-500/20 mt-14 pt-8 text-center text-gray-400">
       {rodape.direitos}
+      <div class="mt-2 flex flex-wrap justify-center gap-x-6 text-sm">
+        <a href="/politica-de-privacidade/" class="inline-flex min-h-11 cursor-pointer items-center underline-offset-4 transition hover:text-yellow-500 hover:underline">{linksPrivacidade.politica}</a>
+        <button type="button" data-preferencias-cookies class="inline-flex min-h-11 cursor-pointer items-center underline-offset-4 transition hover:text-yellow-500 hover:underline">{linksPrivacidade.preferencias}</button>
+      </div>
     </div>
   </div>
 </footer>

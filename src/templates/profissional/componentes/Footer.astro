@@ -4,7 +4,7 @@ import Logo from "./Logo.astro";
 
 import { config } from "../../../data/config";
 import { ui } from "../ui";
-import { acoes, mensagensWhatsApp, rodape } from "../../../data/textos";
+import { acoes, linksPrivacidade, mensagensWhatsApp, rodape } from "../../../data/textos";
 
 const tituloColuna = "fonte-titulo !text-[1.4rem] !text-(--dourado-claro)";
 const linkRodape = "inline-flex min-h-11 items-center gap-3 transition hover:text-(--dourado-claro)";
@@ -80,5 +80,9 @@ const icone = "h-5 w-5 shrink-0";
     </div>
 
     <p class="mt-12 border-t border-(--dourado-claro)/40 pt-6 text-sm text-white/70">{rodape.direitos}</p>
+    <div class="mt-1 flex flex-wrap justify-center gap-x-6 text-sm text-white/80">
+        <a href="/politica-de-privacidade/" class="inline-flex min-h-11 cursor-pointer items-center underline underline-offset-4 transition hover:text-(--dourado-claro)">{linksPrivacidade.politica}</a>
+        <button type="button" data-preferencias-cookies class="inline-flex min-h-11 cursor-pointer items-center underline underline-offset-4 transition hover:text-(--dourado-claro)">{linksPrivacidade.preferencias}</button>
+      </div>
   </div>
 </footer>

@@ -1,0 +1,232 @@
+---
+// Aviso de cookies (LGPD) + Google Analytics, iguais em todos os templates.
+// - O Analytics só é carregado depois que a pessoa clica em "Aceitar", e só no site oficial.
+// - A escolha fica guardada no navegador; o link "Preferências de cookies" do rodapé abre o aviso de novo.
+// - Cada clique em botão ou link do WhatsApp (https://wa.me/...) vira o evento do Analytics.
+// O estilo fica aqui mesmo (não usa as classes do template), para funcionar em qualquer template.
+import { avisoCookies } from "../data/textos";
+---
+
+<section id="avisoCookies" class="aviso-cookies" aria-labelledby="avisoCookiesTitulo" tabindex="-1" hidden>
+  <h2 id="avisoCookiesTitulo" class="aviso-cookies__titulo">{avisoCookies.titulo}</h2>
+  <p class="aviso-cookies__texto">
+    {avisoCookies.texto}
+    <a href="/politica-de-privacidade/">{avisoCookies.saibaMais}</a>
+  </p>
+  <div class="aviso-cookies__botoes">
+    <button type="button" class="aviso-cookies__botao" data-escolha-cookies="recusado">{avisoCookies.recusar}</button>
+    <button type="button" class="aviso-cookies__botao aviso-cookies__botao--aceitar" data-escolha-cookies="aceito">{avisoCookies.aceitar}</button>
+  </div>
+</section>
+
+<script>
+  import { analytics } from "../data/analytics";
+
+  type Escolha = "aceito" | "recusado";
+  const CHAVE = "consentimento-cookies";
+  const aviso = document.getElementById("avisoCookies");
+
+  function lerEscolha(): Escolha | null {
+    try {
+      const valor = localStorage.getItem(CHAVE);
+      return valor === "aceito" || valor === "recusado" ? valor : null;
+    } catch {
+      return null;
+    }
+  }
+
+  function guardarEscolha(escolha: Escolha) {
+    try {
+      localStorage.setItem(CHAVE, escolha);
+    } catch {
+      // Navegador sem armazenamento (ex.: aba anônima restrita): a escolha vale só nesta página
+    }
+  }
+
+  const noSiteOficial = location.hostname === analytics.dominioOficial;
+  let analyticsLigado = false;
+
+  // Carrega o Google Analytics (uma tag só) e passa a contar os cliques no WhatsApp
+  function ligarAnalytics() {
+    if (analyticsLigado) return;
+    analyticsLigado = true;
+
+    if (!noSiteOficial) {
+      console.info("[Analytics] cookies aceitos, mas esta é uma prévia: nada é enviado ao Google.");
+      return;
+    }
+
+    const w = window as unknown as { dataLayer: unknown[]; gtag: (...args: unknown[]) => void };
+    w.dataLayer = w.dataLayer || [];
+    w.gtag = function () {
+      // eslint-disable-next-line prefer-rest-params
+      w.dataLayer.push(arguments);
+    };
+    // Só medição de uso; nada de anúncios
+    w.gtag("consent", "default", {
+      analytics_storage: "granted",
+      ad_storage: "denied",
+      ad_user_data: "denied",
+      ad_personalization: "denied",
+    });
+    w.gtag("js", new Date());
+    w.gtag("config", analytics.id);
+
+    const script = document.createElement("script");
+    script.async = true;
+    script.src = `https://www.googletagmanager.com/gtag/js?id=${analytics.id}`;
+    document.head.appendChild(script);
+  }
+
+  // Clique em qualquer link do WhatsApp (topo, menu, botões, barra fixa, rodapé), em qualquer template
+  function aoClicar(evento: MouseEvent) {
+    if (!analyticsLigado) return;
+    const link = evento.target instanceof Element ? evento.target.closest<HTMLAnchorElement>('a[href*="wa.me/"]') : null;
+    if (!link) return;
+
+    if (!noSiteOficial) {
+      console.info(`[Analytics] prévia: o evento "${analytics.eventoWhatsapp}" não é enviado.`);
+      return;
+    }
+
+    const w = window as unknown as { gtag: (...args: unknown[]) => void };
+    w.gtag("event", analytics.eventoWhatsapp, {
+      pagina: location.pathname,
+      texto_do_botao: (link.getAttribute("aria-label") || link.textContent || "").trim().slice(0, 100),
+    });
+  }
+
+  document.addEventListener("click", aoClicar, true);
+  document.addEventListener("auxclick", aoClicar, true);
+
+  // Apaga os cookies do Google Analytics (quando a pessoa recusa depois de ter aceitado)
+  function apagarCookiesAnalytics() {
+    const partes = location.hostname.split(".");
+    const dominios = ["", location.hostname, ...partes.map((_, i) => "." + partes.slice(i).join("."))];
+    for (const cookie of document.cookie.split(";")) {
+      const nome = cookie.split("=")[0].trim();
+      if (!nome.startsWith("_ga")) continue;
+      for (const dominio of dominios) {
+        document.cookie = `${nome}=; Max-Age=0; path=/${dominio ? `; domain=${dominio}` : ""}`;
+      }
+    }
+  }
+
+  function mostrarAviso(mostrar: boolean) {
+    if (aviso) aviso.hidden = !mostrar;
+  }
+
+  document.querySelectorAll<HTMLButtonElement>("[data-escolha-cookies]").forEach((botao) => {
+    botao.addEventListener("click", () => {
+      const escolha = botao.dataset.escolhaCookies as Escolha;
+      const antes = lerEscolha();
+      guardarEscolha(escolha);
+      mostrarAviso(false);
+
+      if (escolha === "aceito") {
+        ligarAnalytics();
+      } else if (antes === "aceito" || analyticsLigado) {
+        // O Analytics já estava rodando nesta página: manda ele parar de gravar cookies,
+        // apaga os que existem e recarrega sem ele (na carga seguinte apaga de novo, por garantia)
+        const w = window as unknown as { gtag?: (...args: unknown[]) => void };
+        w.gtag?.("consent", "update", { analytics_storage: "denied" });
+        apagarCookiesAnalytics();
+        location.reload();
+      }
+    });
+  });
+
+  // Link "Preferências de cookies" do rodapé (em todos os templates)
+  document.querySelectorAll("[data-preferencias-cookies]").forEach((botao) => {
+    botao.addEventListener("click", () => {
+      mostrarAviso(true);
+      // Foco no aviso (e não em um dos botões), para não induzir a escolha
+      aviso?.focus();
+    });
+  });
+
+  const escolha = lerEscolha();
+  if (escolha === "aceito") ligarAnalytics();
+  else if (escolha === null) mostrarAviso(true);
+  // Quem recusou não pode ficar com cookies do Analytics de visitas anteriores
+  else apagarCookiesAnalytics();
+</script>
+
+<style>
+  .aviso-cookies {
+    position: fixed;
+    z-index: 70;
+    inset-inline: 0.75rem;
+    bottom: calc(0.75rem + env(safe-area-inset-bottom));
+    max-width: 34rem;
+    margin-inline: auto;
+    padding: 1.1rem 1.15rem 1rem;
+    border-radius: 1rem;
+    background: #ffffff;
+    color: #1f1f1f;
+    box-shadow: 0 12px 40px rgb(0 0 0 / 0.28);
+    font-size: 0.95rem;
+    line-height: 1.5;
+  }
+
+  .aviso-cookies[hidden] {
+    display: none;
+  }
+
+  .aviso-cookies:focus-visible {
+    outline: 3px solid #1f1f1f;
+    outline-offset: 2px;
+  }
+
+  .aviso-cookies__titulo {
+    margin: 0 0 0.25rem;
+    /* Mesma fonte do texto (os templates mudam a fonte dos títulos) */
+    font-family: inherit;
+    letter-spacing: normal;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #1f1f1f;
+  }
+
+  .aviso-cookies__texto {
+    margin: 0;
+    color: #3d3d3d;
+  }
+
+  .aviso-cookies__texto a {
+    color: #1f1f1f;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 3px;
+  }
+
+  .aviso-cookies__botoes {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0.6rem;
+    margin-top: 0.9rem;
+  }
+
+  /* Os dois botões com o mesmo tamanho e peso: recusar é tão fácil quanto aceitar */
+  .aviso-cookies__botao {
+    min-height: 2.75rem;
+    border: 1.5px solid #1f1f1f;
+    border-radius: 999px;
+    background: #ffffff;
+    color: #1f1f1f;
+    font: inherit;
+    font-weight: 600;
+    cursor: pointer;
+  }
+
+  .aviso-cookies__botao--aceitar {
+    background: #1f1f1f;
+    color: #ffffff;
+  }
+
+  .aviso-cookies__botao:focus-visible,
+  .aviso-cookies__texto a:focus-visible {
+    outline: 2px solid #1f1f1f;
+    outline-offset: 3px;
+  }
+</style>

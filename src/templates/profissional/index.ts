@@ -8,6 +8,7 @@ import Servicos from "./paginas/Servicos.astro";
 import Categoria from "./paginas/Categoria.astro";
 import Procedimento from "./paginas/Procedimento.astro";
 import NaoEncontrada from "./paginas/NaoEncontrada.astro";
+import Texto from "./paginas/Texto.astro";
 
 const profissional: Template = {
   classeCorpo: "tema-profissional",
@@ -23,7 +24,7 @@ const profissional: Template = {
   corTema: "#1E1E1E",
   Cabecalho,
   Layout,
-  paginas: { Inicio, Servicos, Categoria, Procedimento, NaoEncontrada },
+  paginas: { Inicio, Servicos, Categoria, Procedimento, NaoEncontrada, Texto },
 };
 
 export default profissional;

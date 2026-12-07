@@ -3,13 +3,14 @@
 import type { BreadcrumbItem } from "./componentes";
 import type { Procedimento } from "./procedimento";
 import type { ServicoCategoria } from "./servico";
+import type { PaginaTexto } from "./texto";
 
 // Componente Astro que recebe as propriedades P
 // eslint-disable-next-line @typescript-eslint/no-explicit-any
 type Componente<P> = (props: P) => any;
 
 // Qual página está sendo montada (o template usa, por exemplo, para pré-carregar a imagem da home)
-export type NomePagina = "inicio" | "servicos" | "categoria" | "procedimento" | "nao-encontrada";
+export type NomePagina = "inicio" | "servicos" | "categoria" | "procedimento" | "nao-encontrada" | "texto";
 
 // Ícones do site (aba do navegador, iPhone e Android), arquivos em public/
 export interface Icones {
@@ -43,5 +44,7 @@ export interface Template {
     Categoria: Componente<{ servico: ServicoCategoria; trilha: BreadcrumbItem[] }>;
     Procedimento: Componente<{ procedimento: Procedimento; trilha: BreadcrumbItem[] }>;
     NaoEncontrada: Componente<Record<string, never>>;
+    // Página de texto corrido (política de privacidade)
+    Texto: Componente<{ pagina: PaginaTexto }>;
   };
 }

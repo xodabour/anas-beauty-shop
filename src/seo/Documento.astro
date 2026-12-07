@@ -3,6 +3,7 @@
 // Tudo o que o Google lê (título, descrição, canonical, Open Graph, dados estruturados)
 // é montado aqui a partir dos dados da página — o template não consegue mudar.
 import { config } from "../data/config";
+import AvisoCookies from "../privacidade/AvisoCookies.astro";
 import { schemaSalao } from "./schemas";
 import type { DadosSeo } from "../types/seo";
 import type { Icones } from "../types/template";
@@ -83,5 +84,7 @@ const dadosParaOGoogle = [schemaSalao(), ...schemas];
 
   <body class={classeCorpo}>
     <slot />
+    {/* Aviso de cookies e Google Analytics (só depois do aceite), iguais em todos os templates */}
+    <AvisoCookies />
   </body>
 </html>

@@ -1,0 +1,27 @@
+---
+import Site from "../layouts/Site.astro";
+import { config } from "../data/config";
+import { politicaPrivacidade } from "../data/textos";
+import { schemaTrilha } from "../seo/schemas";
+import { template } from "../templates";
+
+const { Texto } = template.paginas;
+const caminho = "/politica-de-privacidade/";
+---
+
+<Site
+  pagina="texto"
+  seo={{
+    title: `Política de privacidade | ${config.nome}`,
+    description: `Como o ${config.nome} trata seus dados pessoais e usa cookies neste site, de acordo com a LGPD.`,
+    canonical: config.url(caminho),
+    schemas: [
+      schemaTrilha([
+        { nome: "Início", caminho: "/" },
+        { nome: politicaPrivacidade.titulo, caminho },
+      ]),
+    ],
+  }}
+>
+  <Texto pagina={politicaPrivacidade} />
+</Site>
