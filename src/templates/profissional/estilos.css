@@ -1,9 +1,9 @@
 /*
   Template "profissional": fundo claro, marrom e dourado em degradê, títulos com serifa e rodapé escuro.
-  Todo o CSS fica preso à classe .tema-profissional (no <body>), para não mexer nos outros templates.
+  Todo o CSS fica preso à classe .tema-profissional (no <body>), separado do resto do site.
   As cores ficam aqui como variáveis e são usadas no Tailwind assim: bg-(--creme), text-(--tinta).
 */
-/* O Tailwind lê só a pasta deste template (e não a dos outros), para o CSS do site ter só o que este template usa */
+/* O Tailwind lê só a pasta deste template, para o CSS do site ter só as classes que ele usa */
 @import "tailwindcss" source(none);
 @source "./";
 

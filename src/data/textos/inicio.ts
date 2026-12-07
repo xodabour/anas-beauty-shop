@@ -1,4 +1,4 @@
-// Textos da página inicial (compartilhados por todos os templates)
+// Textos da página inicial (o template só lê daqui)
 import { config } from "../config";
 import { imagens } from "../imagens";
 
@@ -87,11 +87,8 @@ export const textosInicio = {
     titulo: `Atendemos em ${config.cidade}`,
     texto:
       "Um espaço pensado para proporcionar conforto, sofisticação e momentos de cuidado em uma das cidades mais encantadoras de Santa Catarina.",
-    tituloEspaco: "Visite Nosso Espaço",
     textoEspaco: "Um ambiente pensado para proporcionar conforto, bem-estar e uma experiência de beleza exclusiva.",
     tituloHorario: "Horário de Atendimento",
-    tituloAgendamento: "Agendamentos",
-    textoAgendamento: "Entre em contato pelo WhatsApp e reserve seu horário com nossa equipe.",
     textoEmail: "Prefere e-mail? Escreva para",
     tituloMapa: `Mapa de localizacao do ${config.nome}`,
   },

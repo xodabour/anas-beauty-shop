@@ -1,4 +1,4 @@
-// Textos usados em várias páginas (compartilhados por todos os templates)
+// Textos usados em várias páginas (o template só lê daqui)
 import { config } from "../config";
 
 // Mensagens que já vão escritas quando a pessoa abre o WhatsApp
@@ -14,7 +14,6 @@ export const acoes = {
   agendar: "Agendar pelo WhatsApp",
   agendeExperiencia: "Agende sua experiência",
   agendeExperienciaExclusiva: "Agende sua experiência exclusiva",
-  conhecaServicos: "Conheça nossos serviços",
   saibaMais: "Saiba mais",
   verLocalizacao: "Ver localização",
   voltarInicio: "Voltar ao início",

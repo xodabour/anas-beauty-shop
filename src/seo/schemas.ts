@@ -1,4 +1,4 @@
-// Dados para o Google (schema.org / JSON-LD). Compartilhados por todos os templates:
+// Dados para o Google (schema.org / JSON-LD). Ficam fora do template:
 // trocar de template nunca muda estes dados.
 import { config } from "../data/config";
 import type { FAQItem } from "../types/procedimento";

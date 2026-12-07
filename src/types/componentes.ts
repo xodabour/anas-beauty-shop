@@ -26,20 +26,8 @@ export type FAQServicoData = {
   faq: FAQItem[];
 };
 
-export type CTAAgendamentoData = {
-  whatsapp: string;
-};
-
 export type BreadcrumbItem = {
   nome: string;
   caminho: string;
 };
 
-export type ImagePreloadData = {
-  href: string;
-  srcset?: string;
-  sizes?: string;
-  media?: string;
-  type?: string;
-  fetchpriority?: "high" | "low" | "auto";
-};

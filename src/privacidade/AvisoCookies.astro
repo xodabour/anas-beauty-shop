@@ -1,5 +1,5 @@
 ---
-// Aviso de cookies (LGPD) + Google Analytics, iguais em todos os templates.
+// Aviso de cookies (LGPD) + Google Analytics, fora do template.
 // - O Analytics só é carregado depois que a pessoa clica em "Aceitar", e só no site oficial.
 // - A escolha fica guardada no navegador; o link "Preferências de cookies" do rodapé abre o aviso de novo.
 // - Cada clique em botão ou link do WhatsApp (https://wa.me/...) vira o evento do Analytics.
@@ -136,7 +136,7 @@ import { avisoCookies } from "../data/textos";
     });
   });
 
-  // Link "Preferências de cookies" do rodapé (em todos os templates)
+  // Link "Preferências de cookies" do rodapé
   document.querySelectorAll("[data-preferencias-cookies]").forEach((botao) => {
     botao.addEventListener("click", () => {
       mostrarAviso(true);

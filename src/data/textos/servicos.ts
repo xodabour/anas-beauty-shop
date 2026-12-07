@@ -1,4 +1,4 @@
-// Textos das páginas de serviços, categorias e procedimentos (compartilhados por todos os templates)
+// Textos das páginas de serviços, categorias e procedimentos (o template só lê daqui)
 import { config } from "../config";
 
 // Página /servicos/
@@ -6,7 +6,6 @@ export const textosPaginaServicos = {
   rotulo: config.nome,
   titulo: "Nossos Serviços",
   texto: `Conheça nossos principais serviços de beleza em ${config.cidade}, realizados com cuidado, sofisticação e atendimento personalizado.`,
-  rotuloCartao: "Serviço",
 };
 
 // Seções das páginas de categoria e de procedimento

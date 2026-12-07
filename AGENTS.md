@@ -73,42 +73,39 @@ Consult these guides before implementing related features:
 
 # Arquitetura do Projeto
 
-O site usa um sistema de templates: o **conteúdo** (dados, textos, SEO) é compartilhado e o **visual** fica em um template.
+O **conteúdo** (dados, textos, SEO) fica separado do **visual**, que fica no template. O site tem um só template: o **profissional**.
 
 ```
 src/
 ├── assets/            imagens originais (conteúdo)
-├── data/              conteúdo compartilhado: config, preços, serviços, procedimentos, imagens, textos/
+├── data/              conteúdo: config, preços, serviços, procedimentos, imagens, textos/
 ├── seo/               tudo o que o Google lê: Documento.astro (<head>), schemas.ts, trilhas.ts
-├── pages/             endereços do site; montam os dados de SEO e chamam o template ativo
-├── layouts/           Site.astro (junta SEO + template ativo) e PaginaCategoria.astro
+├── pages/             endereços do site; montam os dados de SEO e chamam o template
+├── layouts/           Site.astro (junta SEO + template) e PaginaCategoria.astro
 ├── templates/
-│   ├── ativo.ts       qual template está em uso (só ele entra no site)
-│   ├── index.ts       lista de templates disponíveis
-│   ├── delicado/      fundo claro, nude e rosa suave, com detalhe dourado (mesma organização)
-│   ├── profissional/  marrom e dourado em degradê, títulos com serifa, rodapé escuro (mesma organização)
-│   └── classico/      preto e dourado
+│   ├── ativo.ts       aponta para o template do site (profissional)
+│   ├── index.ts       entrega o template para as páginas
+│   └── profissional/  marrom e dourado em degradê, títulos com serifa, rodapé escuro
 │       ├── index.ts         entrega as peças do contrato
 │       ├── Layout.astro     topo, rodapé, barra de agendamento
-│       ├── paginas/         Inicio, Servicos, Categoria, Procedimento, NaoEncontrada
+│       ├── paginas/         Inicio, Servicos, Categoria, Procedimento, NaoEncontrada, Texto
 │       ├── componentes/     componentes visuais
 │       ├── ui.ts            classes de estilo do template
-│       ├── hero-image.ts    imagem do topo da home
-│       └── estilos.css      CSS global e fontes do template
-└── types/             tipos do conteúdo, de SEO e o contrato dos templates (template.ts)
+│       └── estilos.css      CSS global, cores e fontes do template
+└── types/             tipos do conteúdo, de SEO e o contrato do template (template.ts)
 ```
 
 ---
 
-# Templates
+# Template
 
-- **Trocar o template:** mudar o nome da pasta no import de `src/templates/ativo.ts`. Só o template ativo entra no site (CSS, fontes e imagens dos outros não são carregados).
-- **Criar um template:** criar `src/templates/<nome>/` com um `index.ts` (tipado como `Template`) que cumpra o contrato de `src/types/template.ts` (Cabecalho, Layout, as 5 páginas, ícones e cor do navegador) e acrescentar o nome na lista de `src/templates/index.ts`. O `npm run check` acusa peças faltando ou com dados errados.
-- **Ícones:** cada template diz quais arquivos de favicon usa (o clássico usa os de `public/`, o delicado os de `public/delicado/`, o profissional os de `public/profissional/`).
-- **CSS do template:** o do delicado fica preso à classe `.tema-delicado` do `<body>` (o do profissional, à `.tema-profissional`); as cores são variáveis (`bg-(--porcelana)`, `text-(--cacau)`).
-- **Tailwind por template:** cada `estilos.css` começa com `@import "tailwindcss" source(none);` e `@source "./";`, para o Tailwind ler só a pasta do próprio template. Sem isso, as classes dos outros templates entram no CSS do site.
-- **Faixa de promoção** (só no profissional): texto e liga/desliga em `src/data/promocao.ts`.
-- **O template só desenha.** Ele nunca define endereço, título, descrição, canonical, Open Graph ou dados para o Google; isso vem de `src/pages` + `src/seo`. Trocar de template não pode mudar nada disso.
+- **Um só template: o profissional** (`src/templates/profissional/`). Os templates "classico" e "delicado" foram removidos em dezembro de 2026.
+- **Contrato:** `src/templates/profissional/index.ts` (tipado como `Template`) cumpre o contrato de `src/types/template.ts` (Cabecalho, Layout, as páginas, ícones e cor do navegador). O `npm run check` acusa peças faltando ou com dados errados. Página nova = acrescentar no contrato e no `index.ts` do profissional.
+- **Ícones:** os favicons do site ficam em `public/profissional/` (definidos no `index.ts` do template).
+- **CSS do template:** fica preso à classe `.tema-profissional` do `<body>`; as cores são variáveis em `estilos.css` (`bg-(--creme)`, `text-(--tinta)`).
+- **Tailwind:** o `estilos.css` começa com `@import "tailwindcss" source(none);` e `@source "./";`: o Tailwind lê só a pasta do template. Classe usada fora dela (ex.: em `src/data`) não entra no CSS.
+- **Faixa de promoção:** texto e liga/desliga em `src/data/promocao.ts`.
+- **O template só desenha.** Ele nunca define endereço, título, descrição, canonical, Open Graph ou dados para o Google; isso vem de `src/pages` + `src/seo`.
 - **Nenhum texto dentro do template.** Títulos, parágrafos, botões e mensagens do WhatsApp ficam em `src/data/textos`. No template ficam só itens de interface (nomes do menu, textos de acessibilidade) e ícones.
 - Páginas em `src/pages` nunca importam um template diretamente: usam `template` de `src/templates` e `layouts/Site.astro`.
 
@@ -174,10 +171,10 @@ Errado:
 
 # UI
 
-Cada template possui um pequeno Design System próprio (`src/templates/<nome>/ui.ts`). No template clássico:
+O template tem um pequeno Design System próprio:
 
 ```
-src/templates/classico/ui.ts
+src/templates/profissional/ui.ts
 ```
 
 Sempre reutilizar.
@@ -196,12 +193,12 @@ ui.title
 ui.paragraph
 
 ui.card
-ui.imageCard
 
 ui.buttonPrimary
+ui.buttonSecondary
 
-ui.eyebrow
-ui.eyebrowSmall
+ui.link
+ui.foco
 ```
 
 Evite repetir grandes blocos de classes Tailwind.
@@ -212,7 +209,7 @@ Caso um padrão seja reutilizado em vários componentes, centralize em `ui.ts`.
 
 # Componentes
 
-Componentes visuais ficam dentro do template (`src/templates/<nome>/componentes`).
+Componentes visuais ficam dentro do template (`src/templates/profissional/componentes`).
 
 Componentes devem ser reutilizáveis.
 
@@ -363,7 +360,7 @@ O projeto já possui:
 - FAQ Schema
 - Sitemap
 
-Tudo isso fica em `src/seo` e é montado pelas páginas (`src/pages`), nunca pelos templates:
+Tudo isso fica em `src/seo` e é montado pelas páginas (`src/pages`), nunca pelo template:
 
 - `src/seo/Documento.astro`: `<head>` completo (título, descrição, canonical, Open Graph, Twitter, favicon) e os dados para o Google
 - `src/seo/schemas.ts`: BeautySalon, Service, FAQ e trilha (BreadcrumbList)
@@ -371,7 +368,7 @@ Tudo isso fica em `src/seo` e é montado pelas páginas (`src/pages`), nunca pel
 
 Não remover nem duplicar informações de SEO.
 
-**Google Analytics e cookies (LGPD):** `src/privacidade/AvisoCookies.astro` entra no fim do `<body>` pelo `Documento.astro`, igual em todos os templates (estilo próprio, sem classes do template). O Analytics (`src/data/analytics.ts`) só carrega depois do "Aceitar" e só no domínio oficial; cada clique em link `wa.me` vira o evento `clique_whatsapp`. Textos do aviso e da política em `src/data/textos/privacidade.ts`; a página `/politica-de-privacidade/` usa `paginas.Texto` de cada template; o rodapé de cada template tem os links "Política de privacidade" e "Preferências de cookies" (`data-preferencias-cookies`).
+**Google Analytics e cookies (LGPD):** `src/privacidade/AvisoCookies.astro` entra no fim do `<body>` pelo `Documento.astro`, fora do template (estilo próprio, sem classes do template). O Analytics (`src/data/analytics.ts`) só carrega depois do "Aceitar" e só no domínio oficial; cada clique em link `wa.me` vira o evento `clique_whatsapp`. Textos do aviso e da política em `src/data/textos/privacidade.ts`; a página `/politica-de-privacidade/` usa `paginas.Texto` do template; o rodapé tem os links "Política de privacidade" e "Preferências de cookies" (`data-preferencias-cookies`).
 
 Sempre preservar a estratégia existente.
 

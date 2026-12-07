@@ -1,7 +1,6 @@
 import type { ImageMetadata } from "astro";
 
 import hero from "../assets/images/hero-salao.png";
-import logo from "../assets/images/logo-dourada.png";
 
 import cabelo from "../assets/images/services/cabelo.jpg";
 import depilacao from "../assets/images/services/depilacao.jpg";
@@ -22,7 +21,6 @@ import gallery06 from "../assets/images/gallery/06.jpeg";
 
 export const imagens = {
   hero,
-  logo,
 
   cabelo,
   depilacao,

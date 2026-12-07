@@ -1,5 +1,5 @@
 ---
-// Documento HTML compartilhado por todos os templates.
+// Documento HTML de todas as páginas (fora do template).
 // Tudo o que o Google lê (título, descrição, canonical, Open Graph, dados estruturados)
 // é montado aqui a partir dos dados da página — o template não consegue mudar.
 import { config } from "../data/config";
@@ -84,7 +84,7 @@ const dadosParaOGoogle = [schemaSalao(), ...schemas];
 
   <body class={classeCorpo}>
     <slot />
-    {/* Aviso de cookies e Google Analytics (só depois do aceite), iguais em todos os templates */}
+    {/* Aviso de cookies e Google Analytics (só depois do aceite) (fora do template) */}
     <AvisoCookies />
   </body>
 </html>

@@ -1,4 +1,4 @@
-// Textos do aviso de cookies e da página de política de privacidade (compartilhados por todos os templates)
+// Textos do aviso de cookies e da página de política de privacidade (o template só lê daqui)
 import { analytics } from "../analytics";
 import { config } from "../config";
 import type { PaginaTexto } from "../../types/texto";
@@ -12,7 +12,7 @@ export const avisoCookies = {
   saibaMais: "Política de privacidade",
 } as const;
 
-// Links do rodapé (todos os templates)
+// Links do rodapé
 export const linksPrivacidade = {
   politica: "Política de privacidade",
   preferencias: "Preferências de cookies",
