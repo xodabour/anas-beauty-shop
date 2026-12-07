@@ -92,6 +92,7 @@ export const textosInicio = {
     tituloHorario: "Horário de Atendimento",
     tituloAgendamento: "Agendamentos",
     textoAgendamento: "Entre em contato pelo WhatsApp e reserve seu horário com nossa equipe.",
+    textoEmail: "Prefere e-mail? Escreva para",
     tituloMapa: `Mapa de localizacao do ${config.nome}`,
   },
 

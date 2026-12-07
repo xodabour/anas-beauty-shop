@@ -24,6 +24,12 @@ export const config = {
     )}`;
   },
 
+  // E-mails: agendamento aparece no site como opção ao WhatsApp; contato é o da política de privacidade
+  emailAgendamento: "agendamento@anasbeautyshop.com.br",
+  emailContato: "contato@anasbeautyshop.com.br",
+
+  cnpj: "27.086.474/0001-86",
+
   instagram: "https://www.instagram.com/anas_beautyshop/",
 
   // Perfil do salão no Google (ID fixo do Knowledge Graph: /g/11bx9nbsbx)

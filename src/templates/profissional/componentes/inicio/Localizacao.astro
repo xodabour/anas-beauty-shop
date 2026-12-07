@@ -45,6 +45,10 @@ const icone = "mt-0.5 h-6 w-6 shrink-0 text-(--marrom-medio)";
       >
         {acoes.agendar}
       </a>
+      <p class={`${ui.paragraph} mt-4`}>
+        {t.textoEmail}
+        <a href={`mailto:${config.emailAgendamento}`} class="font-semibold text-(--tinta) underline decoration-(--dourado) underline-offset-4 [overflow-wrap:anywhere] transition hover:text-(--dourado)">{config.emailAgendamento}</a>
+      </p>
     </div>
   </div>
 </section>

@@ -99,6 +99,14 @@ import { acoes, mensagensWhatsApp, textosInicio } from "../../../data/textos";
             >
               {acoes.agendar}
             </a>
+
+            <p class="mt-5 text-gray-300">
+              {textosInicio.localizacao.textoEmail}
+              <a
+                href={`mailto:${config.emailAgendamento}`}
+                class="text-yellow-500 underline underline-offset-4 [overflow-wrap:anywhere] hover:text-yellow-400 transition"
+              >{config.emailAgendamento}</a>
+            </p>
           </div>
         </div>
       </div>
