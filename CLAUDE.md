@@ -371,6 +371,8 @@ Tudo isso fica em `src/seo` e é montado pelas páginas (`src/pages`), nunca pel
 
 Não remover nem duplicar informações de SEO.
 
+**Google Ads:** `src/seo/GoogleAds.astro` (entra no `<head>` pelo `Documento.astro`, igual em todos os templates) carrega a tag do Google e conta como conversão todo clique em link `wa.me` (os links vêm de `config.whatsapp()`). Os códigos ficam em `src/data/anuncios.ts`; com o `id` vazio, nada é carregado. A conversão só é enviada no domínio oficial; nas prévias o clique aparece só no console.
+
 Sempre preservar a estratégia existente.
 
 ---

@@ -1,0 +1,39 @@
+---
+// Tag do Google Ads e conversão "clique no WhatsApp", iguais em todos os templates.
+// Todo link de WhatsApp do site vem de config.whatsapp() (https://wa.me/...), então um único
+// ouvinte de cliques no documento cobre topo, menu, botões, barra fixa e rodapé de qualquer template.
+import { googleAds } from "../data/anuncios";
+
+const { id, rotuloAgendamentoWhatsapp, dominioOficial } = googleAds;
+const envio = id && rotuloAgendamentoWhatsapp ? `${id}/${rotuloAgendamentoWhatsapp}` : "";
+---
+
+{id && (
+  <>
+    <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${id}`}></script>
+    <script is:inline define:vars={{ id, envio, dominioOficial }}>
+      window.dataLayer = window.dataLayer || [];
+      function gtag() {
+        dataLayer.push(arguments);
+      }
+      gtag("js", new Date());
+      gtag("config", id);
+
+      function aoClicar(evento) {
+        const link = evento.target instanceof Element ? evento.target.closest('a[href*="wa.me/"]') : null;
+        if (!link || !envio) return;
+
+        if (location.hostname !== dominioOficial) {
+          console.info("[Google Ads] clique no WhatsApp (conversão só conta no site oficial)", envio);
+          return;
+        }
+
+        gtag("event", "conversion", { send_to: envio });
+      }
+
+      // Clique normal e clique com o botão do meio (abrir em nova aba)
+      document.addEventListener("click", aoClicar, true);
+      document.addEventListener("auxclick", aoClicar, true);
+    </script>
+  </>
+)}
