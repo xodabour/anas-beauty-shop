@@ -52,7 +52,7 @@ const icone = "h-5 w-5 shrink-0";
             </a>
           </li>
           <li>
-            <a href={`mailto:${config.emailAgendamento}`} class={linkRodape}>
+            <a href={`mailto:${config.emailAgendamento}`} class={`${linkRodape} text-left`}>
               <svg viewBox="0 0 24 24" class={icone} fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5.5" width="17" height="13" rx="2" /><path d="m4.5 7.5 7.5 6 7.5-6" /></svg>
               <span><Fragment set:html={config.emailAgendamento.replace("@", "@<wbr>")} /></span>
             </a>
