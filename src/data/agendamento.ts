@@ -7,9 +7,11 @@ export const regraSinal = {
   percentual: 50,
   // Até quantas horas antes dá para cancelar e ficar com o sinal como crédito
   horasParaCancelar: 48,
+  // Forma de pagamento do sinal
+  pagamento: "Pix",
 } as const;
 
 export const perguntaSinal: FAQItem = {
   pergunta: "Preciso pagar um sinal para agendar?",
-  resposta: `Sim. Para confirmar o horário, pedimos um sinal de ${regraSinal.percentual}% do valor do serviço. Se precisar cancelar, avise com até ${regraSinal.horasParaCancelar} horas de antecedência: o sinal vira crédito para você remarcar. Em cancelamentos com menos de ${regraSinal.horasParaCancelar} horas ou faltas sem aviso, o sinal não é devolvido.`,
+  resposta: `Sim. Para confirmar o horário, pedimos um sinal de ${regraSinal.percentual}% do valor do serviço, pago por ${regraSinal.pagamento}. Se precisar cancelar, avise com até ${regraSinal.horasParaCancelar} horas de antecedência: o sinal vira crédito para você remarcar. Em cancelamentos com menos de ${regraSinal.horasParaCancelar} horas ou faltas sem aviso, o sinal não é devolvido.`,
 };

@@ -36,7 +36,7 @@ Em dezembro, com a agenda cheia, cada horário que fica vago pode ser o horário
 
 ## Como funciona o sinal
 
-Para confirmar o horário, pedimos um **sinal de 50% do valor** do serviço.
+Para confirmar o horário, pedimos um **sinal de 50% do valor** do serviço, pago por **Pix**.
 
 - **Cancelou com até 48 horas de antecedência?** O sinal vira **crédito** para você remarcar quando quiser.
 - **Cancelamentos com menos de 48 horas ou faltas sem aviso:** nesses casos, o sinal não é devolvido.
