@@ -3,6 +3,7 @@ import type { Procedimento } from "../../types/procedimento";
 import { config } from "../config";
 import { imagens } from "../imagens";
 import { precos } from "../precos";
+import { perguntaSinal } from "../agendamento";
 
 export const terapiaPodal: Procedimento = {
   slug: "terapia-podal",
@@ -66,6 +67,7 @@ export const terapiaPodal: Procedimento = {
       resposta:
         "Sim. O agendamento é recomendado para garantir um atendimento tranquilo e personalizado."
     },
+    perguntaSinal,
     {
       pergunta: "Onde fica o salão?",
       resposta:

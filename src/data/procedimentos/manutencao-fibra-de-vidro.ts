@@ -3,6 +3,7 @@ import type { Procedimento } from "../../types/procedimento";
 import { config } from "../config";
 import { imagens } from "../imagens";
 import { precos } from "../precos";
+import { perguntaSinal } from "../agendamento";
 
 export const manutencaoFibraDeVidro: Procedimento = {
   slug: "manutencao-fibra-de-vidro",
@@ -66,6 +67,7 @@ export const manutencaoFibraDeVidro: Procedimento = {
       resposta:
         "Sim. A manutenção corrige o crescimento, reforça a estrutura e renova o acabamento."
     },
+    perguntaSinal,
     {
       pergunta: "Onde fica o salão?",
       resposta:

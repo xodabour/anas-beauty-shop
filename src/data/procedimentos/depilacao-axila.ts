@@ -3,6 +3,7 @@ import type { Procedimento } from "../../types/procedimento";
 import { config } from "../config";
 import { imagens } from "../imagens";
 import { precos } from "../precos";
+import { perguntaSinal } from "../agendamento";
 
 export const depilacaoAxila: Procedimento = {
   slug: "depilacao-axila",
@@ -66,6 +67,7 @@ export const depilacaoAxila: Procedimento = {
       resposta:
         "Depende do crescimento dos pelos, mas normalmente o resultado permanece por algumas semanas."
     },
+    perguntaSinal,
     {
       pergunta: "Onde fica o salão?",
       resposta:

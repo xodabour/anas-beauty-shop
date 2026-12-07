@@ -1,6 +1,7 @@
 import { config } from "../config";
 import { imagens } from "../imagens";
 import type { ServicoCategoria } from "../../types/servico";
+import { perguntaSinal } from "../agendamento";
 
 export const depilacao = {
   slug: "depilacao",
@@ -166,6 +167,7 @@ export const depilacao = {
       resposta:
         "O tempo pode variar conforme o crescimento dos pelos, mas normalmente a pele permanece lisa por várias semanas."
     },
+    perguntaSinal,
     {
       pergunta: "Onde fica o salão?",
       resposta:

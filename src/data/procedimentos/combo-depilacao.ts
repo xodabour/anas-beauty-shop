@@ -1,6 +1,7 @@
 import { config } from "../config";
 import { imagens } from "../imagens";
 import { precos } from "../precos";
+import { perguntaSinal } from "../agendamento";
 
 export const comboDepilacao = {
   slug: "combo-depilacao",
@@ -71,6 +72,7 @@ export const comboDepilacao = {
       resposta:
         "Recomendamos realizar todos no mesmo atendimento para aproveitar toda a praticidade do pacote."
     },
+    perguntaSinal,
     {
       pergunta: "Onde fica o salão?",
       resposta:

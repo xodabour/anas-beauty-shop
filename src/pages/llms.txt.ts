@@ -4,6 +4,7 @@ import { config } from "../data/config";
 import { listaServicos } from "../data/servicos";
 import { procedimentos } from "../data/procedimentos";
 import { caminhoPost, postsPublicados } from "../data/blog";
+import { perguntaSinal } from "../data/agendamento";
 
 // Resumo do site para ferramentas de IA (padrão llms.txt), montado a partir dos dados do site
 export const GET: APIRoute = async () => {
@@ -34,6 +35,7 @@ export const GET: APIRoute = async () => {
 - Endereço: ${config.endereco}, CEP ${config.cep}
 - Telefone e WhatsApp: ${config.telefone}
 - Horário: ${config.horario.semana}. ${config.horario.sabado}.
+- Sinal para agendar: ${perguntaSinal.resposta}
 - Agendamento pelo WhatsApp: ${config.whatsapp("Olá! Gostaria de agendar um horário.")}
 - Mapa: ${config.googleMaps}
 - Perfil no Google: ${config.perfilGoogle}

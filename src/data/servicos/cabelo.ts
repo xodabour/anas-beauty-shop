@@ -1,6 +1,7 @@
 import { config } from "../config";
 import { imagens } from "../imagens";
 import type { ServicoCategoria } from "../../types/servico";
+import { perguntaSinal } from "../agendamento";
 
 export const cabelo = {
   slug: "cabelo",
@@ -163,6 +164,7 @@ export const cabelo = {
       pergunta: "Vocês fazem penteados para eventos?",
       resposta: "Sim. Realizamos penteados para festas, casamentos, formaturas e ocasiões especiais."
     },
+    perguntaSinal,
     {
       pergunta: "O salão fica onde?",
       resposta: "Estamos na Rua 1536, nº 719, Centro, Balneário Camboriú - SC."

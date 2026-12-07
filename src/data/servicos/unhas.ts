@@ -1,6 +1,7 @@
 import { config } from "../config";
 import { imagens } from "../imagens";
 import type { ServicoCategoria } from "../../types/servico";
+import { perguntaSinal } from "../agendamento";
 
 export const unhas = {
   slug: "unhas",
@@ -181,6 +182,7 @@ export const unhas = {
       resposta:
         "Sim. Também realizamos nail art e decorações personalizadas."
     },
+    perguntaSinal,
     {
       pergunta: "Onde fica o salão?",
       resposta:

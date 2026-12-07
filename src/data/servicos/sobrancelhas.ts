@@ -1,6 +1,7 @@
 import { config } from "../config";
 import { imagens } from "../imagens";
 import type { ServicoCategoria } from "../../types/servico";
+import { perguntaSinal } from "../agendamento";
 
 export const sobrancelhas = {
   slug: "sobrancelhas",
@@ -157,6 +158,7 @@ export const sobrancelhas = {
       resposta:
         "O tempo varia conforme o crescimento dos pelos, mas muitas clientes fazem manutenção a cada 15 a 30 dias."
     },
+    perguntaSinal,
     {
       pergunta: "Onde fica o salão?",
       resposta:

@@ -3,6 +3,7 @@ import type { Procedimento } from "../../types/procedimento";
 import { config } from "../config";
 import { imagens } from "../imagens";
 import { precos } from "../precos";
+import { perguntaSinal } from "../agendamento";
 
 export const depilacaoPernaInteira: Procedimento = {
   slug: "depilacao-perna-inteira",
@@ -66,6 +67,7 @@ export const depilacaoPernaInteira: Procedimento = {
       resposta:
         "O resultado depende do crescimento natural dos pelos, mas normalmente permanece por algumas semanas."
     },
+    perguntaSinal,
     {
       pergunta: "Onde fica o salão?",
       resposta:

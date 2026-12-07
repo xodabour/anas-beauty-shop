@@ -3,6 +3,7 @@ import type { Procedimento } from "../../types/procedimento";
 import { config } from "../config";
 import { imagens } from "../imagens";
 import { precos } from "../precos";
+import { perguntaSinal } from "../agendamento";
 
 export const designDeSobrancelhas: Procedimento = {
   slug: "design-de-sobrancelhas",
@@ -67,6 +68,7 @@ export const designDeSobrancelhas: Procedimento = {
       resposta:
         "Sim. Recomendamos realizar o agendamento pelo WhatsApp para garantir disponibilidade."
     },
+    perguntaSinal,
     {
       pergunta: "Onde fica o salão?",
       resposta:

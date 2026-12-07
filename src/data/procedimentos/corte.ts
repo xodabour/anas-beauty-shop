@@ -3,6 +3,7 @@ import type { Procedimento } from "../../types/procedimento";
 import { config } from "../config";
 import { imagens } from "../imagens";
 import { precos } from "../precos";
+import { perguntaSinal } from "../agendamento";
 
 export const corte: Procedimento = {
   slug: "corte",
@@ -66,6 +67,7 @@ export const corte: Procedimento = {
       resposta:
         "Sim. É recomendado trazer referências para alinharmos melhor o resultado desejado."
     },
+    perguntaSinal,
     {
       pergunta: "Onde fica o salão?",
       resposta:

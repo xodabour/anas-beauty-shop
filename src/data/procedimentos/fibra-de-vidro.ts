@@ -3,6 +3,7 @@ import type { Procedimento } from "../../types/procedimento";
 import { config } from "../config";
 import { imagens } from "../imagens";
 import { precos } from "../precos";
+import { perguntaSinal } from "../agendamento";
 
 export const fibraDeVidro: Procedimento = {
   slug: "fibra-de-vidro",
@@ -66,6 +67,7 @@ export const fibraDeVidro: Procedimento = {
       resposta:
         "A durabilidade varia conforme os cuidados e o crescimento das unhas naturais."
     },
+    perguntaSinal,
     {
       pergunta: "Onde fica o salão?",
       resposta:

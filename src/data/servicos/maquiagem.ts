@@ -1,6 +1,7 @@
 import { config } from "../config";
 import { imagens } from "../imagens";
 import type { ServicoCategoria } from "../../types/servico";
+import { perguntaSinal } from "../agendamento";
 
 export const maquiagem = {
   slug: "maquiagem",
@@ -161,6 +162,7 @@ export const maquiagem = {
       resposta:
         "Sim. A preparação de pele faz parte do processo para um acabamento bonito e uniforme."
     },
+    perguntaSinal,
     {
       pergunta: "Onde fica o salão?",
       resposta:

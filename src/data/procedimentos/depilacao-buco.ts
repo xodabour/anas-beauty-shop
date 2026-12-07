@@ -3,6 +3,7 @@ import type { Procedimento } from "../../types/procedimento";
 import { config } from "../config";
 import { imagens } from "../imagens";
 import { precos } from "../precos";
+import { perguntaSinal } from "../agendamento";
 
 export const depilacaoBuco: Procedimento = {
   slug: "depilacao-buco",
@@ -63,6 +64,7 @@ export const depilacaoBuco: Procedimento = {
       resposta:
         "Pode haver sensibilidade temporária, por isso orientamos evitar sol e produtos irritantes logo após o procedimento."
     },
+    perguntaSinal,
     {
       pergunta: "Onde fica o salão?",
       resposta: "Rua 1536, nº 719, Centro, Balneário Camboriú - SC."

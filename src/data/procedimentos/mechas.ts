@@ -3,6 +3,7 @@ import type { Procedimento } from "../../types/procedimento";
 import { config } from "../config";
 import { imagens } from "../imagens";
 import { precos } from "../precos";
+import { perguntaSinal } from "../agendamento";
 
 export const mechas: Procedimento = {
   slug: "mechas",
@@ -66,6 +67,7 @@ export const mechas: Procedimento = {
       resposta:
         "Sim. A hidratação ajuda a manter brilho, força e saúde dos fios após o procedimento."
     },
+    perguntaSinal,
     {
       pergunta: "Onde fica o salão?",
       resposta:

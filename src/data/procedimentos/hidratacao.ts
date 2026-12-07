@@ -3,6 +3,7 @@ import type { Procedimento } from "../../types/procedimento";
 import { config } from "../config";
 import { imagens } from "../imagens";
 import { precos } from "../precos";
+import { perguntaSinal } from "../agendamento";
 
 export const hidratacao: Procedimento = {
   slug: "hidratacao",
@@ -66,6 +67,7 @@ export const hidratacao: Procedimento = {
       resposta:
         "Não. A hidratação não tem como objetivo alisar, mas sim devolver maciez, brilho e saúde aos fios."
     },
+    perguntaSinal,
     {
       pergunta: "Onde fica o salão?",
       resposta:

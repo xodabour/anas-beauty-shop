@@ -3,6 +3,7 @@ import type { Procedimento } from "../../types/procedimento";
 import { config } from "../config";
 import { imagens } from "../imagens";
 import { precos } from "../precos";
+import { perguntaSinal } from "../agendamento";
 
 export const depilacaoRosto: Procedimento = {
   slug: "depilacao-rosto",
@@ -66,6 +67,7 @@ export const depilacaoRosto: Procedimento = {
       resposta:
         "O ideal é aguardar algumas horas para evitar irritações na pele."
     },
+    perguntaSinal,
     {
       pergunta: "Onde fica o salão?",
       resposta:

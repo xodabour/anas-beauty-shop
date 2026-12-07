@@ -3,6 +3,7 @@ import type { Procedimento } from "../../types/procedimento";
 import { config } from "../config";
 import { imagens } from "../imagens";
 import { precos } from "../precos";
+import { perguntaSinal } from "../agendamento";
 
 export const pedicure: Procedimento = {
   slug: "pedicure",
@@ -66,6 +67,7 @@ export const pedicure: Procedimento = {
       resposta:
         "Sim, conforme disponibilidade da agenda do salão."
     },
+    perguntaSinal,
     {
       pergunta: "Onde fica o salão?",
       resposta:

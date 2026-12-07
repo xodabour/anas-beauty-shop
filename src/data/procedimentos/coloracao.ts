@@ -3,6 +3,7 @@ import type { Procedimento } from "../../types/procedimento";
 import { config } from "../config";
 import { imagens } from "../imagens";
 import { precos } from "../precos";
+import { perguntaSinal } from "../agendamento";
 
 export const coloracao: Procedimento = {
   slug: "coloracao",
@@ -66,6 +67,7 @@ export const coloracao: Procedimento = {
       resposta:
         "Sim, desde que os fios sejam avaliados previamente pela profissional."
     },
+    perguntaSinal,
     {
       pergunta: "Onde fica o salão?",
       resposta:

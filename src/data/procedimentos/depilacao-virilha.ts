@@ -3,6 +3,7 @@ import type { Procedimento } from "../../types/procedimento";
 import { config } from "../config";
 import { imagens } from "../imagens";
 import { precos } from "../precos";
+import { perguntaSinal } from "../agendamento";
 
 export const depilacaoVirilha: Procedimento = {
   slug: "depilacao-virilha",
@@ -66,6 +67,7 @@ export const depilacaoVirilha: Procedimento = {
       resposta:
         "O tempo varia conforme o crescimento dos pelos, mas geralmente o resultado dura algumas semanas."
     },
+    perguntaSinal,
     {
       pergunta: "Onde fica o salão?",
       resposta:

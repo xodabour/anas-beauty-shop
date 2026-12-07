@@ -3,6 +3,7 @@ import type { Procedimento } from "../../types/procedimento";
 import { config } from "../config";
 import { imagens } from "../imagens";
 import { precos } from "../precos";
+import { perguntaSinal } from "../agendamento";
 
 export const progressiva: Procedimento = {
   slug: "progressiva",
@@ -61,6 +62,7 @@ export const progressiva: Procedimento = {
       resposta:
         "Sim. O agendamento é recomendado para garantir o melhor horário e uma avaliação adequada."
     },
+    perguntaSinal,
     {
       pergunta: "Onde fica o salão?",
       resposta:

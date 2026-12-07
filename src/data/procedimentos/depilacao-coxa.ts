@@ -3,6 +3,7 @@ import type { Procedimento } from "../../types/procedimento";
 import { config } from "../config";
 import { imagens } from "../imagens";
 import { precos } from "../precos";
+import { perguntaSinal } from "../agendamento";
 
 export const depilacaoCoxa: Procedimento = {
   slug: "depilacao-coxa",
@@ -66,6 +67,7 @@ export const depilacaoCoxa: Procedimento = {
       resposta:
         "Sim. Também oferecemos depilação de perna inteira e outros procedimentos corporais."
     },
+    perguntaSinal,
     {
       pergunta: "Onde fica o salão?",
       resposta:

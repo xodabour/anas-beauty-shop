@@ -3,6 +3,7 @@ import type { Procedimento } from "../../types/procedimento";
 import { config } from "../config";
 import { imagens } from "../imagens";
 import { precos } from "../precos";
+import { perguntaSinal } from "../agendamento";
 
 export const escova: Procedimento = {
   slug: "escova",
@@ -66,6 +67,7 @@ export const escova: Procedimento = {
       resposta:
         "Sim. Recomendamos o agendamento para garantir o melhor horário."
     },
+    perguntaSinal,
     {
       pergunta: "Onde fica o salão?",
       resposta:

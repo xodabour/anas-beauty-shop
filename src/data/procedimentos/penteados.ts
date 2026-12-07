@@ -3,6 +3,7 @@ import type { Procedimento } from "../../types/procedimento";
 import { config } from "../config";
 import { imagens } from "../imagens";
 import { precos } from "../precos";
+import { perguntaSinal } from "../agendamento";
 
 export const penteados: Procedimento = {
   slug: "penteados",
@@ -66,6 +67,7 @@ export const penteados: Procedimento = {
       resposta:
         "O valor pode variar conforme o tipo de penteado, comprimento e complexidade da produção."
     },
+    perguntaSinal,
     {
       pergunta: "Onde fica o salão?",
       resposta:

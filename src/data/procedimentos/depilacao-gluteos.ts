@@ -3,6 +3,7 @@ import type { Procedimento } from "../../types/procedimento";
 import { config } from "../config";
 import { imagens } from "../imagens";
 import { precos } from "../precos";
+import { perguntaSinal } from "../agendamento";
 
 export const depilacaoGluteos: Procedimento = {
   slug: "depilacao-gluteos",
@@ -66,6 +67,7 @@ export const depilacaoGluteos: Procedimento = {
       resposta:
         "O resultado varia conforme o crescimento natural dos pelos, mas normalmente dura algumas semanas."
     },
+    perguntaSinal,
     {
       pergunta: "Onde fica o salão?",
       resposta:
