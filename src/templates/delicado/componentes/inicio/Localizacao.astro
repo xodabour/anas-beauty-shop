@@ -50,7 +50,7 @@ const icone = "mt-1 h-6 w-6 shrink-0 text-(--ouro)";
             </a>
             <p class={`${ui.paragraph} mt-4`}>
               {t.textoEmail}
-              <a href={`mailto:${config.emailAgendamento}`} class="text-(--cacau) underline decoration-(--ouro) underline-offset-4 [overflow-wrap:anywhere] transition hover:text-(--rose)">{config.emailAgendamento}</a>
+              <a href={`mailto:${config.emailAgendamento}`} class="text-(--cacau) underline decoration-(--ouro) underline-offset-4 transition hover:text-(--rose)"><Fragment set:html={config.emailAgendamento.replace("@", "@<wbr>")} /></a>
             </p>
           </div>
         </li>

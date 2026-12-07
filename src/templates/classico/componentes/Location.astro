@@ -104,8 +104,8 @@ import { acoes, mensagensWhatsApp, textosInicio } from "../../../data/textos";
               {textosInicio.localizacao.textoEmail}
               <a
                 href={`mailto:${config.emailAgendamento}`}
-                class="text-yellow-500 underline underline-offset-4 [overflow-wrap:anywhere] hover:text-yellow-400 transition"
-              >{config.emailAgendamento}</a>
+                class="text-yellow-500 underline underline-offset-4 hover:text-yellow-400 transition"
+              ><Fragment set:html={config.emailAgendamento.replace("@", "@<wbr>")} /></a>
             </p>
           </div>
         </div>
