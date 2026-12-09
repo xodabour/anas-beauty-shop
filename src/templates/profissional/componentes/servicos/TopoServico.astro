@@ -17,7 +17,9 @@ interface Props {
 
 const { servico, trilha } = Astro.props as Props;
 const categoriaHref = servico.categoria ? caminhoCategoria[servico.categoria] : undefined;
-const classeFoto = "h-[22rem] w-full object-cover md:absolute md:inset-0 md:h-full";
+// Foto em pé ganha um topo mais alto no celular, para caber quem aparece nela
+const fotoEmPe = typeof servico.imagemHero !== "string" && servico.imagemHero.height > servico.imagemHero.width;
+const classeFoto = `${fotoEmPe ? "h-[26rem]" : "h-[22rem]"} w-full object-cover md:absolute md:inset-0 md:h-full`;
 const classeCategoria = "inline-flex min-h-11 items-center text-sm font-bold tracking-[0.18em] text-(--marrom-medio) uppercase";
 ---
 
