@@ -46,7 +46,7 @@ const textosAlternativos = new Map<ImageMetadata, string>([
 
   [cabelo, "Cabelo castanho longo com mechas douradas e ondas, visto de costas"],
   [depilacao, "Profissional de luvas aplicando cera na perna da cliente"],
-  [maquiagem, "Mulher de olhos fechados com maquiagem de sombra clara e batom rosado"],
+  [maquiagem, "Maquiadora aplicando sombra com pincel nos olhos da cliente, deitada na cadeira do salão"],
   [sobrancelhas, "Profissional de luvas fazendo o design da sobrancelha com pincel"],
   [unhas, "Manicure de luvas aplicando esmalte nude nas unhas da cliente"],
 
@@ -70,7 +70,7 @@ export function textoAlternativo(
 // para as fotos dos posts do blog, que chegam por outro caminho.
 const enquadramentos = new Map<string, string>([
   [cabelo.src, "50% 20%"],
-  [maquiagem.src, "50% 0%"],
+  [maquiagem.src, "50% 10%"],
   [hero.src, "50% 22%"],
 ]);
 
