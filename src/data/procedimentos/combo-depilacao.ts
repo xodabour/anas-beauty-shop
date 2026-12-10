@@ -1,7 +1,17 @@
 import { config } from "../config";
 import { imagens } from "../imagens";
-import { precos } from "../precos";
+import { formatarReais, precos, valorEmReais } from "../precos";
 import { perguntaSinal } from "../agendamento";
+
+// Serviços do combo: o total avulso e a economia saem de precos.ts
+const avulsos = [
+  precos.depilacaoPernaInteira,
+  precos.depilacaoVirilhaCompleta,
+  precos.depilacaoAxila,
+  precos.depilacaoGluteos,
+];
+const totalAvulso = avulsos.reduce((soma, preco) => soma + valorEmReais(preco), 0);
+const economia = formatarReais(totalAvulso - valorEmReais(precos.comboDepilacao));
 
 export const comboDepilacao = {
   slug: "combo-depilacao",
@@ -13,7 +23,7 @@ export const comboDepilacao = {
   tituloSeo: "Combo de Depilação em Balneário Camboriú | Ana's Beauty Shop",
 
   descricaoSeo:
-    "Combo de depilação em Balneário Camboriú por R$ 230,00. Inclui perna inteira, virilha completa, axila e glúteos com economia e atendimento profissional.",
+    `Combo de depilação em Balneário Camboriú por ${precos.comboDepilacao}. Inclui perna inteira, virilha completa, axila e glúteos com economia e atendimento profissional.`,
 
   titulo: "Combo de Depilação em Balneário Camboriú",
 
@@ -37,7 +47,7 @@ export const comboDepilacao = {
   ],
 
   beneficios: [
-    "Economia de R$ 20,00",
+    `Economia de ${economia}`,
     "Quatro procedimentos em uma única sessão",
     "Mais praticidade",
     "Pele completamente lisa",
@@ -55,12 +65,12 @@ export const comboDepilacao = {
     {
       pergunta: "Quanto custa o Combo de Depilação?",
       resposta:
-        "O Combo de Depilação custa R$ 230,00."
+        `O Combo de Depilação custa ${precos.comboDepilacao}.`
     },
     {
       pergunta: "Quanto economizo escolhendo o combo?",
       resposta:
-        "Os serviços separados totalizam R$ 250,00. No combo você paga R$ 230,00, economizando R$ 20,00."
+        `Os serviços separados totalizam ${formatarReais(totalAvulso)}. No combo você paga ${precos.comboDepilacao}, economizando ${economia}.`
     },
     {
       pergunta: "Quais serviços estão incluídos?",

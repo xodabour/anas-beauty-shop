@@ -24,3 +24,12 @@ export const precos = {
   designSobrancelhas: "R$ 50,00",
   designSobrancelhasHenna: "R$ 65,00",
 };
+// "R$ 85,00" → 85
+export function valorEmReais(preco: string): number {
+  return Number(preco.replace(/[^\d,]/g, "").replace(",", "."));
+}
+
+// 85 → "R$ 85,00"
+export function formatarReais(valor: number): string {
+  return `R$ ${valor.toFixed(2).replace(".", ",")}`;
+}
