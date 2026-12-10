@@ -22,7 +22,7 @@ export const unhas = {
 
   imagemDestaque: imagens.unhas,
 
-  imagemHome: imagens.unhas,
+  imagemHome: imagens.unhasAtendimento,
 
   keywords: "manicure Balneário Camboriú, pedicure Balneário Camboriú, unhas em gel, alongamento de unhas, esmaltação em gel, nail art",
 
