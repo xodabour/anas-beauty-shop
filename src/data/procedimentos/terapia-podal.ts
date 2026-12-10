@@ -15,7 +15,7 @@ export const terapiaPodal: Procedimento = {
   tituloSeo: "Terapia Podal em Balneário Camboriú | Ana's Beauty Shop",
 
   descricaoSeo:
-    "Terapia podal em Balneário Camboriú por R$ 95,00. Cuidados especializados para promover conforto, bem-estar e saúde dos pés no Ana's Beauty Shop.",
+    `Terapia podal em Balneário Camboriú por ${precos.terapiaPodal}. Cuidados especializados para promover conforto, bem-estar e saúde dos pés no Ana's Beauty Shop.`,
 
   titulo: "Terapia Podal em Balneário Camboriú",
 
@@ -50,7 +50,7 @@ export const terapiaPodal: Procedimento = {
     {
       pergunta: "Qual o valor da terapia podal?",
       resposta:
-        "A terapia podal custa R$ 95,00."
+        `A terapia podal custa ${precos.terapiaPodal}.`
     },
     {
       pergunta: "Para quem a terapia podal é indicada?",

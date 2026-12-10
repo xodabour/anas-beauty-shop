@@ -15,7 +15,7 @@ export const depilacaoRosto: Procedimento = {
   tituloSeo: "Depilação de Rosto em Balneário Camboriú | Ana's Beauty Shop",
 
   descricaoSeo:
-    "Depilação facial em Balneário Camboriú por R$ 50,00. Pele lisa, delicada e bem cuidada no Ana's Beauty Shop.",
+    `Depilação facial em Balneário Camboriú por ${precos.depilacaoRosto}. Pele lisa, delicada e bem cuidada no Ana's Beauty Shop.`,
 
   titulo: "Depilação de Rosto em Balneário Camboriú",
 
@@ -50,7 +50,7 @@ export const depilacaoRosto: Procedimento = {
     {
       pergunta: "Qual o valor da depilação de rosto?",
       resposta:
-        "A depilação de rosto custa R$ 50,00."
+        `A depilação de rosto custa ${precos.depilacaoRosto}.`
     },
     {
       pergunta: "A depilação facial pode irritar a pele?",

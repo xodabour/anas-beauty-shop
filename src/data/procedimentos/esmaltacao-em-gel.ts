@@ -15,7 +15,7 @@ export const esmaltacaoEmGel: Procedimento = {
   tituloSeo: "Esmaltação em Gel em Balneário Camboriú | Ana's Beauty Shop",
 
   descricaoSeo:
-    "Esmaltação em gel em Balneário Camboriú por R$ 90,00. Unhas com brilho intenso, longa duração e acabamento impecável no Ana's Beauty Shop.",
+    `Esmaltação em gel em Balneário Camboriú por ${precos.esmaltacaoEmGel}. Unhas com brilho intenso, longa duração e acabamento impecável no Ana's Beauty Shop.`,
 
   titulo: "Esmaltação em Gel em Balneário Camboriú",
 
@@ -50,7 +50,7 @@ export const esmaltacaoEmGel: Procedimento = {
     {
       pergunta: "Qual o valor da esmaltação em gel?",
       resposta:
-        "A esmaltação em gel custa R$ 90,00."
+        `A esmaltação em gel custa ${precos.esmaltacaoEmGel}.`
     },
     {
       pergunta: "Quanto tempo dura a esmaltação em gel?",

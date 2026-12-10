@@ -15,7 +15,7 @@ export const manutencaoFibraDeVidro: Procedimento = {
   tituloSeo: "Manutenção de Fibra de Vidro em Balneário Camboriú",
 
   descricaoSeo:
-    "Manutenção de fibra de vidro em Balneário Camboriú por R$ 160,00. Preserve a beleza, resistência e acabamento das suas unhas no Ana's Beauty Shop.",
+    `Manutenção de fibra de vidro em Balneário Camboriú por ${precos.manutencaoFibraDeVidro}. Preserve a beleza, resistência e acabamento das suas unhas no Ana's Beauty Shop.`,
 
   titulo: "Manutenção de Fibra de Vidro em Balneário Camboriú",
 
@@ -50,7 +50,7 @@ export const manutencaoFibraDeVidro: Procedimento = {
     {
       pergunta: "Qual o valor da manutenção de fibra de vidro?",
       resposta:
-        "A manutenção de fibra de vidro custa R$ 160,00."
+        `A manutenção de fibra de vidro custa ${precos.manutencaoFibraDeVidro}.`
     },
     {
       pergunta: "De quanto em quanto tempo devo fazer manutenção?",

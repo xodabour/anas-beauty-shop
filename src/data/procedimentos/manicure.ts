@@ -15,7 +15,7 @@ export const manicure: Procedimento = {
   tituloSeo: "Manicure em Balneário Camboriú | Ana's Beauty Shop",
 
   descricaoSeo:
-    "Manicure tradicional em Balneário Camboriú por R$ 40,00. Cuidado completo com as unhas das mãos no Ana's Beauty Shop.",
+    `Manicure tradicional em Balneário Camboriú por ${precos.manicure}. Cuidado completo com as unhas das mãos no Ana's Beauty Shop.`,
 
   titulo: "Manicure em Balneário Camboriú",
 
@@ -50,7 +50,7 @@ export const manicure: Procedimento = {
     {
       pergunta: "Qual o valor da manicure?",
       resposta:
-        "A manicure tradicional custa R$ 40,00."
+        `A manicure tradicional custa ${precos.manicure}.`
     },
     {
       pergunta: "Preciso agendar horário?",

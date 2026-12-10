@@ -15,7 +15,7 @@ export const fibraDeVidro: Procedimento = {
   tituloSeo: "Fibra de Vidro em Balneário Camboriú | Ana's Beauty Shop",
 
   descricaoSeo:
-    "Colocação de fibra de vidro em Balneário Camboriú por R$ 190,00. Alongamento de unhas com acabamento elegante e resistente no Ana's Beauty Shop.",
+    `Colocação de fibra de vidro em Balneário Camboriú por ${precos.fibraDeVidro}. Alongamento de unhas com acabamento elegante e resistente no Ana's Beauty Shop.`,
 
   titulo: "Fibra de Vidro em Balneário Camboriú",
 
@@ -50,7 +50,7 @@ export const fibraDeVidro: Procedimento = {
     {
       pergunta: "Qual o valor da colocação de fibra de vidro?",
       resposta:
-        "A colocação de fibra de vidro custa R$ 190,00."
+        `A colocação de fibra de vidro custa ${precos.fibraDeVidro}.`
     },
     {
       pergunta: "A fibra de vidro fica natural?",

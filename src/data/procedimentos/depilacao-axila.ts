@@ -15,7 +15,7 @@ export const depilacaoAxila: Procedimento = {
   tituloSeo: "Depilação de Axila em Balneário Camboriú | Ana's Beauty Shop",
 
   descricaoSeo:
-    "Depilação de axila em Balneário Camboriú por R$ 30,00. Pele lisa, confortável e bem cuidada no Ana's Beauty Shop.",
+    `Depilação de axila em Balneário Camboriú por ${precos.depilacaoAxila}. Pele lisa, confortável e bem cuidada no Ana's Beauty Shop.`,
 
   titulo: "Depilação de Axila em Balneário Camboriú",
 
@@ -50,7 +50,7 @@ export const depilacaoAxila: Procedimento = {
     {
       pergunta: "Qual o valor da depilação de axila?",
       resposta:
-        "A depilação de axila custa R$ 30,00."
+        `A depilação de axila custa ${precos.depilacaoAxila}.`
     },
     {
       pergunta: "Preciso agendar horário?",

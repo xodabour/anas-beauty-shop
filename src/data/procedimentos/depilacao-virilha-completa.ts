@@ -16,7 +16,7 @@ export const depilacaoVirilhaCompleta: Procedimento = {
     "Depilação Virilha Completa em Balneário Camboriú",
 
   descricaoSeo:
-    "Depilação de virilha completa em Balneário Camboriú por R$ 85,00. Atendimento com discrição, higiene e conforto.",
+    `Depilação de virilha completa em Balneário Camboriú por ${precos.depilacaoVirilhaCompleta}. Atendimento com discrição, higiene e conforto.`,
 
   titulo:
     "Depilação Virilha Completa em Balneário Camboriú",
@@ -52,7 +52,7 @@ export const depilacaoVirilhaCompleta: Procedimento = {
     {
       pergunta: "Qual o valor da depilação de virilha completa?",
       resposta:
-        "O procedimento custa R$ 85,00."
+        `O procedimento custa ${precos.depilacaoVirilhaCompleta}.`
     },
     {
       pergunta: "Preciso agendar horário?",

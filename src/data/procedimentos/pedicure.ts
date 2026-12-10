@@ -15,7 +15,7 @@ export const pedicure: Procedimento = {
   tituloSeo: "Pedicure em Balneário Camboriú | Ana's Beauty Shop",
 
   descricaoSeo:
-    "Pedicure tradicional em Balneário Camboriú por R$ 45,00. Cuidado completo com os pés no Ana's Beauty Shop.",
+    `Pedicure tradicional em Balneário Camboriú por ${precos.pedicure}. Cuidado completo com os pés no Ana's Beauty Shop.`,
 
   titulo: "Pedicure em Balneário Camboriú",
 
@@ -50,7 +50,7 @@ export const pedicure: Procedimento = {
     {
       pergunta: "Qual o valor da pedicure?",
       resposta:
-        "A pedicure tradicional custa R$ 45,00."
+        `A pedicure tradicional custa ${precos.pedicure}.`
     },
     {
       pergunta: "Preciso agendar horário?",

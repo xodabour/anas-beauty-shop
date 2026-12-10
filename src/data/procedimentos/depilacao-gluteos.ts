@@ -15,7 +15,7 @@ export const depilacaoGluteos: Procedimento = {
   tituloSeo: "Depilação de Glúteos em Balneário Camboriú",
 
   descricaoSeo:
-    "Depilação de glúteos em Balneário Camboriú por R$ 50,00. Atendimento cuidadoso, discreto e profissional no Ana's Beauty Shop.",
+    `Depilação de glúteos em Balneário Camboriú por ${precos.depilacaoGluteos}. Atendimento cuidadoso, discreto e profissional no Ana's Beauty Shop.`,
 
   titulo: "Depilação de Glúteos em Balneário Camboriú",
 
@@ -50,7 +50,7 @@ export const depilacaoGluteos: Procedimento = {
     {
       pergunta: "Qual o valor da depilação de glúteos?",
       resposta:
-        "A depilação de glúteos custa R$ 50,00."
+        `A depilação de glúteos custa ${precos.depilacaoGluteos}.`
     },
     {
       pergunta: "Preciso agendar horário?",

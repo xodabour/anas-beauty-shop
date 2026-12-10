@@ -15,7 +15,7 @@ export const depilacaoBuco: Procedimento = {
   tituloSeo: "Depilação de Buço em Balneário Camboriú | Ana's Beauty Shop",
 
   descricaoSeo:
-    "Depilação de buço em Balneário Camboriú por R$ 35,00. Procedimento rápido, delicado e cuidadoso no Ana's Beauty Shop.",
+    `Depilação de buço em Balneário Camboriú por ${precos.depilacaoBuco}. Procedimento rápido, delicado e cuidadoso no Ana's Beauty Shop.`,
 
   titulo: "Depilação de Buço em Balneário Camboriú",
 
@@ -49,7 +49,7 @@ export const depilacaoBuco: Procedimento = {
   faq: [
     {
       pergunta: "Qual o valor da depilação de buço?",
-      resposta: "A depilação de buço custa R$ 35,00."
+      resposta: `A depilação de buço custa ${precos.depilacaoBuco}.`
     },
     {
       pergunta: "Preciso agendar?",

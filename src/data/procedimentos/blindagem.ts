@@ -15,7 +15,7 @@ export const blindagem: Procedimento = {
   tituloSeo: "Blindagem de Unhas em Balneário Camboriú | Ana's Beauty Shop",
 
   descricaoSeo:
-    "Blindagem de unhas em Balneário Camboriú por R$ 120,00. Fortaleça suas unhas naturais com acabamento elegante e maior durabilidade no Ana's Beauty Shop.",
+    `Blindagem de unhas em Balneário Camboriú por ${precos.blindagem}. Fortaleça suas unhas naturais com acabamento elegante e maior durabilidade no Ana's Beauty Shop.`,
 
   titulo: "Blindagem de Unhas em Balneário Camboriú",
 
@@ -50,7 +50,7 @@ export const blindagem: Procedimento = {
     {
       pergunta: "Qual o valor da blindagem de unhas?",
       resposta:
-        "A blindagem de unhas custa R$ 120,00."
+        `A blindagem de unhas custa ${precos.blindagem}.`
     },
     {
       pergunta: "Blindagem é a mesma coisa que alongamento?",
