@@ -5,19 +5,19 @@ import { imagens } from "../imagens";
 import { precos } from "../precos";
 import { perguntaSinal } from "../agendamento";
 
-export const depilacaoCoxa: Procedimento = {
-  slug: "depilacao-coxa",
+export const depilacaoMeiaPerna: Procedimento = {
+  slug: "depilacao-meia-perna",
 
   categoria: "Depilação",
 
-  nome: "Depilação de Coxa",
+  nome: "Depilação de Meia Perna",
 
-  tituloSeo: "Depilação de Coxa em Balneário Camboriú | Ana's Beauty Shop",
+  tituloSeo: "Depilação de Meia Perna em Balneário Camboriú | Ana's Beauty Shop",
 
   descricaoSeo:
-    "Depilação de coxa em Balneário Camboriú por R$ 60,00. Atendimento cuidadoso, pele lisa e conforto no Ana's Beauty Shop.",
+    `Depilação de meia perna em Balneário Camboriú por ${precos.depilacaoMeiaPerna}. Atendimento cuidadoso, pele lisa e conforto no Ana's Beauty Shop.`,
 
-  titulo: "Depilação de Coxa em Balneário Camboriú",
+  titulo: "Depilação de Meia Perna em Balneário Camboriú",
 
   subtitulo:
     "Pele mais lisa, macia e bem cuidada com um procedimento realizado com atenção e conforto.",
@@ -26,14 +26,14 @@ export const depilacaoCoxa: Procedimento = {
 
   imagemDestaque: imagens.depilacao,
 
-  preco: precos.depilacaoCoxa,
+  preco: precos.depilacaoMeiaPerna,
 
   whatsapp: config.whatsapp(
-    "Olá! Gostaria de agendar uma depilação de coxa."
+    "Olá! Gostaria de agendar uma depilação de meia perna."
   ),
 
   introducao: [
-    "A depilação de coxa é indicada para quem deseja uma pele mais lisa, uniforme e com sensação prolongada de cuidado.",
+    "A depilação de meia perna é indicada para quem deseja uma pele mais lisa, uniforme e com sensação prolongada de cuidado.",
     "No Ana's Beauty Shop, o procedimento é realizado com atenção ao conforto da cliente e cuidado com a pele.",
     "É uma ótima opção para complementar outros procedimentos de depilação corporal e manter a pele sempre bem cuidada."
   ],
@@ -48,9 +48,9 @@ export const depilacaoCoxa: Procedimento = {
 
   faq: [
     {
-      pergunta: "Qual o valor da depilação de coxa?",
+      pergunta: "Qual o valor da depilação de meia perna?",
       resposta:
-        "A depilação de coxa custa R$ 60,00."
+        `A depilação de meia perna custa ${precos.depilacaoMeiaPerna}.`
     },
     {
       pergunta: "Preciso agendar horário?",

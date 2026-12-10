@@ -19,7 +19,7 @@ import { depilacaoVirilhaCompleta } from "./depilacao-virilha-completa";
 import { depilacaoBuco } from "./depilacao-buco";
 import { depilacaoAxila } from "./depilacao-axila";
 import { depilacaoRosto } from "./depilacao-rosto";
-import { depilacaoCoxa } from "./depilacao-coxa";
+import { depilacaoMeiaPerna } from "./depilacao-meia-perna";
 import { depilacaoPernaInteira } from "./depilacao-perna-inteira";
 import { depilacaoGluteos } from "./depilacao-gluteos";
 import { comboDepilacao } from "./combo-depilacao";
@@ -51,7 +51,7 @@ export const procedimentos = {
   depilacaoBuco,
   depilacaoAxila,
   depilacaoRosto,
-  depilacaoCoxa,
+  depilacaoMeiaPerna,
   depilacaoPernaInteira,
   depilacaoGluteos,
   comboDepilacao,

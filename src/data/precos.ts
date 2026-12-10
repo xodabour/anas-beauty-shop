@@ -14,8 +14,8 @@ export const precos = {
   depilacaoBuco: "R$ 35,00",
   depilacaoAxila: "R$ 30,00",
   depilacaoRosto: "R$ 50,00",
-  depilacaoCoxa: "R$ 60,00",
-  depilacaoPernaInteira: "R$ 85,00",
+  depilacaoMeiaPerna: "R$ 85,00",
+  depilacaoPernaInteira: "R$ 120,00",
   depilacaoGluteos: "R$ 50,00",
 
   comboDepilacao: "R$ 230,00",

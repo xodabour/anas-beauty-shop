@@ -15,7 +15,7 @@ export const depilacaoPernaInteira: Procedimento = {
   tituloSeo: "Depilação de Perna Inteira em Balneário Camboriú",
 
   descricaoSeo:
-    "Depilação de perna inteira em Balneário Camboriú por R$ 85,00. Pele lisa, macia e bem cuidada com atendimento profissional no Ana's Beauty Shop.",
+    `Depilação de perna inteira em Balneário Camboriú por ${precos.depilacaoPernaInteira}. Pele lisa, macia e bem cuidada com atendimento profissional no Ana's Beauty Shop.`,
 
   titulo: "Depilação de Perna Inteira em Balneário Camboriú",
 
@@ -50,7 +50,7 @@ export const depilacaoPernaInteira: Procedimento = {
     {
       pergunta: "Qual o valor da depilação de perna inteira?",
       resposta:
-        "A depilação de perna inteira custa R$ 85,00."
+        `A depilação de perna inteira custa ${precos.depilacaoPernaInteira}.`
     },
     {
       pergunta: "A depilação inclui a coxa?",
